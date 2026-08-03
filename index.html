@@ -10,14 +10,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<meta name="description" content="How to use a Korean convenience store — machines, payments, T-money, parcels, etiquette — explained step by step in 6 languages. A HowToKorea guide by GS25.">
+<meta name="description" content="Convenience stores, the subway, the Han River, restaurants — how everyday Korea actually works, explained step by step in 6 languages. A HowToKorea guide by GS25.">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HowToKorea by GS25">
-<meta property="og:title" content="Korean Convenience Stores, Explained — HowToKorea by GS25">
-<meta property="og:description" content="The machines, the payments, the little rules nobody tells you — in EN·한글·日本語·中文·Español·العربية.">
+<meta property="og:title" content="Everyday Korea, Explained — HowToKorea by GS25">
+<meta property="og:description" content="Convenience stores, the subway, the Han River, restaurants — the little rules nobody tells you, in EN·한글·日本語·中文·Español·العربية.">
 <meta name="twitter:card" content="summary">
-<title>Korean Convenience Stores, Explained — HowToKorea</title>
+<title>Everyday Korea, Explained — HowToKorea by GS25</title>
 <style>
   /* ============================================================
      HowToKorea — Kakao-style UI system
@@ -86,10 +86,22 @@
     .lang{order:3;width:100%;margin:2px -20px 0;padding:0 20px 10px}
   }
 
+  /* ---------- CHAPTER TABS ---------- */
+  .places{display:flex;gap:6px;overflow-x:auto;margin:0 -20px;padding:16px 20px 2px;
+    scrollbar-width:none;-ms-overflow-style:none}
+  .places::-webkit-scrollbar{display:none}
+  .place-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-2);
+    background:var(--white);color:var(--ink-2);font:inherit;font-size:13.5px;font-weight:600;
+    letter-spacing:-.02em;padding:9px 14px;border-radius:var(--r-pill);cursor:pointer;white-space:nowrap;
+    transition:background .15s,color .15s,border-color .15s}
+  .place-btn .em{font-size:14px;line-height:1}
+  .place-btn:hover{background:var(--fill-2)}
+  .place-btn[aria-selected="true"]{background:var(--gs-blue);border-color:var(--gs-blue);color:#fff}
+  .place-btn.soon{opacity:.45;cursor:default;border-style:dashed;color:var(--ink-4)}
+  .place-btn.soon:hover{background:var(--white)}
+
   /* ---------- INDEX ---------- */
-  .cover{padding:34px 0 26px}
-  .place-tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;
-    color:var(--gs-blue);background:var(--gs-tint);padding:6px 12px;border-radius:var(--r-pill)}
+  .cover{padding:22px 0 26px}
   .cover h1{font-size:clamp(25px,5.2vw,34px);line-height:1.32;letter-spacing:-.03em;
     margin:16px 0 10px;font-weight:700;word-break:keep-all}
   .cover p{font-size:15px;color:var(--ink-3);max-width:46ch;margin:0;line-height:1.65;word-break:keep-all}
@@ -291,14 +303,8 @@
 
 <!-- ===== INDEX ===== -->
 <main class="wrap index">
-  <section class="cover">
-    <span class="place-tag">🏪 <span data-en>Convenience Store</span><span data-ko>편의점</span><span data-ja>コンビニ</span><span data-zh>便利店</span><span data-es>Tienda de conveniencia</span><span data-ar>متجر صغير</span></span>
-    <h1><span data-en>Korean convenience stores, explained.</span><span data-ko>한국 편의점, 완전 정복.</span><span data-ja>韓国のコンビニ、まるわかり。</span><span data-zh>韩国便利店，完整指南。</span><span data-es>Tiendas de conveniencia coreanas, explicadas.</span><span data-ar>المتاجر الصغيرة الكورية، دليل كامل.</span></h1>
-    <p><span data-en>The machines, the payments, the little rules nobody tells you. Everything you'd want to know before you walk in — one guide at a time.</span><span data-ko>기계, 결제, 아무도 안 알려주는 소소한 규칙까지. 편의점에 들어가기 전 알면 좋은 모든 것을 하나씩 정리했어요.</span><span data-ja>機械、支払い、誰も教えてくれない小さなルールまで。コンビニに入る前に知っておきたいことを、ひとつずつまとめました。</span><span data-zh>机器、付款方式，还有没人告诉你的小规则。进入便利店前想知道的事，都按指南整理好了。</span><span data-es>Máquinas, pagos y pequeñas reglas que nadie te explica. Todo lo que conviene saber antes de entrar, guía por guía.</span><span data-ar>الأجهزة، الدفع، والقواعد الصغيرة التي لا يخبرك بها أحد. كل ما تحتاج معرفته قبل الدخول، دليلاً بعد دليل.</span></p>
-    <div class="statrow">
-      <div class="stat"><span data-en>Korea No.1 CVS <b>GS25</b> shows you how</span><span data-ko>대한민국 1등 편의점 <b>GS25</b>가 알려드립니다</span><span data-ja>韓国No.1コンビニ <b>GS25</b>がお教えします</span><span data-zh>韩国第一便利店 <b>GS25</b> 为你解答</span><span data-es>El N.º 1 de Corea, <b>GS25</b>, te lo explica</span><span data-ar><b>GS25</b>، المتجر الأول في كوريا، يشرح لك كل شيء</span></div>
-    </div>
-  </section>
+  <div id="places" class="places" role="tablist" aria-label="Chapters"></div>
+  <section class="cover" id="cover"></section>
   <div id="starter"></div>
   <div id="catalog"></div>
   <section class="closing">
@@ -311,7 +317,7 @@
 <!-- ===== DETAIL ===== -->
 <main class="wrap detail" id="detail"></main>
 
-<footer class="wrap">HowToKorea · <span data-en>Convenience Store chapter</span><span data-ko>편의점 편</span><span data-ja>コンビニ編</span><span data-zh>便利店篇</span><span data-es>Capítulo tiendas de conveniencia</span><span data-ar>فصل المتاجر الصغيرة</span></footer>
+<footer class="wrap" id="foot"></footer>
 
 <script>
 /* ============ ICONS (inline SVG, reused) ============ */
@@ -329,13 +335,204 @@ const IC = {
   pill:'<svg viewBox="0 0 48 48"><rect class="fill" x="7" y="17" width="34" height="14" rx="7" transform="rotate(-30 24 24)"/><path class="fill-d" d="M24 12.7L36.1 33.6a7 7 0 0 1-6 3.4l-6-10.4z"/></svg>',
   seat:'<svg viewBox="0 0 48 48"><path class="fill" d="M13 12a3 3 0 0 1 6 0v12h10V12a3 3 0 0 1 6 0v16H13z"/><rect class="fill-d" x="10" y="26" width="28" height="7" rx="3.5"/><rect class="fill-d" x="14" y="32" width="4.5" height="8" rx="2.25"/><rect class="fill-d" x="29.5" y="32" width="4.5" height="8" rx="2.25"/></svg>',
   trash:'<svg viewBox="0 0 48 48"><path class="fill" d="M13 17h22l-1.8 19a5 5 0 0 1-5 4.5H19.8a5 5 0 0 1-5-4.5z"/><rect class="fill-d" x="10" y="13" width="28" height="6" rx="3"/><rect class="fill-d" x="19" y="8" width="10" height="6" rx="3"/><rect x="20" y="23" width="3.2" height="12" rx="1.6" fill="#fff" opacity=".8"/><rect x="25" y="23" width="3.2" height="12" rx="1.6" fill="#fff" opacity=".8"/></svg>',
+  train:'<svg viewBox="0 0 48 48"><rect class="fill" x="11" y="5" width="26" height="31" rx="8"/><rect class="fill-d" x="15.5" y="11" width="17" height="9" rx="3.5"/><circle cx="18" cy="28" r="2.7" fill="#fff"/><circle cx="30" cy="28" r="2.7" fill="#fff"/><path class="fill-d" d="M16 36l-4.5 7h5.4l3-7zm16 0l4.5 7h-5.4l-3-7z"/></svg>',
+  gate:'<svg viewBox="0 0 48 48"><rect class="fill" x="6" y="18" width="10.5" height="23" rx="4.5"/><rect class="fill" x="31.5" y="18" width="10.5" height="23" rx="4.5"/><rect class="fill-d" x="16" y="22" width="16" height="5.5" rx="2.75"/><circle class="fill-d" cx="11.25" cy="11" r="5"/></svg>',
+  exit:'<svg viewBox="0 0 48 48"><rect class="fill" x="7" y="7" width="21" height="34" rx="6"/><circle cx="22.5" cy="24" r="2.4" fill="#fff"/><path class="fill-d" d="M42 24l-8.5-7.5v5H27v5h6.5V31z"/></svg>',
+  phone:'<svg viewBox="0 0 48 48"><rect class="fill" x="13" y="4" width="22" height="40" rx="7"/><rect class="fill-d" x="17" y="10" width="14" height="21" rx="3"/><rect x="20" y="36" width="8" height="3.2" rx="1.6" fill="#fff" opacity=".85"/></svg>',
+  plane:'<svg viewBox="0 0 48 48"><path class="fill" d="M24 4c2.3 0 3.7 2.5 3.7 6.4v6.6l14.3 8.4v4.7l-14.3-4.1v7.6l4.5 3.3v3.5L24 38.2l-8.2 2.2v-3.5l4.5-3.3V26L6 30.1v-4.7l14.3-8.4v-6.6C20.3 6.5 21.7 4 24 4z"/></svg>',
+  mat:'<svg viewBox="0 0 48 48"><g transform="rotate(-5 24 25)"><rect class="fill" x="6" y="14" width="36" height="22" rx="5"/><rect class="fill-d" x="6" y="19.5" width="36" height="4" rx="2" opacity=".8"/><rect class="fill-d" x="6" y="27.5" width="36" height="4" rx="2" opacity=".8"/></g></svg>',
+  bag:'<svg viewBox="0 0 48 48"><path class="fill" d="M10 16h28l-2.2 22a5 5 0 0 1-5 4.5H17.2a5 5 0 0 1-5-4.5z"/><path class="fill-d" d="M17 18v-3.5a7 7 0 0 1 14 0V18h-4.6v-3.5a2.4 2.4 0 0 0-4.8 0V18z"/></svg>',
+  bike:'<svg viewBox="0 0 48 48"><circle class="fill" cx="12" cy="31" r="9"/><circle class="fill" cx="36" cy="31" r="9"/><circle cx="12" cy="31" r="3.2" fill="#fff"/><circle cx="36" cy="31" r="3.2" fill="#fff"/><path class="fill-d" d="M19.4 14.9l3.5 1.9-6.1 11.5-3.5-1.9zM21 16.6h11v3.8H21zm7.8 1.1l3.5-1.7 6.4 13.2-3.5 1.7z"/><rect class="fill-d" x="27" y="8.5" width="9.5" height="3.6" rx="1.8"/></svg>',
+  star:'<svg viewBox="0 0 48 48"><path class="fill" d="M22 7l4.4 11.1L37 22l-10.6 3.9L22 37l-4.4-11.1L7 22l10.6-3.9z"/><circle class="fill-d" cx="38" cy="12" r="3.4"/><circle class="fill-d" cx="41" cy="30" r="2.4"/></svg>',
+  boat:'<svg viewBox="0 0 48 48"><path class="fill" d="M6 28h36l-3.8 9a5 5 0 0 1-4.6 3H14.4a5 5 0 0 1-4.6-3z"/><rect class="fill-d" x="12" y="14" width="24" height="11" rx="3.5"/><rect class="fill-d" x="21" y="6" width="6" height="6" rx="2"/></svg>',
+  bell:'<svg viewBox="0 0 48 48"><path class="fill" d="M24 8a12.5 12.5 0 0 1 12.5 12.5V28l3.5 5.5H8L11.5 28v-7.5A12.5 12.5 0 0 1 24 8z"/><rect class="fill-d" x="18.5" y="35" width="11" height="6.5" rx="3.25"/><rect class="fill-d" x="21.4" y="3" width="5.2" height="5.2" rx="2.6"/></svg>',
+  bowl:'<svg viewBox="0 0 48 48"><path class="fill" d="M7 23h34c0 9.4-7.6 17-17 17S7 32.4 7 23z"/><rect class="fill-d" x="5" y="20" width="38" height="5" rx="2.5"/><path class="fill-d" d="M18 8c-1.6 3 1.6 4 0 7 1 .4 2 .4 3 0 1.6-3-1.6-4 0-7-1-.4-2-.4-3 0zm9 0c-1.6 3 1.6 4 0 7 1 .4 2 .4 3 0 1.6-3-1.6-4 0-7-1-.4-2-.4-3 0z" opacity=".55"/></svg>',
+  receipt:'<svg viewBox="0 0 48 48"><path class="fill" d="M11 5h26v37l-4.3-3.1-4.3 3.1-4.4-3.1-4.3 3.1-4.4-3.1L11 42z"/><rect x="16" y="13" width="16" height="3.4" rx="1.7" fill="#fff" opacity=".92"/><rect x="16" y="20" width="11" height="3.4" rx="1.7" fill="#fff" opacity=".92"/></svg>',
   map:'<svg viewBox="0 0 48 48"><path class="fill" d="M24 5c-7 0-12 5-12 12 0 8 12 26 12 26s12-18 12-26c0-7-5-12-12-12z"/><circle cx="24" cy="17" r="5" fill="#fff"/></svg>'
 };
+
+/* ============ PLACES (chapters) ============ */
+const PLACES = [
+  {
+    "id": "cvs",
+    "emoji": "🏪",
+    "live": true,
+    "starter": [
+      "ramen",
+      "pay",
+      "eatin",
+      "trash"
+    ],
+    "name": {
+      "en": "Convenience Store",
+      "ko": "편의점",
+      "ja": "コンビニ",
+      "zh": "便利店",
+      "es": "Tienda de conveniencia",
+      "ar": "متجر صغير"
+    },
+    "h1": {
+      "en": "Korean convenience stores, explained.",
+      "ko": "한국 편의점, 완전 정복.",
+      "ja": "韓国のコンビニ、まるわかり。",
+      "zh": "韩国便利店，完整指南。",
+      "es": "Tiendas de conveniencia coreanas, explicadas.",
+      "ar": "المتاجر الصغيرة الكورية، دليل كامل."
+    },
+    "p": {
+      "en": "The machines, the payments, the little rules nobody tells you. Everything you'd want to know before you walk in — one guide at a time.",
+      "ko": "기계, 결제, 아무도 안 알려주는 소소한 규칙까지. 편의점에 들어가기 전 알면 좋은 모든 것을 하나씩 정리했어요.",
+      "ja": "機械、支払い、誰も教えてくれない小さなルールまで。コンビニに入る前に知っておきたいことを、ひとつずつまとめました。",
+      "zh": "机器、付款方式，还有没人告诉你的小规则。进入便利店前想知道的事，都按指南整理好了。",
+      "es": "Máquinas, pagos y pequeñas reglas que nadie te explica. Todo lo que conviene saber antes de entrar, guía por guía.",
+      "ar": "الأجهزة، الدفع، والقواعد الصغيرة التي لا يخبرك بها أحد. كل ما تحتاج معرفته قبل الدخول، دليلاً بعد دليل."
+    }
+  },
+  {
+    "id": "metro",
+    "emoji": "🚇",
+    "live": true,
+    "starter": [],
+    "name": {
+      "en": "Subway",
+      "ko": "지하철",
+      "ja": "地下鉄",
+      "zh": "地铁",
+      "es": "Metro",
+      "ar": "المترو"
+    },
+    "h1": {
+      "en": "The Seoul subway, made simple.",
+      "ko": "서울 지하철, 어렵지 않아요.",
+      "ja": "ソウルの地下鉄、シンプルに。",
+      "zh": "首尔地铁，一看就懂。",
+      "es": "El metro de Seúl, sin complicaciones.",
+      "ar": "مترو سيول، ببساطة."
+    },
+    "p": {
+      "en": "Which card, which gate, which direction — plus the quiet rules everyone follows once the doors close.",
+      "ko": "어떤 카드로, 어느 개찰구로, 어느 방향으로. 그리고 문이 닫힌 뒤 모두가 지키는 조용한 규칙들.",
+      "ja": "どのカードで、どの改札から、どの方向へ。そしてドアが閉まったあと、みんなが守る静かなルール。",
+      "zh": "用哪张卡、走哪个闸机、往哪个方向。还有车门关上后大家都在遵守的安静规矩。",
+      "es": "Qué tarjeta, qué torniquete, qué dirección, y las normas silenciosas que todos siguen al cerrarse las puertas.",
+      "ar": "أي بطاقة، أي بوابة، أي اتجاه — والقواعد الهادئة التي يتبعها الجميع بعد إغلاق الأبواب."
+    }
+  },
+  {
+    "id": "hangang",
+    "emoji": "🌊",
+    "live": true,
+    "starter": [],
+    "name": {
+      "en": "Han River",
+      "ko": "한강",
+      "ja": "漢江",
+      "zh": "汉江",
+      "es": "Río Han",
+      "ar": "نهر الهان"
+    },
+    "h1": {
+      "en": "A night at the Han River.",
+      "ko": "한강, 제대로 즐기기.",
+      "ja": "漢江の夜を、まるごと。",
+      "zh": "汉江之夜，玩得地道。",
+      "es": "Una noche en el río Han.",
+      "ar": "ليلة على نهر الهان."
+    },
+    "p": {
+      "en": "Mat down, ramen up, chicken on the way. The picnic locals have spent twenty years perfecting — here's how to join in.",
+      "ko": "돗자리 깔고, 라면 끓이고, 치킨은 배달로. 20년 넘게 다듬어진 서울 사람들의 피크닉, 그대로 따라 해보세요.",
+      "ja": "レジャーシートを敷いて、ラーメンを作って、チキンは配達で。ソウルっ子が20年かけて完成させたピクニックの作法。",
+      "zh": "铺上野餐垫，煮碗泡面，再叫份炸鸡。首尔人磨了二十年的野餐方式，照做就对了。",
+      "es": "Manta en el suelo, ramen caliente, pollo en camino. El picnic que los locales llevan veinte años perfeccionando.",
+      "ar": "افرد السجادة، جهّز الراميون، واطلب الدجاج. نزهة صقلها أهل سيول على مدى عشرين عاماً."
+    }
+  },
+  {
+    "id": "dining",
+    "emoji": "🍚",
+    "live": true,
+    "starter": [],
+    "name": {
+      "en": "Restaurants",
+      "ko": "식당",
+      "ja": "食堂",
+      "zh": "餐厅",
+      "es": "Restaurantes",
+      "ar": "المطاعم"
+    },
+    "h1": {
+      "en": "Eating out in Korea.",
+      "ko": "한국 식당, 이렇게 먹어요.",
+      "ja": "韓国の食堂での食べ方。",
+      "zh": "在韩国下馆子。",
+      "es": "Comer fuera en Corea.",
+      "ar": "تناول الطعام في المطاعم الكورية."
+    },
+    "p": {
+      "en": "Sit yourself down, press the button, refill the side dishes. Nobody explains any of it — so here it is, in order.",
+      "ko": "알아서 앉고, 벨을 누르고, 반찬은 더 달라고 하면 됩니다. 아무도 안 알려주는 순서를 정리했어요.",
+      "ja": "自分で座って、ベルを押して、おかずはおかわり。誰も教えてくれない順番をまとめました。",
+      "zh": "自己找位子、按呼叫铃、小菜可以续。没人会告诉你的顺序，都在这里。",
+      "es": "Siéntate solo, pulsa el timbre, pide más banchan. Nadie te lo explica: aquí está, paso a paso.",
+      "ar": "اجلس بنفسك، اضغط الزر، وأعد تعبئة المقبلات. لا أحد يشرح ذلك — إليك الترتيب."
+    }
+  },
+  {
+    "id": "taxi",
+    "emoji": "🚕",
+    "live": false,
+    "name": {
+      "en": "Taxi & Bus",
+      "ko": "택시·버스",
+      "ja": "タクシー・バス",
+      "zh": "出租车与公交",
+      "es": "Taxi y autobús",
+      "ar": "التاكسي والحافلة"
+    }
+  },
+  {
+    "id": "clinic",
+    "emoji": "💊",
+    "live": false,
+    "name": {
+      "en": "Pharmacy & Clinic",
+      "ko": "약국·병원",
+      "ja": "薬局・病院",
+      "zh": "药店与医院",
+      "es": "Farmacia y clínica",
+      "ar": "الصيدلية والعيادة"
+    }
+  },
+  {
+    "id": "shopping",
+    "emoji": "🛍️",
+    "live": false,
+    "name": {
+      "en": "Shopping & Tax Refund",
+      "ko": "쇼핑·택스리펀",
+      "ja": "買い物・免税",
+      "zh": "购物与退税",
+      "es": "Compras y devolución de impuestos",
+      "ar": "التسوق واسترداد الضريبة"
+    }
+  }
+];
+const BRAND = {
+  "en": "Korea No.1 CVS <b>GS25</b> shows you how",
+  "ko": "대한민국 1등 편의점 <b>GS25</b>가 알려드립니다",
+  "ja": "韓国No.1コンビニ <b>GS25</b>がお教えします",
+  "zh": "韩国第一便利店 <b>GS25</b> 为你解答",
+  "es": "El N.º 1 de Corea, <b>GS25</b>, te lo explica",
+  "ar": "<b>GS25</b>، المتجر الأول في كوريا، يشرح لك كل شيء"
+};
+let PLACE = 'cvs';
 
 /* ============ CATEGORIES ============ */
 const CATS = [
   {
     "id": "machines",
+    "place": "cvs",
     "en": "Machines",
     "ko": "기계 사용법",
     "ja": "機械の使い方",
@@ -353,6 +550,7 @@ const CATS = [
   },
   {
     "id": "payment",
+    "place": "cvs",
     "en": "Payment & Top-ups",
     "ko": "결제·충전",
     "ja": "支払い・チャージ",
@@ -370,6 +568,7 @@ const CATS = [
   },
   {
     "id": "services",
+    "place": "cvs",
     "en": "What You Can Do",
     "ko": "편의점에서 되는 일",
     "ja": "コンビニでできること",
@@ -387,6 +586,7 @@ const CATS = [
   },
   {
     "id": "etiquette",
+    "place": "cvs",
     "en": "Etiquette",
     "ko": "매너",
     "ja": "マナー",
@@ -401,6 +601,114 @@ const CATS = [
     },
     "es": "Etiqueta",
     "ar": "آداب الاستخدام"
+  },
+{
+    "id": "metro-basic",
+    "place": "metro",
+    "en": "Riding the Subway",
+    "ko": "지하철 타는 법",
+    "ja": "地下鉄の乗り方",
+    "zh": "地铁乘坐方法",
+    "es": "Cómo viajar en metro",
+    "ar": "كيفية ركوب المترو",
+    "sub": {
+      "en": "Cards · gates · platforms · exits",
+      "ko": "카드·개찰구·승강장·출구",
+      "ja": "カード・改札・ホーム・出口",
+      "zh": "交通卡·闸机·站台·出口",
+      "es": "Tarjetas · torniquetes · andenes · salidas",
+      "ar": "البطاقات · البوابات · الأرصفة · المخارج"
+    }
+  },
+  {
+    "id": "metro-etiquette",
+    "place": "metro",
+    "en": "Onboard Manners",
+    "ko": "지하철 매너",
+    "ja": "車内マナー",
+    "zh": "车厢礼仪",
+    "es": "Modales a bordo",
+    "ar": "آداب داخل القطار",
+    "sub": {
+      "en": "Seats · quiet · last train",
+      "ko": "좌석·정숙·막차",
+      "ja": "座席・静かさ・終電",
+      "zh": "座位·安静·末班车",
+      "es": "Asientos · silencio · último tren",
+      "ar": "المقاعد · الهدوء · آخر قطار"
+    }
+  },
+  {
+    "id": "hangang-picnic",
+    "place": "hangang",
+    "en": "The Picnic",
+    "ko": "한강 피크닉",
+    "ja": "漢江ピクニック",
+    "zh": "汉江野餐",
+    "es": "El picnic",
+    "ar": "النزهة",
+    "sub": {
+      "en": "Mats · ramen · delivery",
+      "ko": "돗자리·라면·배달",
+      "ja": "レジャーシート・ラーメン・配達",
+      "zh": "野餐垫·泡面·外送",
+      "es": "Mantas · ramen · reparto",
+      "ar": "السجادة · الراميون · التوصيل"
+    }
+  },
+  {
+    "id": "hangang-play",
+    "place": "hangang",
+    "en": "More to Do",
+    "ko": "더 즐기기",
+    "ja": "もっと楽しむ",
+    "zh": "更多玩法",
+    "es": "Más que hacer",
+    "ar": "المزيد للاستمتاع",
+    "sub": {
+      "en": "Bikes · night views · ferries",
+      "ko": "자전거·야경·유람선",
+      "ja": "自転車・夜景・遊覧船",
+      "zh": "自行车·夜景·游船",
+      "es": "Bicis · vistas nocturnas · ferris",
+      "ar": "الدراجات · المناظر الليلية · العبّارات"
+    }
+  },
+  {
+    "id": "dining-order",
+    "place": "dining",
+    "en": "Sitting & Ordering",
+    "ko": "자리부터 주문까지",
+    "ja": "着席から注文まで",
+    "zh": "入座与点餐",
+    "es": "Sentarse y pedir",
+    "ar": "الجلوس والطلب",
+    "sub": {
+      "en": "Tables · call buttons · portions",
+      "ko": "테이블·호출벨·인분",
+      "ja": "席・呼び出しベル・人前",
+      "zh": "座位·呼叫铃·份量",
+      "es": "Mesas · timbres · raciones",
+      "ar": "الطاولات · أزرار النداء · الحصص"
+    }
+  },
+  {
+    "id": "dining-manner",
+    "place": "dining",
+    "en": "At the Table",
+    "ko": "식사 매너",
+    "ja": "食事のマナー",
+    "zh": "用餐礼仪",
+    "es": "En la mesa",
+    "ar": "على المائدة",
+    "sub": {
+      "en": "Banchan · sharing · paying",
+      "ko": "반찬·나눠 먹기·계산",
+      "ja": "おかず・取り分け・会計",
+      "zh": "小菜·分食·结账",
+      "es": "Banchan · compartir · pagar",
+      "ar": "المقبلات · المشاركة · الدفع"
+    }
   }
 ];
 
@@ -408,6 +716,7 @@ const CATS = [
 const GUIDES = [
   {
     "id": "ramen",
+    "place": "cvs",
     "ask": {"ko": "라면 온수기는 어디에 있어요?", "rom": "Ramyeon onsugi-neun eodie isseoyo?", "tr": {"en": "Where is the hot-water machine for ramen?", "ja": "ラーメン用のお湯の機械はどこですか？", "zh": "泡面的热水机在哪里？", "es": "¿Dónde está la máquina de agua caliente para el ramen?", "ar": "أين آلة الماء الساخن للراميون؟"}},
     "cat": "machines",
     "icon": "cup",
@@ -679,6 +988,7 @@ const GUIDES = [
   },
   {
     "id": "selfcheckout",
+    "place": "cvs",
     "ask": {"ko": "셀프 계산대 사용을 도와주시겠어요?", "rom": "Selpeu gyesandae sayong-eul dowajusigesseoyo?", "tr": {"en": "Could you help me use the self-checkout?", "ja": "セルフレジの使い方を手伝ってもらえますか？", "zh": "可以帮我用一下自助收银机吗？", "es": "¿Me ayuda a usar la caja de autoservicio?", "ar": "هل يمكنك مساعدتي في استخدام آلة الدفع الذاتي؟"}},
     "cat": "machines",
     "icon": "scan",
@@ -950,6 +1260,7 @@ const GUIDES = [
   },
   {
     "id": "pay",
+    "place": "cvs",
     "ask": {"ko": "해외 카드로 결제 되나요?", "rom": "Haeoe kadeu-ro gyeolje doenayo?", "tr": {"en": "Can I pay with a foreign card?", "ja": "海外のカードで支払えますか？", "zh": "可以用境外银行卡付款吗？", "es": "¿Puedo pagar con una tarjeta extranjera?", "ar": "هل يمكنني الدفع ببطاقة أجنبية؟"}},
     "cat": "payment",
     "icon": "card",
@@ -1191,6 +1502,7 @@ const GUIDES = [
   },
   {
     "id": "tmoney",
+    "place": "cvs",
     "ask": {"ko": "티머니 카드 하나 주세요. 충전도 부탁해요.", "rom": "Timeoni kadeu hana juseyo. Chungjeon-do butakaeyo.", "tr": {"en": "One T-money card, please — and a top-up.", "ja": "T-moneyカードを1枚ください。チャージもお願いします。", "zh": "请给我一张T-money卡，顺便帮我充值。", "es": "Una tarjeta T-money, por favor — y una recarga.", "ar": "بطاقة T-money واحدة من فضلك — مع شحن رصيد."}},
     "cat": "payment",
     "icon": "tmoney",
@@ -1432,6 +1744,7 @@ const GUIDES = [
   },
   {
     "id": "parcel",
+    "place": "cvs",
     "ask": {"ko": "택배를 보내고 싶어요.", "rom": "Taekbae-reul bonaego sipeoyo.", "tr": {"en": "I'd like to send a parcel.", "ja": "宅配便を送りたいです。", "zh": "我想寄个快递。", "es": "Quisiera enviar un paquete.", "ar": "أود إرسال طرد."}},
     "cat": "services",
     "icon": "box",
@@ -1703,6 +2016,7 @@ const GUIDES = [
   },
   {
     "id": "atm",
+    "place": "cvs",
     "ask": {"ko": "이 ATM에서 해외 카드로 출금 되나요?", "rom": "I ATM-eseo haeoe kadeu-ro chulgeum doenayo?", "tr": {"en": "Can I withdraw cash here with a foreign card?", "ja": "このATMで海外のカードで出金できますか？", "zh": "这台ATM可以用境外卡取现吗？", "es": "¿Puedo sacar efectivo aquí con una tarjeta extranjera?", "ar": "هل يمكنني سحب نقود هنا ببطاقة أجنبية؟"}},
     "cat": "services",
     "icon": "atm",
@@ -1944,6 +2258,7 @@ const GUIDES = [
   },
   {
     "id": "medicine",
+    "place": "cvs",
     "ask": {"ko": "진통제 있어요?", "rom": "Jintongje isseoyo?", "tr": {"en": "Do you have painkillers?", "ja": "痛み止めはありますか？", "zh": "有止痛药吗？", "es": "¿Tienen analgésicos?", "ar": "هل لديكم مسكّن للألم؟"}},
     "cat": "services",
     "icon": "pill",
@@ -2185,6 +2500,7 @@ const GUIDES = [
   },
   {
     "id": "eatin",
+    "place": "cvs",
     "ask": {"ko": "여기서 먹어도 되나요?", "rom": "Yeogiseo meogeodo doenayo?", "tr": {"en": "Is it okay to eat here?", "ja": "ここで食べてもいいですか？", "zh": "可以在这里吃吗？", "es": "¿Puedo comer aquí?", "ar": "هل يمكنني الأكل هنا؟"}},
     "cat": "etiquette",
     "icon": "seat",
@@ -2426,6 +2742,7 @@ const GUIDES = [
   },
   {
     "id": "trash",
+    "place": "cvs",
     "ask": {"ko": "이건 어디에 버려요?", "rom": "Igeon eodie beoryeoyo?", "tr": {"en": "Where should I throw this away?", "ja": "これはどこに捨てればいいですか？", "zh": "这个应该扔在哪里？", "es": "¿Dónde tiro esto?", "ar": "أين أرمي هذا؟"}},
     "cat": "etiquette",
     "icon": "trash",
@@ -2664,6 +2981,2613 @@ const GUIDES = [
       ],
       "close": "فرز كوب بالطريقة المحلية أمر صغير، لكنه طريقة للتوقف عن كونك زائراً والبدء في <u>الشعور بالانتماء</u>."
     }
+  },
+{
+    "id": "metro-start",
+    "place": "metro",
+    "cat": "metro-basic",
+    "icon": "train",
+    "live": true,
+    "ask": {
+      "ko": "이 카드로 지하철 탈 수 있어요?",
+      "rom": "I kadeu-ro jihacheol tal su isseoyo?",
+      "tr": {
+        "en": "Can I ride the subway with this card?",
+        "ja": "このカードで地下鉄に乗れますか？",
+        "zh": "这张卡可以坐地铁吗？",
+        "es": "¿Puedo tomar el metro con esta tarjeta?",
+        "ar": "هل يمكنني ركوب المترو بهذه البطاقة؟"
+      }
+    },
+    "en": {
+      "title": "Ride the subway, start to finish",
+      "short": "Card, gate, platform, done",
+      "sub": "Seoul's subway is cheap, fast and signed in English. The only part that trips people up is direction — and that takes one glance to fix.",
+      "meta": [
+        "4 steps",
+        "~5 min",
+        "English signage"
+      ],
+      "steps": [
+        {
+          "ic": "card",
+          "t": "Get a transit card first",
+          "b": "Buy a T-money card at any GS25 or a station machine, then load cash onto it. Single tickets exist, but they need a deposit and a refund trip.",
+          "tip": "Foreign credit cards usually won't tap at the gate. Cash loaded on T-money always works."
+        },
+        {
+          "ic": "phone",
+          "t": "Use Naver Map or KakaoMap",
+          "b": "Google Maps can't give transit or walking directions inside Korea. Both Korean apps have English, and they tell you which car to board."
+        },
+        {
+          "ic": "gate",
+          "t": "Tap in at the gate",
+          "b": "Hold the card flat on the pad and walk through. Your balance flashes on the screen. Keep the card — you tap again on the way out."
+        },
+        {
+          "ic": "train",
+          "t": "Check the direction, not the line",
+          "b": "Platforms are labelled with the final station, never with north or east. Match the last station name in your app to the sign above the platform.",
+          "tip": "Wrong side? Most stations let you cross over inside the gates. A few don't — look for the crossover sign before you tap in."
+        }
+      ],
+      "dos": [
+        "Load cash on a T-money card",
+        "Read the last station name",
+        "Keep the card until you exit"
+      ],
+      "donts": [
+        "Trust Google Maps for routes",
+        "Tap in with a foreign credit card",
+        "Bin the card after one ride"
+      ],
+      "close": "Once you can read a platform sign, Seoul <u>gets a lot smaller</u> — and everything else on this list gets easier."
+    },
+    "ko": {
+      "title": "지하철 처음 타기",
+      "short": "카드부터 승강장까지",
+      "sub": "서울 지하철은 싸고 빠르고 영어 안내도 잘 돼 있어요. 헷갈리는 건 딱 하나, 방향. 그것도 한 번만 보면 해결됩니다.",
+      "meta": [
+        "4단계",
+        "약 5분",
+        "영어 안내 있음"
+      ],
+      "steps": [
+        {
+          "ic": "card",
+          "t": "교통카드부터 준비하기",
+          "b": "GS25나 역 무인기에서 T-money 카드를 사고 현금을 충전하세요. 1회용 승차권도 있지만 보증금을 내고 다시 반환해야 합니다.",
+          "tip": "해외 신용카드는 개찰구에서 대부분 안 찍혀요. 현금을 충전한 교통카드가 가장 확실합니다."
+        },
+        {
+          "ic": "phone",
+          "t": "네이버지도나 카카오맵 쓰기",
+          "b": "한국에서는 구글맵으로 대중교통·도보 길찾기가 안 됩니다. 두 앱 모두 영어를 지원하고, 몇 번째 칸에 타야 하는지까지 알려줘요."
+        },
+        {
+          "ic": "gate",
+          "t": "개찰구에 카드 태그하기",
+          "b": "단말기에 카드를 평평하게 대고 지나가세요. 화면에 잔액이 뜹니다. 나갈 때 한 번 더 찍어야 하니 카드는 꼭 챙기세요."
+        },
+        {
+          "ic": "train",
+          "t": "호선이 아니라 '방향'을 보기",
+          "b": "승강장은 동서남북이 아니라 종착역 이름으로 표시됩니다. 앱에 뜬 마지막 역 이름을 승강장 위 안내판과 맞춰보세요.",
+          "tip": "반대편으로 갔다면 대부분 역은 개찰구 안에서 건너갈 수 있어요. 안 되는 역도 있으니 태그 전에 횡단 안내를 확인하세요."
+        }
+      ],
+      "dos": [
+        "교통카드에 현금 충전하기",
+        "종착역 이름 확인하기",
+        "나갈 때까지 카드 챙기기"
+      ],
+      "donts": [
+        "구글맵으로 길찾기",
+        "해외 신용카드로 태그하기",
+        "한 번 타고 카드 버리기"
+      ],
+      "close": "승강장 안내판을 읽을 수 있게 되는 순간 <u>서울이 갑자기 작아집니다</u>. 나머지는 전부 그다음 문제예요."
+    },
+    "ja": {
+      "title": "地下鉄にはじめて乗る",
+      "short": "カードからホームまで",
+      "sub": "ソウルの地下鉄は安くて速く、英語表記も充実。つまずくのは「方向」だけ。それも一度見れば分かります。",
+      "meta": [
+        "4ステップ",
+        "約5分",
+        "英語表記あり"
+      ],
+      "steps": [
+        {
+          "ic": "card",
+          "t": "まず交通カードを用意",
+          "b": "GS25や駅の券売機でT-moneyカードを買い、現金をチャージします。1回用乗車券もありますが、保証金を払って返却する手間がかかります。",
+          "tip": "海外発行のクレジットカードは改札でほぼ反応しません。現金チャージのT-moneyが確実です。"
+        },
+        {
+          "ic": "phone",
+          "t": "NAVERマップかKakaoMapを使う",
+          "b": "韓国ではGoogleマップの乗換・徒歩ルート検索が使えません。どちらのアプリも英語対応で、何両目に乗ればいいかまで教えてくれます。"
+        },
+        {
+          "ic": "gate",
+          "t": "改札でカードをタッチ",
+          "b": "読み取り部にカードを平らに当てて通ります。画面に残高が出ます。出るときにもう一度タッチするので、カードは必ず持っておきましょう。"
+        },
+        {
+          "ic": "train",
+          "t": "路線ではなく「行き先」を見る",
+          "b": "ホームは方角ではなく終着駅名で表示されます。アプリに出た最終駅名を、ホーム上の案内板と照らし合わせてください。",
+          "tip": "逆方向に来てしまっても、多くの駅は改札内で反対側へ渡れます。渡れない駅もあるので、タッチ前に確認を。"
+        }
+      ],
+      "dos": [
+        "T-moneyに現金をチャージ",
+        "終着駅の名前を確認",
+        "出るまでカードを持っておく"
+      ],
+      "donts": [
+        "Googleマップで経路検索",
+        "海外クレジットカードでタッチ",
+        "1回乗ってカードを捨てる"
+      ],
+      "close": "ホームの案内板が読めた瞬間、<u>ソウルは急に小さくなります</u>。あとのことは全部そのあとの話です。"
+    },
+    "zh": {
+      "title": "第一次坐地铁",
+      "short": "从交通卡到站台",
+      "sub": "首尔地铁便宜、快捷，英文标识齐全。真正会让人卡住的只有一件事——方向。而那只需看一眼。",
+      "meta": [
+        "4个步骤",
+        "约5分钟",
+        "有英文标识"
+      ],
+      "steps": [
+        {
+          "ic": "card",
+          "t": "先准备一张交通卡",
+          "b": "在任意 GS25 或车站自助机购买 T-money 卡，然后充值现金。单程票也有，但要付押金并跑一趟退还。",
+          "tip": "境外信用卡在闸机上多半刷不过。充了现金的 T-money 最稳妥。"
+        },
+        {
+          "ic": "phone",
+          "t": "用 Naver 地图或 KakaoMap",
+          "b": "在韩国，Google 地图无法提供公交和步行路线。这两款韩国应用都有英文，还会告诉你该上第几节车厢。"
+        },
+        {
+          "ic": "gate",
+          "t": "在闸机刷卡",
+          "b": "把卡平放在感应区上直接通过，屏幕会显示余额。出站时还要再刷一次，卡千万别丢。"
+        },
+        {
+          "ic": "train",
+          "t": "看方向，别只看线路",
+          "b": "站台是用终点站名标示的，不是东西南北。把应用里显示的终点站名和站台上方的指示牌对上就行。",
+          "tip": "上错方向？大多数车站可以在闸机内换到对面。少数不行，刷卡前先看有没有换乘对侧的指示。"
+        }
+      ],
+      "dos": [
+        "给 T-money 充现金",
+        "确认终点站站名",
+        "出站前保管好卡"
+      ],
+      "donts": [
+        "用 Google 地图查路线",
+        "用境外信用卡刷闸机",
+        "坐一次就把卡扔了"
+      ],
+      "close": "能看懂站台指示牌的那一刻，<u>首尔忽然就变小了</u>。剩下的都是之后的事。"
+    },
+    "es": {
+      "title": "Tomar el metro por primera vez",
+      "short": "Tarjeta, torniquete, andén",
+      "sub": "El metro de Seúl es barato, rápido y está señalizado en inglés. Lo único que confunde es la dirección, y eso se resuelve de un vistazo.",
+      "meta": [
+        "4 pasos",
+        "~5 min",
+        "Señalización en inglés"
+      ],
+      "steps": [
+        {
+          "ic": "card",
+          "t": "Consigue primero una tarjeta de transporte",
+          "b": "Compra una T-money en cualquier GS25 o en una máquina de estación y cárgale efectivo. Los billetes sencillos existen, pero exigen depósito y un viaje de vuelta para recuperarlo.",
+          "tip": "Las tarjetas de crédito extranjeras casi nunca funcionan en el torniquete. El efectivo cargado en T-money siempre sí."
+        },
+        {
+          "ic": "phone",
+          "t": "Usa Naver Map o KakaoMap",
+          "b": "Google Maps no ofrece rutas de transporte ni a pie dentro de Corea. Ambas apps coreanas tienen inglés y te dicen en qué vagón subir."
+        },
+        {
+          "ic": "gate",
+          "t": "Pasa la tarjeta en el torniquete",
+          "b": "Apoya la tarjeta plana sobre el lector y cruza. La pantalla muestra tu saldo. Guárdala: vuelves a pasarla al salir."
+        },
+        {
+          "ic": "train",
+          "t": "Fíjate en la dirección, no en la línea",
+          "b": "Los andenes se identifican por la estación final, nunca por puntos cardinales. Compara el último nombre que da tu app con el cartel del andén.",
+          "tip": "¿Andén equivocado? En la mayoría de estaciones puedes cruzar sin salir. En algunas no: busca el cartel de cambio de sentido antes de pasar."
+        }
+      ],
+      "dos": [
+        "Cargar efectivo en la T-money",
+        "Leer el nombre de la estación final",
+        "Guardar la tarjeta hasta salir"
+      ],
+      "donts": [
+        "Fiarte de Google Maps",
+        "Pasar una tarjeta de crédito extranjera",
+        "Tirar la tarjeta tras un viaje"
+      ],
+      "close": "En cuanto sabes leer un cartel de andén, <u>Seúl se vuelve mucho más pequeña</u>, y todo lo demás resulta más fácil."
+    },
+    "ar": {
+      "title": "ركوب المترو لأول مرة",
+      "short": "البطاقة، البوابة، الرصيف",
+      "sub": "مترو سيول رخيص وسريع ولافتاته بالإنجليزية. الشيء الوحيد المربك هو الاتجاه، وحلّه نظرة واحدة.",
+      "meta": [
+        "٤ خطوات",
+        "~٥ دقائق",
+        "لافتات إنجليزية"
+      ],
+      "steps": [
+        {
+          "ic": "card",
+          "t": "احصل أولاً على بطاقة نقل",
+          "b": "اشترِ بطاقة T-money من أي فرع GS25 أو من آلة في المحطة، ثم اشحنها نقداً. التذاكر المفردة موجودة لكنها تتطلب تأميناً ورحلة لاستعادته.",
+          "tip": "بطاقات الائتمان الأجنبية غالباً لا تعمل على البوابة. الشحن النقدي على T-money يعمل دائماً."
+        },
+        {
+          "ic": "phone",
+          "t": "استخدم Naver Map أو KakaoMap",
+          "b": "خرائط Google لا توفر مسارات المواصلات أو المشي داخل كوريا. التطبيقان الكوريان يدعمان الإنجليزية ويحددان لك العربة المناسبة."
+        },
+        {
+          "ic": "gate",
+          "t": "مرّر البطاقة عند البوابة",
+          "b": "ضع البطاقة مسطحة على القارئ وامضِ. تظهر لك الرصيد على الشاشة. احتفظ بالبطاقة، فستمررها مرة أخرى عند الخروج."
+        },
+        {
+          "ic": "train",
+          "t": "انظر إلى الاتجاه لا إلى الخط",
+          "b": "تُعنون الأرصفة باسم المحطة الأخيرة لا بالجهات. طابق اسم المحطة الأخيرة في التطبيق مع اللوحة فوق الرصيف.",
+          "tip": "الرصيف الخطأ؟ معظم المحطات تتيح العبور من الداخل. بعضها لا، فابحث عن لافتة العبور قبل التمرير."
+        }
+      ],
+      "dos": [
+        "اشحن T-money نقداً",
+        "اقرأ اسم المحطة الأخيرة",
+        "احتفظ بالبطاقة حتى الخروج"
+      ],
+      "donts": [
+        "الاعتماد على خرائط Google",
+        "تمرير بطاقة ائتمان أجنبية",
+        "رمي البطاقة بعد رحلة واحدة"
+      ],
+      "close": "ما إن تقرأ لافتة الرصيف حتى <u>تصغر سيول كثيراً</u>، ويصبح كل ما تبقّى أسهل."
+    }
+  },
+  {
+    "id": "metro-transfer",
+    "place": "metro",
+    "cat": "metro-basic",
+    "icon": "exit",
+    "live": true,
+    "ask": {
+      "ko": "몇 번 출구로 나가야 돼요?",
+      "rom": "Myeot beon chulgu-ro nagaya dwaeyo?",
+      "tr": {
+        "en": "Which exit number should I take?",
+        "ja": "何番出口から出ればいいですか？",
+        "zh": "我该从几号出口出去？",
+        "es": "¿Por qué número de salida debo salir?",
+        "ar": "من أي رقم مخرج يجب أن أخرج؟"
+      }
+    },
+    "en": {
+      "title": "Transfer, then find the right exit",
+      "short": "Colours, 30 minutes, exit numbers",
+      "sub": "Transfers are free and colour-coded, so the walking is the hard part. The exit number matters more than the station name — pick wrong and you're a block away.",
+      "meta": [
+        "4 steps",
+        "Free transfers",
+        "Exit numbers"
+      ],
+      "steps": [
+        {
+          "ic": "gate",
+          "t": "Follow the colour, not the words",
+          "b": "Every line has a colour. Transfer corridors are painted and signed in that colour, so you can follow line 2's green all the way without reading a word."
+        },
+        {
+          "ic": "timer",
+          "t": "You have 30 minutes",
+          "b": "Transfers between subway lines and city buses are free within 30 minutes, as long as you tap out and in with the same card. The fare is distance-based, not per ride."
+        },
+        {
+          "ic": "exit",
+          "t": "Exits are numbered, and the number is the address",
+          "b": "Koreans give directions as 'Exit 6, then straight'. Big stations have more than fifteen exits that surface on different streets — pick the number, not the compass.",
+          "tip": "Naver Map and KakaoMap show the exit number in the route result. Screenshot it before you go underground — signal drops in the tunnels."
+        },
+        {
+          "ic": "map",
+          "t": "Check the neighbourhood map before you climb",
+          "b": "Every exit has a board with the streets and buildings above it. Ten seconds there saves you two flights of stairs in the wrong direction."
+        }
+      ],
+      "dos": [
+        "Follow the line colour",
+        "Tap out with the same card",
+        "Note the exit number first"
+      ],
+      "donts": [
+        "Leave the gates to transfer",
+        "Guess the exit and climb",
+        "Assume all exits are close together"
+      ],
+      "close": "Exit numbers are the quiet key to Seoul — locals navigate by them, and <u>now so can you</u>."
+    },
+    "ko": {
+      "title": "환승하고 출구 찾기",
+      "short": "색깔, 30분, 출구 번호",
+      "sub": "환승은 무료이고 색깔로 안내돼서 사실 걷는 게 제일 어렵습니다. 그리고 역 이름보다 중요한 건 출구 번호예요.",
+      "meta": [
+        "4단계",
+        "환승 무료",
+        "출구 번호"
+      ],
+      "steps": [
+        {
+          "ic": "gate",
+          "t": "글자 말고 색깔을 따라가기",
+          "b": "모든 호선에는 고유 색이 있습니다. 환승 통로는 그 색으로 칠해지고 표시되니, 2호선이면 초록색만 따라가도 도착해요."
+        },
+        {
+          "ic": "timer",
+          "t": "환승 시간은 30분",
+          "b": "같은 카드로 찍으면 지하철끼리, 지하철과 시내버스 사이 환승이 30분 안에 무료입니다. 요금은 탄 횟수가 아니라 이동 거리로 계산돼요."
+        },
+        {
+          "ic": "exit",
+          "t": "출구 번호가 곧 주소",
+          "b": "한국에서는 '6번 출구로 나와서 직진'처럼 길을 알려줍니다. 큰 역은 출구가 15개가 넘고 각각 다른 길로 나가요. 방향이 아니라 번호를 기억하세요.",
+          "tip": "네이버지도·카카오맵 길찾기 결과에 출구 번호가 같이 나옵니다. 지하로 내려가기 전에 캡처해 두세요. 터널 안에서는 신호가 끊깁니다."
+        },
+        {
+          "ic": "map",
+          "t": "올라가기 전에 주변 지도 보기",
+          "b": "출구마다 위쪽 도로와 건물이 그려진 안내판이 있어요. 여기서 10초만 쓰면 반대 방향 계단 두 층을 아낄 수 있습니다."
+        }
+      ],
+      "dos": [
+        "호선 색깔 따라가기",
+        "같은 카드로 태그하기",
+        "출구 번호 먼저 확인하기"
+      ],
+      "donts": [
+        "환승하려고 개찰구 나가기",
+        "출구 번호 대충 찍고 올라가기",
+        "출구끼리 다 가깝다고 생각하기"
+      ],
+      "close": "출구 번호는 서울을 읽는 조용한 열쇠입니다. 여기 사람들은 그걸로 길을 찾고, <u>이제 당신도 그렇게 됩니다</u>."
+    },
+    "ja": {
+      "title": "乗り換えて、正しい出口へ",
+      "short": "色・30分・出口番号",
+      "sub": "乗り換えは無料で色分けされているので、大変なのは歩く距離だけ。そして駅名より大事なのが出口番号です。",
+      "meta": [
+        "4ステップ",
+        "乗換無料",
+        "出口番号"
+      ],
+      "steps": [
+        {
+          "ic": "gate",
+          "t": "文字ではなく色を追う",
+          "b": "各路線には固有の色があります。乗換通路はその色で塗られ表示されるので、2号線なら緑だけを追えばたどり着けます。"
+        },
+        {
+          "ic": "timer",
+          "t": "乗り換えは30分以内",
+          "b": "同じカードでタッチすれば、地下鉄同士・地下鉄と市内バスの乗り換えが30分以内は無料。運賃は回数ではなく移動距離で決まります。"
+        },
+        {
+          "ic": "exit",
+          "t": "出口番号が住所そのもの",
+          "b": "韓国では「6番出口を出てまっすぐ」と道を教えます。大きな駅は出口が15以上あり、それぞれ別の通りに出ます。方角ではなく番号を覚えてください。",
+          "tip": "NAVERマップ・KakaoMapの検索結果に出口番号が出ます。地下に降りる前にスクリーンショットを。トンネル内は電波が届きません。"
+        },
+        {
+          "ic": "map",
+          "t": "階段を上る前に周辺地図を見る",
+          "b": "出口ごとに地上の道路と建物を描いた案内板があります。ここで10秒使えば、逆方向の階段2階分を節約できます。"
+        }
+      ],
+      "dos": [
+        "路線の色を追う",
+        "同じカードでタッチする",
+        "先に出口番号を確認する"
+      ],
+      "donts": [
+        "乗り換えで改札を出る",
+        "出口番号を当てずっぽうで上がる",
+        "出口はどれも近いと思い込む"
+      ],
+      "close": "出口番号はソウルを読むための静かな鍵です。地元の人はそれで歩き、<u>これであなたも同じように歩けます</u>。"
+    },
+    "zh": {
+      "title": "换乘，然后找对出口",
+      "short": "颜色、30分钟、出口编号",
+      "sub": "换乘免费且有颜色引导，真正累人的只是走路。而比站名更重要的，是出口编号。",
+      "meta": [
+        "4个步骤",
+        "换乘免费",
+        "出口编号"
+      ],
+      "steps": [
+        {
+          "ic": "gate",
+          "t": "跟着颜色走，别看字",
+          "b": "每条线路都有专属颜色。换乘通道会用该颜色涂装和标示，坐 2 号线只要一路跟着绿色就能到。"
+        },
+        {
+          "ic": "timer",
+          "t": "换乘时限是 30 分钟",
+          "b": "用同一张卡刷卡，地铁之间、地铁与市内公交之间 30 分钟内换乘免费。票价按里程算，不按乘坐次数。"
+        },
+        {
+          "ic": "exit",
+          "t": "出口编号就是地址",
+          "b": "韩国人指路会说「6 号出口出来直走」。大站出口超过 15 个，各自通往不同街道。记编号，别记方向。",
+          "tip": "Naver 地图和 KakaoMap 的路线结果会显示出口编号。下地铁前先截图——隧道里没信号。"
+        },
+        {
+          "ic": "map",
+          "t": "上楼梯前先看周边地图",
+          "b": "每个出口都有一块画着地面道路和建筑的指示牌。在这里花十秒，能省下走错方向的两层楼梯。"
+        }
+      ],
+      "dos": [
+        "跟着线路颜色走",
+        "用同一张卡刷卡",
+        "先确认出口编号"
+      ],
+      "donts": [
+        "为了换乘出闸机",
+        "随便猜出口就上去",
+        "以为各出口都挨得很近"
+      ],
+      "close": "出口编号是读懂首尔的一把钥匙。本地人靠它认路，<u>现在你也可以了</u>。"
+    },
+    "es": {
+      "title": "Transbordar y salir por la puerta correcta",
+      "short": "Colores, 30 minutos, salidas",
+      "sub": "Los transbordos son gratis y van por colores, así que lo duro es caminar. Y el número de salida importa más que el nombre de la estación.",
+      "meta": [
+        "4 pasos",
+        "Transbordo gratis",
+        "Números de salida"
+      ],
+      "steps": [
+        {
+          "ic": "gate",
+          "t": "Sigue el color, no las palabras",
+          "b": "Cada línea tiene su color. Los pasillos de transbordo están pintados y señalizados con él, así que puedes seguir el verde de la línea 2 sin leer nada."
+        },
+        {
+          "ic": "timer",
+          "t": "Tienes 30 minutos",
+          "b": "El transbordo entre líneas y con los autobuses urbanos es gratuito dentro de 30 minutos si usas la misma tarjeta. La tarifa va por distancia, no por viaje."
+        },
+        {
+          "ic": "exit",
+          "t": "Las salidas van numeradas, y el número es la dirección",
+          "b": "Aquí se indica el camino diciendo «salida 6 y todo recto». Las estaciones grandes superan las quince salidas y cada una da a una calle distinta.",
+          "tip": "Naver Map y KakaoMap muestran el número de salida en la ruta. Hazle captura antes de bajar: en los túneles no hay cobertura."
+        },
+        {
+          "ic": "map",
+          "t": "Mira el plano del barrio antes de subir",
+          "b": "Cada salida tiene un panel con las calles y edificios de arriba. Diez segundos ahí te ahorran dos tramos de escaleras en la dirección equivocada."
+        }
+      ],
+      "dos": [
+        "Seguir el color de la línea",
+        "Salir con la misma tarjeta",
+        "Anotar antes el número de salida"
+      ],
+      "donts": [
+        "Salir del torniquete para transbordar",
+        "Subir por una salida al azar",
+        "Suponer que todas las salidas están juntas"
+      ],
+      "close": "Los números de salida son la clave silenciosa de Seúl: los locales se orientan con ellos y <u>ahora tú también</u>."
+    },
+    "ar": {
+      "title": "التحويل ثم إيجاد المخرج الصحيح",
+      "short": "الألوان، ٣٠ دقيقة، أرقام المخارج",
+      "sub": "التحويل مجاني ومرمّز بالألوان، فالمشي هو الجزء الصعب. ورقم المخرج أهم من اسم المحطة نفسه.",
+      "meta": [
+        "٤ خطوات",
+        "تحويل مجاني",
+        "أرقام المخارج"
+      ],
+      "steps": [
+        {
+          "ic": "gate",
+          "t": "اتبع اللون لا الكلمات",
+          "b": "لكل خط لون خاص. ممرات التحويل مطلية ومعلَّمة بذلك اللون، فيمكنك اتباع أخضر الخط الثاني دون قراءة حرف."
+        },
+        {
+          "ic": "timer",
+          "t": "أمامك ٣٠ دقيقة",
+          "b": "التحويل بين خطوط المترو وبين حافلات المدينة مجاني خلال ٣٠ دقيقة ما دمت تستخدم البطاقة نفسها. الأجرة تُحسب بالمسافة لا بعدد الرحلات."
+        },
+        {
+          "ic": "exit",
+          "t": "المخارج مرقّمة، والرقم هو العنوان",
+          "b": "يدل الكوريون على الطريق بقولهم «المخرج ٦ ثم مباشرة». المحطات الكبيرة فيها أكثر من خمسة عشر مخرجاً، كلٌّ يفتح على شارع مختلف.",
+          "tip": "يعرض Naver Map وKakaoMap رقم المخرج ضمن نتيجة المسار. صوّره قبل النزول، فالإشارة تنقطع في الأنفاق."
+        },
+        {
+          "ic": "map",
+          "t": "انظر إلى خريطة الحي قبل الصعود",
+          "b": "عند كل مخرج لوحة تبيّن الشوارع والمباني فوقه. عشر ثوانٍ هناك توفّر عليك طابقين من الدرج في الاتجاه الخطأ."
+        }
+      ],
+      "dos": [
+        "اتبع لون الخط",
+        "اخرج بالبطاقة نفسها",
+        "دوّن رقم المخرج أولاً"
+      ],
+      "donts": [
+        "الخروج من البوابات للتحويل",
+        "تخمين المخرج والصعود",
+        "افتراض أن كل المخارج متقاربة"
+      ],
+      "close": "أرقام المخارج هي المفتاح الهادئ لسيول؛ بها يتنقّل أهلها، <u>والآن أنت أيضاً</u>."
+    }
+  },
+  {
+    "id": "metro-seat",
+    "place": "metro",
+    "cat": "metro-etiquette",
+    "icon": "seat",
+    "live": true,
+    "ask": {
+      "ko": "여기 앉아도 돼요?",
+      "rom": "Yeogi anjado dwaeyo?",
+      "tr": {
+        "en": "Is it okay to sit here?",
+        "ja": "ここに座ってもいいですか？",
+        "zh": "我可以坐这里吗？",
+        "es": "¿Puedo sentarme aquí?",
+        "ar": "هل يمكنني الجلوس هنا؟"
+      }
+    },
+    "en": {
+      "title": "Which seat, and how quiet",
+      "short": "Pink seats, phone rules, last train",
+      "sub": "Korean subway cars are noticeably quiet, and two sets of seats stay empty on purpose. Both things confuse visitors on day one.",
+      "meta": [
+        "4 steps",
+        "Unwritten rules",
+        "Runs till ~midnight"
+      ],
+      "steps": [
+        {
+          "ic": "seat",
+          "t": "Pink seats stay empty",
+          "b": "The bright pink seat in the middle of each car is reserved for pregnant passengers. It stays free even on a packed train — that's the point of it."
+        },
+        {
+          "ic": "seat",
+          "t": "The ends are for elderly and disabled riders",
+          "b": "Seats at both ends of the car, usually marked in a different colour, are priority seating. Younger passengers stand next to them rather than sit."
+        },
+        {
+          "ic": "phone",
+          "t": "Calls short, sound off",
+          "b": "People text rather than call. If you must answer, keep it under a minute and low. Headphones are expected — leaking sound gets you looks, not comments."
+        },
+        {
+          "ic": "timer",
+          "t": "Know the last train",
+          "b": "Most lines stop somewhere around midnight, and the last train is earlier than you'd think on weekdays. Your map app shows the time on the route.",
+          "tip": "Miss it and night buses run till dawn, or use a taxi app — but the late-night surcharge starts at midnight."
+        }
+      ],
+      "dos": [
+        "Leave the pink seat free",
+        "Wear headphones",
+        "Check the last train before dinner"
+      ],
+      "donts": [
+        "Take a priority seat when tired",
+        "Take calls on speaker",
+        "Eat a full meal on board"
+      ],
+      "close": "Quiet carriages aren't a rule anyone enforces — they're just something everyone agrees on. Joining in is <u>easier than it looks</u>."
+    },
+    "ko": {
+      "title": "어디에 앉고, 얼마나 조용히",
+      "short": "분홍 좌석, 통화, 막차",
+      "sub": "한국 지하철은 눈에 띄게 조용하고, 두 종류의 자리는 일부러 비워둡니다. 처음 온 사람이 가장 헷갈려하는 두 가지예요.",
+      "meta": [
+        "4단계",
+        "암묵적인 규칙",
+        "막차 자정 무렵"
+      ],
+      "steps": [
+        {
+          "ic": "seat",
+          "t": "분홍색 좌석은 비워둡니다",
+          "b": "칸 가운데 있는 분홍색 자리는 임산부 배려석이에요. 만원 전동차에서도 비어 있는데, 비어 있는 게 이 자리의 목적입니다."
+        },
+        {
+          "ic": "seat",
+          "t": "양 끝은 노약자석",
+          "b": "칸 양쪽 끝, 보통 다른 색으로 표시된 자리는 노약자·장애인석입니다. 젊은 승객은 앉기보다 그 옆에 서 있어요."
+        },
+        {
+          "ic": "phone",
+          "t": "통화는 짧게, 소리는 끄고",
+          "b": "대부분 전화 대신 문자를 씁니다. 꼭 받아야 하면 1분 안에, 작은 목소리로. 이어폰은 기본이고, 소리가 새면 말없이 시선이 옵니다."
+        },
+        {
+          "ic": "timer",
+          "t": "막차 시간 확인하기",
+          "b": "대부분 노선이 자정 무렵 끊기고, 평일 막차는 생각보다 이릅니다. 지도 앱 길찾기 결과에 시간이 같이 나와요.",
+          "tip": "놓쳤다면 새벽까지 다니는 심야버스나 택시 앱이 있습니다. 다만 자정부터는 심야 할증이 붙어요."
+        }
+      ],
+      "dos": [
+        "분홍 좌석 비워두기",
+        "이어폰 쓰기",
+        "저녁 먹기 전에 막차 확인하기"
+      ],
+      "donts": [
+        "피곤하다고 노약자석 앉기",
+        "스피커폰으로 통화하기",
+        "전동차 안에서 식사하기"
+      ],
+      "close": "조용한 객차는 누가 단속해서 만들어진 게 아니라, 그냥 다 같이 그러기로 한 거예요. 합류하는 건 <u>생각보다 쉽습니다</u>."
+    },
+    "ja": {
+      "title": "どこに座り、どれだけ静かに",
+      "short": "ピンクの席・通話・終電",
+      "sub": "韓国の地下鉄は驚くほど静かで、2種類の席はわざと空いています。初日にいちばん戸惑うのがこの2つです。",
+      "meta": [
+        "4ステップ",
+        "暗黙のルール",
+        "終電は深夜0時前後"
+      ],
+      "steps": [
+        {
+          "ic": "seat",
+          "t": "ピンクの席は空けておく",
+          "b": "車両中央のピンクの席は妊婦専用です。満員でも空いていますが、空いていることこそがこの席の目的です。"
+        },
+        {
+          "ic": "seat",
+          "t": "両端は優先席",
+          "b": "車両の両端、たいてい色違いの席は高齢者・障がいのある方の優先席。若い乗客は座らずにその横に立ちます。"
+        },
+        {
+          "ic": "phone",
+          "t": "通話は短く、音は消して",
+          "b": "みんな通話より文字。どうしても出るなら1分以内、小声で。イヤホンは前提で、音漏れには言葉ではなく視線が返ってきます。"
+        },
+        {
+          "ic": "timer",
+          "t": "終電を把握しておく",
+          "b": "多くの路線は深夜0時前後に終わり、平日の終電は思ったより早めです。地図アプリの検索結果に時刻が出ます。",
+          "tip": "逃しても明け方まで走る深夜バスやタクシーアプリがあります。ただし0時から深夜割増が付きます。"
+        }
+      ],
+      "dos": [
+        "ピンクの席を空けておく",
+        "イヤホンを使う",
+        "夕食前に終電を確認"
+      ],
+      "donts": [
+        "疲れたからと優先席に座る",
+        "スピーカーで通話する",
+        "車内で食事をする"
+      ],
+      "close": "静かな車内は誰かが取り締まって生まれたものではなく、みんながそうすると決めただけ。加わるのは<u>見た目より簡単です</u>。"
+    },
+    "zh": {
+      "title": "坐哪儿，以及安静到什么程度",
+      "short": "粉色座位、通话、末班车",
+      "sub": "韩国地铁安静得很明显，而且有两类座位是特意空着的。这两点最容易让第一天来的人困惑。",
+      "meta": [
+        "4个步骤",
+        "不成文规矩",
+        "约午夜收车"
+      ],
+      "steps": [
+        {
+          "ic": "seat",
+          "t": "粉色座位要留空",
+          "b": "车厢中间那个亮粉色座位是孕妇专座。即使车厢挤满也空着——空着正是它的意义。"
+        },
+        {
+          "ic": "seat",
+          "t": "两端是老弱病残孕专座",
+          "b": "车厢两端、通常用不同颜色标示的座位是优先座。年轻乘客宁可站在旁边也不坐。"
+        },
+        {
+          "ic": "phone",
+          "t": "通话要短，声音要关",
+          "b": "大家用短信而不是打电话。非接不可就控制在一分钟内、压低声音。戴耳机是默认的，漏音换来的是眼神而不是提醒。"
+        },
+        {
+          "ic": "timer",
+          "t": "记住末班车时间",
+          "b": "多数线路在午夜前后收车，工作日的末班车比想象中早。地图应用的路线结果里会显示时间。",
+          "tip": "错过了还有开到清晨的深夜巴士，或者打车应用——不过零点起有深夜加价。"
+        }
+      ],
+      "dos": [
+        "把粉色座位空出来",
+        "戴耳机",
+        "晚饭前先查末班车"
+      ],
+      "donts": [
+        "累了就坐优先座",
+        "开免提通话",
+        "在车厢里正经吃饭"
+      ],
+      "close": "安静的车厢不是谁管出来的，只是大家都这么做而已。加入进去<u>比看上去容易</u>。"
+    },
+    "es": {
+      "title": "Qué asiento y cuánto silencio",
+      "short": "Asientos rosas, llamadas, último tren",
+      "sub": "Los vagones coreanos son notablemente silenciosos y hay dos tipos de asiento que se dejan vacíos a propósito. Ambas cosas desconciertan el primer día.",
+      "meta": [
+        "4 pasos",
+        "Reglas no escritas",
+        "Hasta ~medianoche"
+      ],
+      "steps": [
+        {
+          "ic": "seat",
+          "t": "El asiento rosa se deja libre",
+          "b": "El asiento rosa en el centro del vagón está reservado a pasajeras embarazadas. Sigue vacío incluso en hora punta: para eso está."
+        },
+        {
+          "ic": "seat",
+          "t": "Los extremos son asientos prioritarios",
+          "b": "Los asientos de ambos extremos, normalmente de otro color, son para personas mayores y con discapacidad. Los jóvenes se quedan de pie al lado."
+        },
+        {
+          "ic": "phone",
+          "t": "Llamadas breves, sonido apagado",
+          "b": "Aquí se escribe en lugar de llamar. Si tienes que contestar, que dure menos de un minuto y en voz baja. Los auriculares se dan por hechos."
+        },
+        {
+          "ic": "timer",
+          "t": "Ten claro el último tren",
+          "b": "Casi todas las líneas paran alrededor de medianoche, y entre semana el último tren es más temprano de lo que parece. Tu app lo indica en la ruta.",
+          "tip": "Si lo pierdes, hay autobuses nocturnos hasta el amanecer o apps de taxi, pero el recargo nocturno empieza a medianoche."
+        }
+      ],
+      "dos": [
+        "Dejar libre el asiento rosa",
+        "Usar auriculares",
+        "Consultar el último tren antes de cenar"
+      ],
+      "donts": [
+        "Ocupar un asiento prioritario",
+        "Hablar con el altavoz",
+        "Comer una comida completa a bordo"
+      ],
+      "close": "El silencio del vagón no lo impone nadie: simplemente todos están de acuerdo. Sumarse es <u>más fácil de lo que parece</u>."
+    },
+    "ar": {
+      "title": "أي مقعد، وكم من الهدوء",
+      "short": "المقاعد الوردية، المكالمات، آخر قطار",
+      "sub": "عربات المترو الكورية هادئة بشكل ملحوظ، ونوعان من المقاعد يبقيان فارغين عن قصد. هذان الأمران يربكان الزائر في يومه الأول.",
+      "meta": [
+        "٤ خطوات",
+        "قواعد غير مكتوبة",
+        "حتى منتصف الليل تقريباً"
+      ],
+      "steps": [
+        {
+          "ic": "seat",
+          "t": "المقعد الوردي يبقى فارغاً",
+          "b": "المقعد الوردي في وسط كل عربة مخصص للحوامل. يبقى شاغراً حتى في الزحام، وهذا هو الغرض منه بالضبط."
+        },
+        {
+          "ic": "seat",
+          "t": "الطرفان للمسنين وذوي الإعاقة",
+          "b": "المقاعد في طرفَي العربة، وغالباً بلون مختلف، مقاعد أولوية. الركاب الأصغر سناً يقفون بجوارها بدل الجلوس."
+        },
+        {
+          "ic": "phone",
+          "t": "مكالمات قصيرة وصوت مغلق",
+          "b": "الناس يراسلون بدل الاتصال. إن اضطررت للرد فليكن أقل من دقيقة وبصوت منخفض. سماعات الأذن أمر مفروغ منه."
+        },
+        {
+          "ic": "timer",
+          "t": "اعرف موعد آخر قطار",
+          "b": "تتوقف معظم الخطوط قرب منتصف الليل، وآخر قطار في أيام الأسبوع أبكر مما تتوقع. يعرض تطبيق الخرائط الوقت ضمن المسار.",
+          "tip": "إن فاتك، فهناك حافلات ليلية حتى الفجر وتطبيقات تاكسي، لكن رسوم ما بعد منتصف الليل تبدأ عندها."
+        }
+      ],
+      "dos": [
+        "اترك المقعد الوردي شاغراً",
+        "استخدم سماعات الأذن",
+        "تحقق من آخر قطار قبل العشاء"
+      ],
+      "donts": [
+        "الجلوس على مقعد الأولوية",
+        "التحدث عبر مكبر الصوت",
+        "تناول وجبة كاملة داخل العربة"
+      ],
+      "close": "هدوء العربات ليس قانوناً يفرضه أحد، بل اتفاق صامت بين الجميع. والانضمام إليه <u>أسهل مما يبدو</u>."
+    }
+  },
+  {
+    "id": "metro-airport",
+    "place": "metro",
+    "cat": "metro-basic",
+    "icon": "plane",
+    "live": false,
+    "en": {
+      "title": "Airport Railroad (AREX)",
+      "short": "Incheon to Seoul, express or all-stop"
+    },
+    "ko": {
+      "title": "공항철도(AREX) 타기",
+      "short": "인천공항에서 서울까지, 직통과 일반"
+    },
+    "ja": {
+      "title": "空港鉄道(AREX)に乗る",
+      "short": "仁川からソウルへ、直通と各駅"
+    },
+    "zh": {
+      "title": "搭乘机场铁路(AREX)",
+      "short": "从仁川到首尔，直达与普通"
+    },
+    "es": {
+      "title": "Tren del aeropuerto (AREX)",
+      "short": "De Incheon a Seúl, exprés o con paradas"
+    },
+    "ar": {
+      "title": "قطار المطار (AREX)",
+      "short": "من إنتشون إلى سيول، سريع أو بمحطات"
+    }
+  },
+  {
+    "id": "hangang-mat",
+    "place": "hangang",
+    "cat": "hangang-picnic",
+    "icon": "mat",
+    "live": true,
+    "ask": {
+      "ko": "돗자리 파나요?",
+      "rom": "Dotjari panayo?",
+      "tr": {
+        "en": "Do you sell picnic mats?",
+        "ja": "レジャーシートは売っていますか？",
+        "zh": "请问有卖野餐垫吗？",
+        "es": "¿Venden mantas de picnic?",
+        "ar": "هل تبيعون سجادات النزهة؟"
+      }
+    },
+    "en": {
+      "title": "Claim a spot and lay the mat",
+      "short": "Which park, which patch of grass",
+      "sub": "There is no booking, no fee and no closing time. You walk in, put a mat down, and that patch of grass is yours for the evening.",
+      "meta": [
+        "4 steps",
+        "Free entry",
+        "Open late"
+      ],
+      "steps": [
+        {
+          "ic": "map",
+          "t": "Pick a park by the mood you want",
+          "b": "Yeouido is the busiest and best for first-timers. Banpo has the bridge fountain. Ttukseom draws a younger crowd. All three sit right on top of a subway station.",
+          "tip": "Get off, follow the crowd carrying convenience-store bags — they are all walking to the same lawn."
+        },
+        {
+          "ic": "mat",
+          "t": "Buy the mat on the way",
+          "b": "A thin foam or foil mat costs less than a coffee and sells out fastest on warm Fridays. Riverside convenience stores keep them by the door in season."
+        },
+        {
+          "ic": "seat",
+          "t": "Read the ground before you sit",
+          "b": "Flat grass away from the bike path, not under a lamp if you want the view, near a restroom if you're staying past dark. Nobody reserves space — first mat down wins."
+        },
+        {
+          "ic": "cup",
+          "t": "Ramen and beer from the store",
+          "b": "Riverside GS25 branches have hot-water machines and outdoor counters built for exactly this. Cup ramen by the water is a Seoul ritual, not a compromise."
+        }
+      ],
+      "dos": [
+        "Sit clear of the bike path",
+        "Bring a mat or buy one there",
+        "Cook ramen at the store counter"
+      ],
+      "donts": [
+        "Set up on the cycle lane",
+        "Leave rubbish on the grass",
+        "Expect to reserve a spot"
+      ],
+      "close": "Nothing about a Han River evening is organised, and that's exactly why <u>it works</u>."
+    },
+    "ko": {
+      "title": "자리 잡고 돗자리 깔기",
+      "short": "어느 공원, 어느 잔디",
+      "sub": "예약도, 입장료도, 문 닫는 시간도 없습니다. 그냥 가서 돗자리를 펴면 그 잔디는 저녁 내내 당신 자리예요.",
+      "meta": [
+        "4단계",
+        "입장료 없음",
+        "늦게까지"
+      ],
+      "steps": [
+        {
+          "ic": "map",
+          "t": "분위기로 공원 고르기",
+          "b": "여의도는 가장 붐비고 처음 가기 좋아요. 반포는 다리 분수, 뚝섬은 젊은 분위기. 셋 다 지하철역 바로 위에 있습니다.",
+          "tip": "내려서 편의점 봉투를 든 사람들을 따라가세요. 다 같은 잔디밭으로 갑니다."
+        },
+        {
+          "ic": "mat",
+          "t": "가는 길에 돗자리 사기",
+          "b": "얇은 폼이나 은박 돗자리는 커피 한 잔 값이고, 날 좋은 금요일엔 제일 먼저 동납니다. 성수기엔 한강변 편의점 입구 쪽에 놓여 있어요."
+        },
+        {
+          "ic": "seat",
+          "t": "앉기 전에 바닥 보기",
+          "b": "자전거도로에서 떨어진 평평한 잔디, 야경을 볼 거면 가로등 아래는 피하고, 늦게까지 있을 거면 화장실 근처로. 자리 예약은 없고 먼저 편 사람이 임자예요."
+        },
+        {
+          "ic": "cup",
+          "t": "라면과 맥주는 편의점에서",
+          "b": "한강변 GS25에는 온수기와 야외 테이블이 딱 이걸 위해 준비돼 있습니다. 물가에서 먹는 컵라면은 아쉬운 선택이 아니라 서울의 의식이에요."
+        }
+      ],
+      "dos": [
+        "자전거도로에서 떨어져 앉기",
+        "돗자리 챙기거나 현지에서 사기",
+        "편의점 조리대에서 라면 끓이기"
+      ],
+      "donts": [
+        "자전거도로 위에 자리 잡기",
+        "잔디에 쓰레기 두고 가기",
+        "자리를 예약하려 하기"
+      ],
+      "close": "한강의 저녁은 아무것도 짜여 있지 않습니다. <u>그래서 잘 굴러가요</u>."
+    },
+    "ja": {
+      "title": "場所を取ってシートを敷く",
+      "short": "どの公園、どの芝生",
+      "sub": "予約も入場料も閉園時間もありません。行ってシートを敷けば、その芝生は夕方いっぱいあなたのものです。",
+      "meta": [
+        "4ステップ",
+        "入場無料",
+        "夜遅くまで"
+      ],
+      "steps": [
+        {
+          "ic": "map",
+          "t": "雰囲気で公園を選ぶ",
+          "b": "汝矣島はいちばん賑やかで初めて向き。盤浦は橋の噴水、纛島は若い雰囲気。3つとも地下鉄駅の真上です。",
+          "tip": "駅を出たら、コンビニ袋を持った人の流れについていけば同じ芝生に着きます。"
+        },
+        {
+          "ic": "mat",
+          "t": "行く途中でシートを買う",
+          "b": "薄いフォームや銀マットはコーヒー1杯より安く、天気のいい金曜は真っ先に売り切れます。シーズン中は川沿いのコンビニの入口付近に置かれています。"
+        },
+        {
+          "ic": "seat",
+          "t": "座る前に地面を見る",
+          "b": "自転車道から離れた平らな芝生。夜景を見るなら街灯の下は避け、遅くまでいるならトイレの近くに。予約はなく、先に敷いた人のものです。"
+        },
+        {
+          "ic": "cup",
+          "t": "ラーメンとビールはコンビニで",
+          "b": "川沿いのGS25には給湯機と屋外カウンターがまさにこのために用意されています。水辺のカップラーメンは妥協ではなく、ソウルの儀式です。"
+        }
+      ],
+      "dos": [
+        "自転車道から離れて座る",
+        "シートを持参するか現地で買う",
+        "コンビニの調理台でラーメンを作る"
+      ],
+      "donts": [
+        "自転車道の上に陣取る",
+        "芝生にゴミを残す",
+        "場所を予約しようとする"
+      ],
+      "close": "漢江の夕方は何ひとつ決められていません。<u>だからこそうまくいくのです</u>。"
+    },
+    "zh": {
+      "title": "占位、铺垫子",
+      "short": "选哪个公园、哪片草地",
+      "sub": "不用预约、不收门票、也没有闭园时间。走过去把垫子一铺，那片草地整晚就是你的。",
+      "meta": [
+        "4个步骤",
+        "免费入园",
+        "开到很晚"
+      ],
+      "steps": [
+        {
+          "ic": "map",
+          "t": "按你想要的气氛挑公园",
+          "b": "汝矣岛最热闹，适合第一次去。盘浦有大桥喷泉，纛岛年轻人多。三处都在地铁站正上方。",
+          "tip": "出站后跟着提便利店袋子的人走，大家都往同一片草地去。"
+        },
+        {
+          "ic": "mat",
+          "t": "路上把垫子买好",
+          "b": "薄泡棉或锡箔垫比一杯咖啡还便宜，天气好的周五最先卖光。旺季时江边便利店会摆在门口。"
+        },
+        {
+          "ic": "seat",
+          "t": "坐下前先看地面",
+          "b": "选远离自行车道的平整草地；想看夜景就别在路灯下；打算待到很晚就靠近洗手间。没有预约，先铺先得。"
+        },
+        {
+          "ic": "cup",
+          "t": "泡面和啤酒到便利店买",
+          "b": "江边的 GS25 备有热水机和户外吧台，就是为这件事准备的。在水边吃杯面不是将就，而是首尔的一种仪式。"
+        }
+      ],
+      "dos": [
+        "远离自行车道就座",
+        "自带或现场买垫子",
+        "在便利店料理台泡面"
+      ],
+      "donts": [
+        "占在自行车道上",
+        "把垃圾留在草地",
+        "指望能预约位子"
+      ],
+      "close": "汉江的傍晚没有任何安排，<u>而这正是它成立的理由</u>。"
+    },
+    "es": {
+      "title": "Coger sitio y extender la manta",
+      "short": "Qué parque, qué trozo de césped",
+      "sub": "No hay reserva, ni entrada, ni hora de cierre. Llegas, extiendes una manta y ese trozo de césped es tuyo toda la tarde.",
+      "meta": [
+        "4 pasos",
+        "Entrada libre",
+        "Abierto hasta tarde"
+      ],
+      "steps": [
+        {
+          "ic": "map",
+          "t": "Elige parque según el ambiente",
+          "b": "Yeouido es el más animado y el mejor para empezar. Banpo tiene la fuente del puente. Ttukseom atrae a gente más joven. Los tres están sobre una estación de metro.",
+          "tip": "Al salir, sigue a quien lleve bolsas de tienda de conveniencia: todos van al mismo césped."
+        },
+        {
+          "ic": "mat",
+          "t": "Compra la manta de camino",
+          "b": "Una manta fina de espuma o aluminio cuesta menos que un café y se agota los viernes soleados. En temporada las tiendas de la ribera las ponen junto a la puerta."
+        },
+        {
+          "ic": "seat",
+          "t": "Mira el suelo antes de sentarte",
+          "b": "Césped llano lejos del carril bici, no bajo una farola si quieres vistas, y cerca de un baño si te quedas de noche. Nadie reserva: gana la primera manta."
+        },
+        {
+          "ic": "cup",
+          "t": "Ramen y cerveza, de la tienda",
+          "b": "Los GS25 de la ribera tienen máquina de agua caliente y barra exterior justo para esto. Un ramen junto al agua no es un apaño: es un ritual de Seúl."
+        }
+      ],
+      "dos": [
+        "Sentarse lejos del carril bici",
+        "Llevar manta o comprarla allí",
+        "Preparar el ramen en la tienda"
+      ],
+      "donts": [
+        "Instalarse en el carril bici",
+        "Dejar basura en el césped",
+        "Contar con reservar sitio"
+      ],
+      "close": "Nada de una tarde en el río Han está organizado, y por eso <u>funciona</u>."
+    },
+    "ar": {
+      "title": "احجز مكانك وافرد السجادة",
+      "short": "أي حديقة، وأي بقعة عشب",
+      "sub": "لا حجز ولا رسوم دخول ولا موعد إغلاق. تصل، تفرد سجادتك، فتصبح تلك البقعة لك طوال المساء.",
+      "meta": [
+        "٤ خطوات",
+        "دخول مجاني",
+        "مفتوح حتى وقت متأخر"
+      ],
+      "steps": [
+        {
+          "ic": "map",
+          "t": "اختر الحديقة حسب الأجواء",
+          "b": "يويدو الأكثر ازدحاماً والأنسب لأول مرة. بانبو فيها نافورة الجسر. توكسوم يقصدها الشباب. الثلاث فوق محطات مترو مباشرة.",
+          "tip": "عند الخروج اتبع حاملي أكياس المتاجر الصغيرة؛ جميعهم متجهون إلى المرج نفسه."
+        },
+        {
+          "ic": "mat",
+          "t": "اشترِ السجادة في الطريق",
+          "b": "سجادة رغوية أو فضية رقيقة تكلّف أقل من قهوة، وتنفد أولاً في أمسيات الجمعة الدافئة. في الموسم تضعها متاجر الضفة قرب الباب."
+        },
+        {
+          "ic": "seat",
+          "t": "تفحّص الأرض قبل الجلوس",
+          "b": "عشب مستوٍ بعيد عن مسار الدراجات، وليس تحت عمود إنارة إن أردت المنظر، وقريب من دورة مياه إن بقيت بعد الغروب. لا حجز؛ السبق لمن يفرد أولاً."
+        },
+        {
+          "ic": "cup",
+          "t": "الراميون والمشروبات من المتجر",
+          "b": "فروع GS25 على الضفة فيها آلات ماء ساخن وطاولات خارجية لهذا الغرض تحديداً. كوب راميون عند الماء طقس من طقوس سيول لا حلٌّ بديل."
+        }
+      ],
+      "dos": [
+        "اجلس بعيداً عن مسار الدراجات",
+        "أحضر سجادة أو اشترها هناك",
+        "حضّر الراميون عند طاولة المتجر"
+      ],
+      "donts": [
+        "الاستقرار على مسار الدراجات",
+        "ترك النفايات على العشب",
+        "توقّع حجز مكان"
+      ],
+      "close": "لا شيء في أمسية نهر الهان منظَّم، <u>ولهذا بالذات تنجح</u>."
+    }
+  },
+  {
+    "id": "hangang-delivery",
+    "place": "hangang",
+    "cat": "hangang-picnic",
+    "icon": "bag",
+    "live": true,
+    "ask": {
+      "ko": "여기로 배달 되나요?",
+      "rom": "Yeogi-ro baedal doenayo?",
+      "tr": {
+        "en": "Can you deliver to this spot?",
+        "ja": "ここまで配達できますか？",
+        "zh": "可以送到这里吗？",
+        "es": "¿Pueden entregar en este punto?",
+        "ar": "هل يمكنكم التوصيل إلى هنا؟"
+      }
+    },
+    "en": {
+      "title": "Order fried chicken to the grass",
+      "short": "The delivery zone, explained",
+      "sub": "Yes, you really can have hot chicken brought to a lawn with no address. The parks are divided into numbered delivery zones, and riders know them by heart.",
+      "meta": [
+        "4 steps",
+        "~40 min",
+        "Card or cash"
+      ],
+      "steps": [
+        {
+          "ic": "map",
+          "t": "Find your zone number",
+          "b": "Look for a post or a painted marker near your mat — riverside parks are mapped into delivery zones. That number is your address for the next hour."
+        },
+        {
+          "ic": "phone",
+          "t": "Order by app or by phone",
+          "b": "The major delivery apps have English and take foreign cards. Many riverside shops also take phone orders and are used to visitors reading a zone number aloud.",
+          "tip": "Ordering for two? One chicken plus one side is the standard combination — portions are built for sharing."
+        },
+        {
+          "ic": "card",
+          "t": "Pay when you order, not on arrival",
+          "b": "App orders are paid up front. For phone orders, say whether you'll pay by card so the rider brings a reader. Tipping is not expected anywhere in Korea."
+        },
+        {
+          "ic": "trash",
+          "t": "Meet at the edge, then clear up",
+          "b": "Riders stop at the path, not on the grass — walk over when they call. Bins sit near every entrance, and the boxes are separated from the food waste."
+        }
+      ],
+      "dos": [
+        "Note the zone number first",
+        "Pay when ordering",
+        "Take the boxes to the bins"
+      ],
+      "donts": [
+        "Give a street address",
+        "Expect the rider on the grass",
+        "Leave the box behind"
+      ],
+      "close": "Chicken on a mat by the water is the most Seoul thing you can do <u>without buying a ticket for it</u>."
+    },
+    "ko": {
+      "title": "잔디밭으로 치킨 배달 시키기",
+      "short": "배달존, 이렇게 씁니다",
+      "sub": "주소도 없는 잔디밭까지 따뜻한 치킨이 정말 옵니다. 공원이 번호가 붙은 배달존으로 나뉘어 있고, 기사님들은 그 번호를 외우고 있어요.",
+      "meta": [
+        "4단계",
+        "약 40분",
+        "카드·현금"
+      ],
+      "steps": [
+        {
+          "ic": "map",
+          "t": "내 구역 번호 찾기",
+          "b": "돗자리 근처의 기둥이나 바닥 표시를 보세요. 한강공원은 배달존으로 구획돼 있습니다. 그 번호가 앞으로 한 시간 동안의 주소예요."
+        },
+        {
+          "ic": "phone",
+          "t": "앱이나 전화로 주문하기",
+          "b": "주요 배달앱은 영어를 지원하고 해외 카드도 받습니다. 한강변 매장은 전화 주문도 익숙해서, 구역 번호만 말해도 알아들어요.",
+          "tip": "둘이서 시킨다면 치킨 하나에 사이드 하나가 기본 조합입니다. 양이 나눠 먹기 좋게 나와요."
+        },
+        {
+          "ic": "card",
+          "t": "받을 때 말고 주문할 때 결제",
+          "b": "앱 주문은 선결제입니다. 전화 주문이면 카드로 낼지 미리 말해야 기사님이 단말기를 챙겨 와요. 한국에서는 어디서도 팁을 주지 않습니다."
+        },
+        {
+          "ic": "trash",
+          "t": "길가에서 받고, 치우고 가기",
+          "b": "기사님은 잔디가 아니라 산책로까지만 옵니다. 연락 오면 걸어 나가세요. 쓰레기통은 입구마다 있고, 상자와 음식물은 따로 버립니다."
+        }
+      ],
+      "dos": [
+        "구역 번호 먼저 확인하기",
+        "주문할 때 결제하기",
+        "상자는 쓰레기통까지 들고 가기"
+      ],
+      "donts": [
+        "도로명 주소 부르기",
+        "잔디까지 와달라고 하기",
+        "빈 상자 두고 일어나기"
+      ],
+      "close": "물가 돗자리 위의 치킨은 <u>입장권 없이 할 수 있는</u> 가장 서울다운 일입니다."
+    },
+    "ja": {
+      "title": "芝生までチキンを配達してもらう",
+      "short": "デリバリーゾーンの使い方",
+      "sub": "住所のない芝生にも、本当に熱いチキンが届きます。公園は番号付きの配達ゾーンに分かれていて、配達員はその番号を覚えています。",
+      "meta": [
+        "4ステップ",
+        "約40分",
+        "カード・現金"
+      ],
+      "steps": [
+        {
+          "ic": "map",
+          "t": "自分のゾーン番号を探す",
+          "b": "シートの近くの柱や地面の表示を見てください。漢江公園は配達ゾーンに区切られています。その番号が今後1時間のあなたの住所です。"
+        },
+        {
+          "ic": "phone",
+          "t": "アプリか電話で注文",
+          "b": "主要デリバリーアプリは英語対応で海外カードも使えます。川沿いの店は電話注文にも慣れていて、ゾーン番号を言えば通じます。",
+          "tip": "2人ならチキン1つとサイド1つが定番。分け合う前提の量で出てきます。"
+        },
+        {
+          "ic": "card",
+          "t": "受け取り時ではなく注文時に支払う",
+          "b": "アプリ注文は前払いです。電話注文ならカード払いかを先に伝えると端末を持ってきてくれます。韓国ではどこでもチップは不要です。"
+        },
+        {
+          "ic": "trash",
+          "t": "通路で受け取り、片づけて帰る",
+          "b": "配達員は芝生ではなく遊歩道までしか来ません。連絡が来たら歩いて向かいましょう。ゴミ箱は入口ごとにあり、箱と生ゴミは分けて捨てます。"
+        }
+      ],
+      "dos": [
+        "先にゾーン番号を確認",
+        "注文時に支払う",
+        "箱はゴミ箱まで持っていく"
+      ],
+      "donts": [
+        "住所を伝える",
+        "芝生まで来てもらう",
+        "空き箱を置いて帰る"
+      ],
+      "close": "水辺のシートの上のチキンは、<u>チケットを買わずにできる</u>いちばんソウルらしい体験です。"
+    },
+    "zh": {
+      "title": "把炸鸡叫到草地上",
+      "short": "外送区，一次讲清",
+      "sub": "没错，热腾腾的炸鸡真的能送到没有门牌的草地。公园被划成带编号的外送区，骑手们都记得住。",
+      "meta": [
+        "4个步骤",
+        "约40分钟",
+        "刷卡或现金"
+      ],
+      "steps": [
+        {
+          "ic": "map",
+          "t": "找到你的区域编号",
+          "b": "看看垫子附近的立柱或地面标识——汉江公园按外送区划分。接下来一小时，这个编号就是你的地址。"
+        },
+        {
+          "ic": "phone",
+          "t": "用应用或打电话点单",
+          "b": "主流外送应用有英文，也能用境外卡。江边不少店铺习惯接电话订单，报个区域编号就懂。",
+          "tip": "两个人的话，一份炸鸡加一份小食是标准组合，分量本来就是给人分着吃的。"
+        },
+        {
+          "ic": "card",
+          "t": "下单时付款，不是送到再付",
+          "b": "应用下单是先付。电话订单要先说明刷卡，骑手才会带刷卡机。在韩国任何场合都不需要给小费。"
+        },
+        {
+          "ic": "trash",
+          "t": "到步道边取餐，走前收拾干净",
+          "b": "骑手只到步道，不会走进草地，接到电话就走过去。每个入口附近都有垃圾桶，纸盒和厨余要分开丢。"
+        }
+      ],
+      "dos": [
+        "先确认区域编号",
+        "下单时就付款",
+        "把纸盒带到垃圾桶"
+      ],
+      "donts": [
+        "报路名地址",
+        "要求送到草地上",
+        "把空盒留在原地"
+      ],
+      "close": "水边垫子上的炸鸡，是<u>不用买门票</u>就能体验到的最首尔的一件事。"
+    },
+    "es": {
+      "title": "Pedir pollo frito al césped",
+      "short": "La zona de reparto, explicada",
+      "sub": "Sí, de verdad puedes recibir pollo caliente en un césped sin dirección. Los parques están divididos en zonas de reparto numeradas y los repartidores se las saben.",
+      "meta": [
+        "4 pasos",
+        "~40 min",
+        "Tarjeta o efectivo"
+      ],
+      "steps": [
+        {
+          "ic": "map",
+          "t": "Localiza tu número de zona",
+          "b": "Busca un poste o una marca pintada cerca de tu manta: los parques de la ribera están divididos en zonas. Ese número es tu dirección durante la próxima hora."
+        },
+        {
+          "ic": "phone",
+          "t": "Pide por app o por teléfono",
+          "b": "Las grandes apps de reparto tienen inglés y aceptan tarjetas extranjeras. Muchos locales de la ribera también toman pedidos por teléfono y entienden el número de zona.",
+          "tip": "¿Para dos? Un pollo y un acompañamiento es la combinación estándar: las raciones están pensadas para compartir."
+        },
+        {
+          "ic": "card",
+          "t": "Paga al pedir, no al recibir",
+          "b": "Los pedidos por app se pagan por adelantado. Por teléfono, avisa si pagarás con tarjeta para que traigan el datáfono. En Corea no se da propina."
+        },
+        {
+          "ic": "trash",
+          "t": "Recoge en el camino y limpia después",
+          "b": "Los repartidores paran en el sendero, no en el césped: acércate cuando llamen. Hay papeleras en cada entrada, y las cajas van separadas de los restos."
+        }
+      ],
+      "dos": [
+        "Anotar antes el número de zona",
+        "Pagar al hacer el pedido",
+        "Llevar las cajas a la papelera"
+      ],
+      "donts": [
+        "Dar una dirección de calle",
+        "Esperar al repartidor en el césped",
+        "Dejar la caja allí"
+      ],
+      "close": "Pollo sobre una manta junto al agua es lo más Seúl que puedes hacer <u>sin pagar entrada</u>."
+    },
+    "ar": {
+      "title": "اطلب الدجاج المقلي إلى العشب",
+      "short": "منطقة التوصيل، بالتفصيل",
+      "sub": "نعم، يمكن فعلاً أن يصلك دجاج ساخن إلى مرج بلا عنوان. الحدائق مقسّمة إلى مناطق توصيل مرقّمة يحفظها السائقون عن ظهر قلب.",
+      "meta": [
+        "٤ خطوات",
+        "~٤٠ دقيقة",
+        "بطاقة أو نقد"
+      ],
+      "steps": [
+        {
+          "ic": "map",
+          "t": "اعثر على رقم منطقتك",
+          "b": "ابحث عن عمود أو علامة مرسومة قرب سجادتك؛ حدائق الضفة مقسّمة إلى مناطق توصيل. هذا الرقم هو عنوانك للساعة القادمة."
+        },
+        {
+          "ic": "phone",
+          "t": "اطلب عبر التطبيق أو الهاتف",
+          "b": "تطبيقات التوصيل الكبرى تدعم الإنجليزية وتقبل البطاقات الأجنبية. كثير من متاجر الضفة تستقبل الطلبات هاتفياً وتفهم رقم المنطقة.",
+          "tip": "لشخصين؟ دجاجة واحدة وطبق جانبي هو المزيج المعتاد؛ الحصص مصمَّمة للمشاركة."
+        },
+        {
+          "ic": "card",
+          "t": "ادفع عند الطلب لا عند الاستلام",
+          "b": "طلبات التطبيق مدفوعة مسبقاً. في الطلب الهاتفي، وضّح أنك ستدفع بالبطاقة ليحضر السائق القارئ. الإكرامية غير متوقعة في كوريا."
+        },
+        {
+          "ic": "trash",
+          "t": "استلم عند الممر ثم نظّف",
+          "b": "يتوقف السائقون عند الممر لا على العشب، فامشِ إليهم عند الاتصال. الحاويات قرب كل مدخل، والعلب تُفصل عن بقايا الطعام."
+        }
+      ],
+      "dos": [
+        "دوّن رقم المنطقة أولاً",
+        "ادفع عند الطلب",
+        "انقل العلب إلى الحاويات"
+      ],
+      "donts": [
+        "إعطاء عنوان شارع",
+        "انتظار السائق على العشب",
+        "ترك العلبة خلفك"
+      ],
+      "close": "دجاج على سجادة عند الماء هو أكثر ما يمكنك فعله «سيولياً» <u>دون شراء تذكرة</u>."
+    }
+  },
+  {
+    "id": "hangang-bike",
+    "place": "hangang",
+    "cat": "hangang-play",
+    "icon": "bike",
+    "live": true,
+    "ask": {
+      "ko": "자전거 어디서 빌려요?",
+      "rom": "Jajeongeo eodiseo billyeoyo?",
+      "tr": {
+        "en": "Where can I rent a bicycle?",
+        "ja": "自転車はどこで借りられますか？",
+        "zh": "请问在哪里可以租自行车？",
+        "es": "¿Dónde puedo alquilar una bicicleta?",
+        "ar": "أين يمكنني استئجار دراجة؟"
+      }
+    },
+    "en": {
+      "title": "Rent a bike and ride the river",
+      "short": "Ttareungi, lanes, night route",
+      "sub": "The riverside path runs for tens of kilometres without a single traffic light. Seoul's public bikes sit at docks every few hundred metres, and an hour costs almost nothing.",
+      "meta": [
+        "4 steps",
+        "From ~1 hour",
+        "App required"
+      ],
+      "steps": [
+        {
+          "ic": "phone",
+          "t": "Set up the bike app first",
+          "b": "Seoul's public bike scheme is called Ttareungi. The app has English, takes most foreign cards, and sells a one-day pass that's cheaper than a single taxi ride."
+        },
+        {
+          "ic": "bike",
+          "t": "Unlock at any dock",
+          "b": "Scan the QR on the handlebar or type the bike number. Racks sit at park entrances and by every major bridge, so you rarely walk more than a few minutes to one."
+        },
+        {
+          "ic": "map",
+          "t": "Stay in the bike lane",
+          "b": "The path is split — bikes on one side, walkers on the other, and the line is taken seriously. Ring rather than swerve, and slow right down near the picnic lawns.",
+          "tip": "Sunset is the busiest hour on the path. If you want speed, ride early; if you want the view, ride slow and accept the crowd."
+        },
+        {
+          "ic": "star",
+          "t": "Finish at Banpo after dark",
+          "b": "Return the bike to any dock, not the one you started from. Ending near Banpo Bridge puts you at the fountain show, which runs on summer evenings."
+        }
+      ],
+      "dos": [
+        "Buy a day pass in the app",
+        "Return to any dock",
+        "Keep right and ring your bell"
+      ],
+      "donts": [
+        "Ride in the walking lane",
+        "Race through picnic areas",
+        "Leave the bike outside a dock"
+      ],
+      "close": "Ten kilometres of river with no traffic lights is a rare thing in a city this size — <u>use it while you're here</u>."
+    },
+    "ko": {
+      "title": "따릉이 타고 강변 달리기",
+      "short": "따릉이, 차선, 야경 코스",
+      "sub": "강변 자전거길은 수십 킬로미터 동안 신호등이 하나도 없습니다. 공공자전거 대여소가 몇백 미터마다 있고, 한 시간 값은 거의 들지 않아요.",
+      "meta": [
+        "4단계",
+        "1시간부터",
+        "앱 필요"
+      ],
+      "steps": [
+        {
+          "ic": "phone",
+          "t": "앱부터 설치하기",
+          "b": "서울 공공자전거 이름은 따릉이입니다. 앱은 영어를 지원하고 해외 카드도 대부분 되며, 하루 이용권이 택시 한 번 값보다 쌉니다."
+        },
+        {
+          "ic": "bike",
+          "t": "아무 대여소에서 잠금 풀기",
+          "b": "핸들의 QR을 찍거나 자전거 번호를 입력하면 됩니다. 거치대는 공원 입구와 주요 다리마다 있어서, 몇 분만 걸으면 하나는 나와요."
+        },
+        {
+          "ic": "map",
+          "t": "자전거도로 안에서만 달리기",
+          "b": "길이 나뉘어 있습니다. 한쪽은 자전거, 한쪽은 보행자이고 이 선은 꽤 진지하게 지켜져요. 피하지 말고 벨을 울리고, 돗자리 구간에서는 확실히 속도를 줄이세요.",
+          "tip": "해질녘이 가장 붐빕니다. 속도를 내고 싶으면 이른 시간에, 풍경을 보려면 천천히 달리고 사람 많은 걸 감수하세요."
+        },
+        {
+          "ic": "star",
+          "t": "어두워지면 반포에서 마무리",
+          "b": "빌린 곳이 아니라 아무 대여소에나 반납하면 됩니다. 반포대교 근처에서 끝내면 여름 저녁마다 열리는 분수쇼를 볼 수 있어요."
+        }
+      ],
+      "dos": [
+        "앱에서 하루 이용권 사기",
+        "아무 대여소에나 반납하기",
+        "우측 통행하고 벨 울리기"
+      ],
+      "donts": [
+        "보행자 도로로 달리기",
+        "돗자리 구간에서 속도 내기",
+        "대여소 밖에 자전거 세워두기"
+      ],
+      "close": "신호등 없는 10킬로미터의 강변은 이 정도 규모의 도시에서 흔치 않습니다. <u>있을 때 누리세요</u>."
+    },
+    "ja": {
+      "title": "自転車を借りて川沿いを走る",
+      "short": "タルンイ・車線・夜のコース",
+      "sub": "川沿いのサイクリングロードは数十キロ、信号がひとつもありません。公共自転車の駐輪ポートが数百メートルごとにあり、1時間の料金はほぼ無視できる額です。",
+      "meta": [
+        "4ステップ",
+        "1時間から",
+        "アプリ必須"
+      ],
+      "steps": [
+        {
+          "ic": "phone",
+          "t": "まずアプリを準備",
+          "b": "ソウルの公共自転車はタルンイといいます。アプリは英語対応、海外カードもほぼ使え、1日券はタクシー1回分より安いです。"
+        },
+        {
+          "ic": "bike",
+          "t": "どのポートでも解錠できる",
+          "b": "ハンドルのQRを読むか自転車番号を入力します。ラックは公園の入口や主要な橋のたびにあるので、数分歩けば必ず見つかります。"
+        },
+        {
+          "ic": "map",
+          "t": "自転車レーンから出ない",
+          "b": "道は分かれています。片側が自転車、片側が歩行者で、この線はかなり真面目に守られます。よけるのではなくベルを鳴らし、シート区間では確実に減速を。",
+          "tip": "日没前後がいちばん混みます。スピードを出したいなら早い時間、景色を楽しむならゆっくり走って混雑を受け入れましょう。"
+        },
+        {
+          "ic": "star",
+          "t": "暗くなったら盤浦で締める",
+          "b": "借りた場所でなくても、どのポートに返してもかまいません。盤浦大橋付近で終えると、夏の夜に行われる噴水ショーが見られます。"
+        }
+      ],
+      "dos": [
+        "アプリで1日券を買う",
+        "どのポートにでも返却する",
+        "右側を走りベルを鳴らす"
+      ],
+      "donts": [
+        "歩行者レーンを走る",
+        "シート区間で飛ばす",
+        "ポート以外に停める"
+      ],
+      "close": "信号のない10キロの川沿いは、この規模の都市では珍しいものです。<u>いるうちに味わってください</u>。"
+    },
+    "zh": {
+      "title": "骑车沿江跑一段",
+      "short": "首尔单车、车道、夜骑路线",
+      "sub": "江边自行车道绵延数十公里，一个红绿灯都没有。公共单车站每隔几百米就有一个，骑一小时几乎不花钱。",
+      "meta": [
+        "4个步骤",
+        "1小时起",
+        "需要应用"
+      ],
+      "steps": [
+        {
+          "ic": "phone",
+          "t": "先把单车应用装好",
+          "b": "首尔公共单车叫 Ttareungi（따릉이）。应用有英文，多数境外卡可用，一日券比打一次车还便宜。"
+        },
+        {
+          "ic": "bike",
+          "t": "在任意车站解锁",
+          "b": "扫车把上的二维码或输入车号即可。停车桩设在公园入口和各大桥旁，通常走几分钟就能找到一个。"
+        },
+        {
+          "ic": "map",
+          "t": "只在自行车道内骑",
+          "b": "道路是分开的：一侧自行车、一侧行人，这条线大家都认真遵守。要按铃而不是猛拐，经过野餐区一定减速。",
+          "tip": "日落前后最挤。想骑得畅快就趁早，想看风景就慢骑并接受人多。"
+        },
+        {
+          "ic": "star",
+          "t": "天黑后在盘浦收尾",
+          "b": "不必还回原站，任意车站都可以。在盘浦大桥附近结束，正好赶上夏夜的喷泉表演。"
+        }
+      ],
+      "dos": [
+        "在应用里买一日券",
+        "还到任意车站",
+        "靠右骑并按铃"
+      ],
+      "donts": [
+        "骑进人行道",
+        "在野餐区加速",
+        "把车停在车站以外"
+      ],
+      "close": "十公里没有红绿灯的江边，在这种规模的城市里很少见。<u>趁在这儿好好用它</u>。"
+    },
+    "es": {
+      "title": "Alquilar bici y recorrer el río",
+      "short": "Ttareungi, carriles, ruta nocturna",
+      "sub": "El camino de la ribera se extiende decenas de kilómetros sin un solo semáforo. Las bicis públicas están en estaciones cada pocos cientos de metros y una hora casi no cuesta nada.",
+      "meta": [
+        "4 pasos",
+        "Desde 1 hora",
+        "Requiere app"
+      ],
+      "steps": [
+        {
+          "ic": "phone",
+          "t": "Configura primero la app",
+          "b": "El sistema público de Seúl se llama Ttareungi. La app está en inglés, acepta casi cualquier tarjeta extranjera y vende un pase diario más barato que un taxi."
+        },
+        {
+          "ic": "bike",
+          "t": "Desbloquea en cualquier estación",
+          "b": "Escanea el QR del manillar o teclea el número de la bici. Hay anclajes en las entradas del parque y junto a cada puente grande."
+        },
+        {
+          "ic": "map",
+          "t": "No salgas del carril bici",
+          "b": "El camino está dividido: bicis a un lado, peatones al otro, y la línea se respeta en serio. Toca el timbre en vez de esquivar y reduce mucho junto a las mantas.",
+          "tip": "El atardecer es la hora punta del carril. Si quieres velocidad, sal temprano; si quieres vistas, ve despacio y asume la gente."
+        },
+        {
+          "ic": "star",
+          "t": "Termina en Banpo al anochecer",
+          "b": "Devuelve la bici en cualquier estación, no hace falta la de origen. Acabar cerca del puente de Banpo te deja en el espectáculo de la fuente, en verano."
+        }
+      ],
+      "dos": [
+        "Comprar el pase diario en la app",
+        "Devolver en cualquier estación",
+        "Ir por la derecha y usar el timbre"
+      ],
+      "donts": [
+        "Circular por la zona peatonal",
+        "Acelerar entre las mantas",
+        "Dejar la bici fuera de una estación"
+      ],
+      "close": "Diez kilómetros de río sin semáforos son algo raro en una ciudad así: <u>aprovéchalo mientras estés aquí</u>."
+    },
+    "ar": {
+      "title": "استأجر دراجة وسِر بمحاذاة النهر",
+      "short": "تارونغي، المسارات، الطريق الليلي",
+      "sub": "يمتد ممر الضفة عشرات الكيلومترات دون إشارة مرور واحدة. محطات الدراجات العامة كل بضع مئات من الأمتار، وساعة واحدة تكاد لا تكلّف شيئاً.",
+      "meta": [
+        "٤ خطوات",
+        "من ساعة",
+        "يتطلب تطبيقاً"
+      ],
+      "steps": [
+        {
+          "ic": "phone",
+          "t": "جهّز التطبيق أولاً",
+          "b": "نظام سيول للدراجات العامة اسمه تارونغي. التطبيق بالإنجليزية ويقبل معظم البطاقات الأجنبية، وتذكرة اليوم أرخص من رحلة تاكسي واحدة."
+        },
+        {
+          "ic": "bike",
+          "t": "افتح القفل من أي محطة",
+          "b": "امسح رمز QR على المقود أو أدخل رقم الدراجة. المحطات عند مداخل الحدائق وقرب كل جسر رئيسي، فنادراً ما تمشي أكثر من دقائق."
+        },
+        {
+          "ic": "map",
+          "t": "التزم بمسار الدراجات",
+          "b": "الممر مقسوم: الدراجات في جهة والمشاة في أخرى، والخط يُحترم بجدية. استخدم الجرس بدل الانحراف، وخفّف السرعة كثيراً قرب مروج النزهة.",
+          "tip": "الغروب أكثر الأوقات ازدحاماً. إن أردت السرعة فانطلق مبكراً، وإن أردت المنظر فسِر ببطء واقبل الزحام."
+        },
+        {
+          "ic": "star",
+          "t": "اختم عند بانبو بعد الغروب",
+          "b": "أعد الدراجة إلى أي محطة، لا إلى التي بدأت منها. الانتهاء قرب جسر بانبو يضعك أمام عرض النافورة في أمسيات الصيف."
+        }
+      ],
+      "dos": [
+        "اشترِ تذكرة يوم من التطبيق",
+        "أعِد الدراجة لأي محطة",
+        "التزم اليمين واستخدم الجرس"
+      ],
+      "donts": [
+        "القيادة في مسار المشاة",
+        "الإسراع بين مناطق النزهة",
+        "ترك الدراجة خارج المحطة"
+      ],
+      "close": "عشرة كيلومترات من النهر بلا إشارات مرور أمر نادر في مدينة بهذا الحجم، <u>فاستفد منه ما دمت هنا</u>."
+    }
+  },
+  {
+    "id": "hangang-ferry",
+    "place": "hangang",
+    "cat": "hangang-play",
+    "icon": "boat",
+    "live": false,
+    "en": {
+      "title": "River cruise at sunset",
+      "short": "Docks, tickets, which boat"
+    },
+    "ko": {
+      "title": "해질녘 한강 유람선",
+      "short": "선착장, 티켓, 어떤 배"
+    },
+    "ja": {
+      "title": "夕暮れの漢江遊覧船",
+      "short": "乗り場・チケット・どの船"
+    },
+    "zh": {
+      "title": "黄昏汉江游船",
+      "short": "码头、船票、选哪艘"
+    },
+    "es": {
+      "title": "Crucero por el río al atardecer",
+      "short": "Muelles, entradas, qué barco"
+    },
+    "ar": {
+      "title": "جولة نهرية عند الغروب",
+      "short": "الأرصفة، التذاكر، أي قارب"
+    }
+  },
+  {
+    "id": "dining-enter",
+    "place": "dining",
+    "cat": "dining-order",
+    "icon": "bell",
+    "live": true,
+    "ask": {
+      "ko": "저기요, 주문할게요.",
+      "rom": "Jeogiyo, jumunhalgeyo.",
+      "tr": {
+        "en": "Excuse me, we'd like to order.",
+        "ja": "すみません、注文をお願いします。",
+        "zh": "你好，我要点餐。",
+        "es": "Disculpe, queremos pedir.",
+        "ar": "لو سمحت، نودّ أن نطلب."
+      }
+    },
+    "en": {
+      "title": "Walk in, sit down, order",
+      "short": "No host, no waiting to be seated",
+      "sub": "Nobody will greet you at the door or lead you to a table. That isn't rudeness — it's the system, and once you know it the whole meal gets easier.",
+      "meta": [
+        "4 steps",
+        "No host stand",
+        "Water is free"
+      ],
+      "steps": [
+        {
+          "ic": "seat",
+          "t": "Seat yourself",
+          "b": "Walk in and take any free table. Standing at the entrance waiting to be led will just leave you standing. Shoe-off floor seating still exists — look for a raised platform and a shoe rack."
+        },
+        {
+          "ic": "water",
+          "t": "Water and cutlery are self-serve",
+          "b": "There's a water dispenser or jug near the wall, and chopsticks and spoons live in a drawer under your table. Nobody brings them; nobody expects to be asked.",
+          "tip": "Can't find the drawer? Feel under the table edge — most have one on the long side."
+        },
+        {
+          "ic": "bell",
+          "t": "Press the button, or just call out",
+          "b": "Most tables have a call button. Press it once and someone comes. Where there isn't one, saying jeogiyo across the room is completely normal and not considered rude."
+        },
+        {
+          "ic": "phone",
+          "t": "Tablet and QR menus are common",
+          "b": "Many places order through a tablet on the table, often with an English toggle in the corner. Photos are on the menu almost everywhere, so pointing works too."
+        }
+      ],
+      "dos": [
+        "Take any open table",
+        "Get your own water",
+        "Press the call button"
+      ],
+      "donts": [
+        "Wait to be seated",
+        "Wait for cutlery to arrive",
+        "Whisper for attention"
+      ],
+      "close": "Once you stop waiting to be looked after, a Korean restaurant is <u>one of the easiest rooms in the city</u>."
+    },
+    "ko": {
+      "title": "들어가서 앉고, 주문하기",
+      "short": "안내 없이 알아서 앉기",
+      "sub": "문 앞에서 맞아주거나 자리로 안내해주는 사람은 없습니다. 불친절해서가 아니라 원래 그런 방식이고, 알고 나면 식사 전체가 편해져요.",
+      "meta": [
+        "4단계",
+        "안내 데스크 없음",
+        "물은 무료"
+      ],
+      "steps": [
+        {
+          "ic": "seat",
+          "t": "알아서 앉기",
+          "b": "들어가서 빈자리에 그냥 앉으면 됩니다. 입구에서 안내를 기다리면 계속 서 있게 돼요. 신발을 벗는 좌식도 아직 많으니 단이 올라간 자리와 신발장을 살펴보세요."
+        },
+        {
+          "ic": "water",
+          "t": "물과 수저는 셀프",
+          "b": "벽 쪽에 정수기나 물통이 있고, 수저는 테이블 아래 서랍에 들어 있습니다. 가져다주지 않고, 달라고 할 필요도 없어요.",
+          "tip": "서랍이 안 보이면 테이블 긴 쪽 아래를 손으로 더듬어보세요. 대부분 거기 있습니다."
+        },
+        {
+          "ic": "bell",
+          "t": "벨을 누르거나, 그냥 부르기",
+          "b": "대부분 테이블에 호출벨이 있습니다. 한 번 누르면 옵니다. 없으면 멀리서 '저기요' 하고 부르는 게 아주 일반적이고, 실례가 아니에요."
+        },
+        {
+          "ic": "phone",
+          "t": "태블릿·QR 주문도 많아요",
+          "b": "테이블 태블릿으로 주문하는 곳이 많고, 구석에 영어 전환 버튼이 있는 경우가 대부분입니다. 메뉴판에 사진도 거의 다 있어서 가리켜도 됩니다."
+        }
+      ],
+      "dos": [
+        "빈자리에 그냥 앉기",
+        "물은 직접 떠 오기",
+        "호출벨 누르기"
+      ],
+      "donts": [
+        "입구에서 안내 기다리기",
+        "수저 가져다주길 기다리기",
+        "조심스럽게 속삭이며 부르기"
+      ],
+      "close": "'챙겨주기를 기다리는 마음'만 내려놓으면, 한국 식당은 <u>이 도시에서 가장 편한 공간</u>이 됩니다."
+    },
+    "ja": {
+      "title": "入って、座って、注文する",
+      "short": "案内はありません、自分で座ります",
+      "sub": "入口で出迎えたり席へ案内したりする人はいません。不親切なのではなく、そういう仕組みです。分かってしまえば食事全体がぐっと楽になります。",
+      "meta": [
+        "4ステップ",
+        "案内係なし",
+        "水は無料"
+      ],
+      "steps": [
+        {
+          "ic": "seat",
+          "t": "自分で席に着く",
+          "b": "入って空いている席に座ればOK。入口で待っていても案内は来ません。靴を脱ぐ座敷もまだ多いので、一段高い席と下駄箱を探してください。"
+        },
+        {
+          "ic": "water",
+          "t": "水と箸はセルフ",
+          "b": "壁際にウォーターサーバーか水差しがあり、箸とスプーンはテーブル下の引き出しに入っています。持ってきてはくれませんし、頼む必要もありません。",
+          "tip": "引き出しが見つからないときはテーブルの長辺の下を手で探してみてください。たいていそこにあります。"
+        },
+        {
+          "ic": "bell",
+          "t": "ベルを押すか、声をかける",
+          "b": "多くのテーブルに呼び出しベルがあります。一度押せば来てくれます。ない場合は離れた席から「チョギヨ」と呼ぶのがごく普通で、失礼にはあたりません。"
+        },
+        {
+          "ic": "phone",
+          "t": "タブレット・QR注文も一般的",
+          "b": "テーブルのタブレットで注文する店が多く、隅に英語切替があることがほとんどです。メニューにはほぼ必ず写真があるので、指さしでも通じます。"
+        }
+      ],
+      "dos": [
+        "空いている席に自分で座る",
+        "水は自分で汲む",
+        "呼び出しベルを押す"
+      ],
+      "donts": [
+        "入口で案内を待つ",
+        "箸が来るのを待つ",
+        "小声で呼ぼうとする"
+      ],
+      "close": "「もてなされるのを待つ気持ち」を手放した瞬間、韓国の食堂は<u>この街でいちばん気楽な場所</u>になります。"
+    },
+    "zh": {
+      "title": "进门、坐下、点餐",
+      "short": "没有迎宾，自己找位子",
+      "sub": "不会有人在门口迎接你或带你入座。这不是怠慢，而是这里的方式。明白之后，整顿饭都会变轻松。",
+      "meta": [
+        "4个步骤",
+        "无迎宾台",
+        "水免费"
+      ],
+      "steps": [
+        {
+          "ic": "seat",
+          "t": "自己找位子坐下",
+          "b": "进门后直接坐到空桌就行。站在门口等人带位，只会一直站着。脱鞋的地台座位仍然常见，注意看有没有抬高的平台和鞋柜。"
+        },
+        {
+          "ic": "water",
+          "t": "水和餐具都是自助",
+          "b": "墙边有饮水机或水壶，筷子和汤匙放在桌下的抽屉里。没人会送过来，也不必开口要。",
+          "tip": "找不到抽屉？沿桌子长边下方摸一摸，多数都在那儿。"
+        },
+        {
+          "ic": "bell",
+          "t": "按铃，或者直接喊",
+          "b": "多数桌上都有呼叫铃，按一次就会有人来。没有铃的话，隔着店里喊一声「저기요」非常普通，并不失礼。"
+        },
+        {
+          "ic": "phone",
+          "t": "平板和扫码点餐很常见",
+          "b": "不少店用桌上平板点餐，角落通常有英文切换。菜单几乎都配照片，直接指也能点。"
+        }
+      ],
+      "dos": [
+        "直接坐空位",
+        "自己去接水",
+        "按呼叫铃"
+      ],
+      "donts": [
+        "在门口等带位",
+        "等着别人送餐具",
+        "小声地喊服务员"
+      ],
+      "close": "一旦不再等着被招呼，韩国餐厅就是<u>这座城市里最好待的地方之一</u>。"
+    },
+    "es": {
+      "title": "Entrar, sentarse, pedir",
+      "short": "Nadie te recibe ni te acomoda",
+      "sub": "Nadie te saludará en la puerta ni te llevará a una mesa. No es descortesía: es el sistema, y en cuanto lo entiendes toda la comida se vuelve fácil.",
+      "meta": [
+        "4 pasos",
+        "Sin recepción",
+        "El agua es gratis"
+      ],
+      "steps": [
+        {
+          "ic": "seat",
+          "t": "Siéntate por tu cuenta",
+          "b": "Entra y ocupa cualquier mesa libre. Esperar en la puerta a que te acomoden solo te dejará ahí de pie. Aún hay salas con suelo elevado: busca la tarima y el zapatero."
+        },
+        {
+          "ic": "water",
+          "t": "Agua y cubiertos son autoservicio",
+          "b": "Hay una fuente o jarra junto a la pared, y los palillos y cucharas están en un cajón bajo la mesa. Nadie los trae ni espera que los pidas.",
+          "tip": "¿No ves el cajón? Palpa bajo el borde largo de la mesa: casi siempre está ahí."
+        },
+        {
+          "ic": "bell",
+          "t": "Pulsa el botón o llama en voz alta",
+          "b": "Casi todas las mesas tienen un timbre. Púlsalo una vez y vendrán. Donde no lo hay, decir jeogiyo desde tu sitio es lo normal y no resulta grosero."
+        },
+        {
+          "ic": "phone",
+          "t": "Tabletas y menús QR son habituales",
+          "b": "Muchos sitios piden desde una tableta en la mesa, casi siempre con opción de inglés en una esquina. Y hay fotos en casi todas las cartas: señalar funciona."
+        }
+      ],
+      "dos": [
+        "Ocupar cualquier mesa libre",
+        "Servirte el agua",
+        "Pulsar el timbre"
+      ],
+      "donts": [
+        "Esperar a que te acomoden",
+        "Esperar a que traigan cubiertos",
+        "Llamar en voz baja"
+      ],
+      "close": "Cuando dejas de esperar que te atiendan, un restaurante coreano es <u>de los sitios más fáciles de la ciudad</u>."
+    },
+    "ar": {
+      "title": "ادخل، اجلس، اطلب",
+      "short": "لا مضيف ولا انتظار للإجلاس",
+      "sub": "لن يستقبلك أحد عند الباب ولن يقودك إلى طاولة. ليست قلة ذوق، بل هو النظام المتّبع، وما إن تفهمه حتى تصبح الوجبة كلها أسهل.",
+      "meta": [
+        "٤ خطوات",
+        "بلا مضيف",
+        "الماء مجاني"
+      ],
+      "steps": [
+        {
+          "ic": "seat",
+          "t": "اجلس بنفسك",
+          "b": "ادخل واختر أي طاولة فارغة. الوقوف عند المدخل بانتظار من يرشدك سيبقيك واقفاً. ما زالت هناك صالات جلوس أرضي؛ ابحث عن منصة مرتفعة ورفّ للأحذية."
+        },
+        {
+          "ic": "water",
+          "t": "الماء وأدوات الطعام خدمة ذاتية",
+          "b": "ستجد موزّع ماء أو إبريقاً قرب الجدار، والعيدان والملاعق في درج تحت طاولتك. لا أحد يحضرها ولا أحد ينتظر أن تطلبها.",
+          "tip": "لم تجد الدرج؟ تحسّس أسفل الحافة الطويلة للطاولة؛ غالباً يكون هناك."
+        },
+        {
+          "ic": "bell",
+          "t": "اضغط الزر أو نادِ بصوت واضح",
+          "b": "معظم الطاولات فيها زر نداء. اضغطه مرة فيأتي أحدهم. وحيث لا يوجد، فقول «جوغيّو» عبر الصالة أمر معتاد تماماً ولا يُعد وقاحة."
+        },
+        {
+          "ic": "phone",
+          "t": "الطلب عبر اللوح أو رمز QR شائع",
+          "b": "كثير من الأماكن تعتمد لوحاً على الطاولة، وغالباً فيه خيار الإنجليزية في الزاوية. والصور موجودة في معظم القوائم، فالإشارة تكفي."
+        }
+      ],
+      "dos": [
+        "اجلس على أي طاولة فارغة",
+        "اسكب الماء بنفسك",
+        "اضغط زر النداء"
+      ],
+      "donts": [
+        "انتظار من يُجلسك",
+        "انتظار أدوات الطعام",
+        "المناداة بصوت خافت"
+      ],
+      "close": "ما إن تتوقف عن انتظار من يخدمك، يصبح المطعم الكوري <u>من أسهل الأماكن في المدينة</u>."
+    }
+  },
+  {
+    "id": "dining-banchan",
+    "place": "dining",
+    "cat": "dining-manner",
+    "icon": "bowl",
+    "live": true,
+    "ask": {
+      "ko": "이거 더 주실 수 있어요?",
+      "rom": "Igeo deo jusil su isseoyo?",
+      "tr": {
+        "en": "Could we have more of this, please?",
+        "ja": "これ、おかわりできますか？",
+        "zh": "这个可以再来一份吗？",
+        "es": "¿Nos puede poner más de esto?",
+        "ar": "هل يمكن المزيد من هذا من فضلك؟"
+      }
+    },
+    "en": {
+      "title": "Side dishes are free, and refillable",
+      "short": "Banchan, sharing, the shared pot",
+      "sub": "The small plates that arrive before your food aren't appetisers you pay for. They're banchan — included, refillable, and the part visitors most often get wrong.",
+      "meta": [
+        "4 steps",
+        "Free refills",
+        "Shared plates"
+      ],
+      "steps": [
+        {
+          "ic": "bowl",
+          "t": "They come with the meal",
+          "b": "Anywhere from three to a dozen small dishes land on the table before your order does. They're part of the price, they change by season and shop, and they'll be cleared whether you finish them or not."
+        },
+        {
+          "ic": "bell",
+          "t": "Asking for more is expected",
+          "b": "Empty kimchi plate? Press the button and ask, or take it to the refill counter if the shop has one. Refills are free — at some places, refusing to ask is the odd move.",
+          "tip": "Only refill what you'll actually eat. Leftover banchan is the one thing that quietly bothers people."
+        },
+        {
+          "ic": "eat",
+          "t": "The stew in the middle is shared",
+          "b": "A pot in the centre is for everyone. Spoons go in directly at most tables; among people who've just met, an offered serving spoon is the more careful choice."
+        },
+        {
+          "ic": "seat",
+          "t": "Small things that read as polite",
+          "b": "Pour for the person next to you before yourself, keep the rice bowl on the table rather than lifting it, and hold your glass with two hands when someone older pours."
+        }
+      ],
+      "dos": [
+        "Ask for a banchan refill",
+        "Share the centre dish",
+        "Pour for others first"
+      ],
+      "donts": [
+        "Pay extra for side dishes",
+        "Refill more than you'll eat",
+        "Lift the rice bowl to your mouth"
+      ],
+      "close": "Banchan is the part of the meal <u>nobody charges you for</u> — and the part that tells you where you're eating."
+    },
+    "ko": {
+      "title": "반찬은 공짜고, 리필됩니다",
+      "short": "반찬, 나눠 먹기, 가운데 냄비",
+      "sub": "음식보다 먼저 나오는 작은 접시들은 돈 받는 애피타이저가 아닙니다. 반찬이고, 포함이고, 리필도 됩니다. 외국인이 가장 자주 오해하는 부분이에요.",
+      "meta": [
+        "4단계",
+        "리필 무료",
+        "같이 먹는 그릇"
+      ],
+      "steps": [
+        {
+          "ic": "bowl",
+          "t": "주문한 음식보다 먼저 나옵니다",
+          "b": "세 접시부터 열 몇 접시까지, 시킨 음식이 나오기 전에 깔립니다. 값에 포함돼 있고, 계절과 가게마다 다르고, 다 먹든 안 먹든 치워집니다."
+        },
+        {
+          "ic": "bell",
+          "t": "더 달라고 하는 게 자연스러워요",
+          "b": "김치 접시가 비었으면 벨을 누르고 말하거나, 리필 코너가 있는 가게면 직접 가져오면 됩니다. 리필은 무료고, 오히려 말 안 하는 쪽이 어색해요.",
+          "tip": "먹을 만큼만 리필하세요. 남긴 반찬은 조용히 마음에 걸리는 딱 한 가지입니다."
+        },
+        {
+          "ic": "eat",
+          "t": "가운데 찌개는 같이 먹는 겁니다",
+          "b": "가운데 놓인 냄비는 모두의 것입니다. 대부분 각자 숟가락을 그대로 넣지만, 처음 만난 사이라면 국자를 하나 청하는 쪽이 더 조심스러운 선택이에요."
+        },
+        {
+          "ic": "seat",
+          "t": "예의로 읽히는 사소한 것들",
+          "b": "내 잔보다 옆 사람 잔을 먼저 채우고, 밥그릇은 들지 말고 상에 둔 채로 먹고, 윗사람이 따라줄 땐 두 손으로 잔을 받으세요."
+        }
+      ],
+      "dos": [
+        "반찬 리필 요청하기",
+        "가운데 음식은 같이 먹기",
+        "옆 사람 잔 먼저 채우기"
+      ],
+      "donts": [
+        "반찬 값 따로 내려 하기",
+        "먹을 양보다 많이 리필하기",
+        "밥그릇 들고 먹기"
+      ],
+      "close": "반찬은 <u>아무도 돈을 받지 않는</u> 부분이고, 동시에 그 가게가 어떤 곳인지 말해주는 부분입니다."
+    },
+    "ja": {
+      "title": "おかずは無料、おかわりもできます",
+      "short": "パンチャン・取り分け・鍋",
+      "sub": "料理より先に出てくる小皿は、有料の前菜ではありません。パンチャンといって、料金に含まれ、おかわりも自由。旅行者がいちばん誤解する部分です。",
+      "meta": [
+        "4ステップ",
+        "おかわり無料",
+        "共有の器"
+      ],
+      "steps": [
+        {
+          "ic": "bowl",
+          "t": "注文品より先に並びます",
+          "b": "3皿から十数皿まで、頼んだ料理が来る前に並びます。値段に含まれ、季節と店で変わり、食べ切っても残しても下げられます。"
+        },
+        {
+          "ic": "bell",
+          "t": "おかわりを頼むのは当たり前",
+          "b": "キムチの皿が空いたらベルを押して頼むか、セルフコーナーがある店なら自分で取ります。おかわりは無料で、むしろ遠慮するほうが不自然です。",
+          "tip": "食べる分だけにしましょう。残ったおかずだけは、静かに気にされます。"
+        },
+        {
+          "ic": "eat",
+          "t": "真ん中の鍋はみんなのもの",
+          "b": "中央の鍋は全員で食べます。多くの席では各自のスプーンを直接入れますが、初対面同士なら取り分け用のスプーンを頼むほうが丁寧です。"
+        },
+        {
+          "ic": "seat",
+          "t": "礼儀として伝わる小さなこと",
+          "b": "自分より先に隣の人に注ぎ、ご飯茶碗は持ち上げずに置いたまま食べ、目上の人に注がれるときは両手でグラスを持ちましょう。"
+        }
+      ],
+      "dos": [
+        "おかずのおかわりを頼む",
+        "中央の料理は分け合う",
+        "隣の人に先に注ぐ"
+      ],
+      "donts": [
+        "おかず代を別に払おうとする",
+        "食べ切れない量をおかわりする",
+        "ご飯茶碗を持ち上げる"
+      ],
+      "close": "パンチャンは<u>誰もお金を取らない</u>部分であり、その店がどんな店かを教えてくれる部分でもあります。"
+    },
+    "zh": {
+      "title": "小菜免费，而且能续",
+      "short": "小菜、分食、中间那锅",
+      "sub": "上主菜之前端来的那些小碟不是要另付钱的前菜。它们叫「小菜」，已含在价里，还能免费续——这是外国人最常误会的一点。",
+      "meta": [
+        "4个步骤",
+        "免费续加",
+        "共享菜品"
+      ],
+      "steps": [
+        {
+          "ic": "bowl",
+          "t": "它们比你点的菜先上",
+          "b": "三碟到十几碟不等，在主菜之前就摆好。价格里已包含，随季节和店家变化，吃完与否都会被收走。"
+        },
+        {
+          "ic": "bell",
+          "t": "开口要续是很自然的事",
+          "b": "泡菜碟空了就按铃说一声，有自助台的店可以自己去取。续加免费，不开口反而显得别扭。",
+          "tip": "只续你吃得完的量。剩下的小菜，是唯一会让人心里过不去的事。"
+        },
+        {
+          "ic": "eat",
+          "t": "中间的锅是大家一起吃的",
+          "b": "摆在中间的汤锅属于全桌。多数场合大家直接用自己的汤匙，但如果彼此刚认识，要一把公勺会更稳妥。"
+        },
+        {
+          "ic": "seat",
+          "t": "会被读作有礼貌的小细节",
+          "b": "先给旁边的人倒，再倒自己的；饭碗放在桌上吃，不端起来；长辈给你倒酒时用双手接杯。"
+        }
+      ],
+      "dos": [
+        "主动要求续小菜",
+        "中间的菜大家分着吃",
+        "先给别人倒"
+      ],
+      "donts": [
+        "想另外付小菜钱",
+        "续得比吃得多",
+        "端起饭碗吃"
+      ],
+      "close": "小菜是这顿饭里<u>没人向你收钱</u>的部分，也是最能说明这家店的部分。"
+    },
+    "es": {
+      "title": "Los acompañamientos son gratis y se rellenan",
+      "short": "Banchan, compartir, la olla del centro",
+      "sub": "Los platitos que llegan antes de la comida no son entrantes de pago. Son banchan: incluidos, rellenables y la parte que más se malinterpreta.",
+      "meta": [
+        "4 pasos",
+        "Repetir gratis",
+        "Platos compartidos"
+      ],
+      "steps": [
+        {
+          "ic": "bowl",
+          "t": "Llegan antes que tu plato",
+          "b": "Entre tres y una docena de platitos aparecen antes que lo que pediste. Van incluidos en el precio, cambian según la temporada y el local, y se retiran los acabes o no."
+        },
+        {
+          "ic": "bell",
+          "t": "Pedir más es lo normal",
+          "b": "¿Plato de kimchi vacío? Pulsa el timbre y pídelo, o ve al mostrador de recarga si lo hay. Repetir es gratis; lo raro sería no pedirlo.",
+          "tip": "Rellena solo lo que vayas a comer. El banchan que sobra es lo único que incomoda de verdad."
+        },
+        {
+          "ic": "eat",
+          "t": "El guiso del centro es de todos",
+          "b": "La olla central se comparte. En la mayoría de mesas cada uno mete su cuchara; entre gente que acaba de conocerse, pedir un cucharón es el gesto más cuidadoso."
+        },
+        {
+          "ic": "seat",
+          "t": "Detalles que se leen como educación",
+          "b": "Sirve antes al de al lado que a ti, come con el cuenco de arroz apoyado en la mesa y sujeta el vaso con las dos manos cuando te sirve alguien mayor."
+        }
+      ],
+      "dos": [
+        "Pedir más banchan",
+        "Compartir el plato central",
+        "Servir primero a los demás"
+      ],
+      "donts": [
+        "Pagar aparte los platitos",
+        "Rellenar más de lo que comerás",
+        "Levantar el cuenco de arroz"
+      ],
+      "close": "El banchan es la parte de la comida <u>por la que nadie te cobra</u>, y la que mejor dice dónde estás comiendo."
+    },
+    "ar": {
+      "title": "المقبلات مجانية وقابلة لإعادة التعبئة",
+      "short": "البانتشان، المشاركة، القِدر المشترك",
+      "sub": "الأطباق الصغيرة التي تصل قبل طعامك ليست مقبّلات مدفوعة. إنها «بانتشان»: مشمولة بالسعر وقابلة للتعبئة، وهي أكثر ما يُساء فهمه.",
+      "meta": [
+        "٤ خطوات",
+        "تعبئة مجانية",
+        "أطباق مشتركة"
+      ],
+      "steps": [
+        {
+          "ic": "bowl",
+          "t": "تصل قبل ما طلبته",
+          "b": "من ثلاثة أطباق إلى أكثر من عشرة تُرصّ قبل وصول طلبك. ثمنها مشمول، وتتغير بحسب الموسم والمطعم، وتُرفع سواء أنهيتها أم لا."
+        },
+        {
+          "ic": "bell",
+          "t": "طلب المزيد أمر متوقَّع",
+          "b": "فرغ طبق الكيمتشي؟ اضغط الزر واطلب، أو توجّه إلى ركن التعبئة إن وُجد. الإضافة مجانية، والغريب هو ألا تطلب.",
+          "tip": "أعد تعبئة ما ستأكله فعلاً. البانتشان المتروك هو الشيء الوحيد الذي يزعج الناس بصمت."
+        },
+        {
+          "ic": "eat",
+          "t": "الحساء في المنتصف للجميع",
+          "b": "القِدر في الوسط مشترك. على معظم الطاولات يغمس كل شخص ملعقته مباشرة؛ ومع من تعرّفت عليه للتو، طلب ملعقة تقديم خيار أكثر لباقة."
+        },
+        {
+          "ic": "seat",
+          "t": "تفاصيل صغيرة تُقرأ كأدب",
+          "b": "اسكب لجارك قبل نفسك، واترك وعاء الأرز على الطاولة بدل رفعه، وأمسك كأسك بيديك عندما يصبّ لك من هو أكبر سناً."
+        }
+      ],
+      "dos": [
+        "اطلب تعبئة المقبلات",
+        "شارك الطبق الأوسط",
+        "اسكب للآخرين أولاً"
+      ],
+      "donts": [
+        "دفع ثمن إضافي للمقبلات",
+        "تعبئة أكثر مما ستأكل",
+        "رفع وعاء الأرز إلى فمك"
+      ],
+      "close": "البانتشان هو الجزء الذي <u>لا يتقاضى عنه أحد ثمناً</u>، وهو الجزء الذي يخبرك أين تأكل بالضبط."
+    }
+  },
+  {
+    "id": "dining-pay",
+    "place": "dining",
+    "cat": "dining-manner",
+    "icon": "receipt",
+    "live": true,
+    "ask": {
+      "ko": "따로 계산할 수 있어요?",
+      "rom": "Ttaro gyesanhal su isseoyo?",
+      "tr": {
+        "en": "Can we pay separately?",
+        "ja": "別々に会計できますか？",
+        "zh": "可以分开结账吗？",
+        "es": "¿Podemos pagar por separado?",
+        "ar": "هل يمكننا الدفع بشكل منفصل؟"
+      }
+    },
+    "en": {
+      "title": "Paying, and why there's no tip",
+      "short": "At the counter, on the way out",
+      "sub": "The bill doesn't come to the table and nobody adds a service charge. Two habits from home to leave at the door: waiting for the check, and rounding up.",
+      "meta": [
+        "3 steps",
+        "No tipping",
+        "Card accepted"
+      ],
+      "steps": [
+        {
+          "ic": "receipt",
+          "t": "Pay at the counter, not the table",
+          "b": "When you're done, take the slip from your table — or just go up empty-handed and say your table number — and pay at the register by the door. Waiting at your seat means waiting a long time."
+        },
+        {
+          "ic": "card",
+          "t": "No tip, ever",
+          "b": "Tipping isn't part of the culture and there's no line for it on the machine. Prices already include tax and service; leaving cash on the table can genuinely confuse staff.",
+          "tip": "Cards work almost everywhere, including small family shops. A few older places are cash-only — look for a sign near the door."
+        },
+        {
+          "ic": "scan",
+          "t": "Splitting is normal, just say so",
+          "b": "Ask to pay separately and the staff will run separate cards without a second thought. Among friends, one person often pays the whole table and the rest transfer later."
+        }
+      ],
+      "dos": [
+        "Pay at the register",
+        "Say if you want to split",
+        "Keep the table slip"
+      ],
+      "donts": [
+        "Leave a tip on the table",
+        "Wait for the bill to arrive",
+        "Assume cash-only places take cards"
+      ],
+      "close": "No tip, no service charge, no waiting for a check — the end of a Korean meal is <u>surprisingly quick</u>."
+    },
+    "ko": {
+      "title": "계산하기, 그리고 팁이 없는 이유",
+      "short": "나가는 길에 카운터에서",
+      "sub": "계산서는 테이블로 오지 않고, 봉사료를 붙이는 곳도 없습니다. 두 가지 습관만 문 앞에 두고 오세요. 계산서 기다리기, 그리고 팁 올려두기.",
+      "meta": [
+        "3단계",
+        "팁 없음",
+        "카드 결제"
+      ],
+      "steps": [
+        {
+          "ic": "receipt",
+          "t": "테이블 말고 카운터에서 계산",
+          "b": "다 먹었으면 테이블의 주문서를 들고 가거나, 그냥 가서 테이블 번호를 말하고 입구 쪽 계산대에서 계산하면 됩니다. 자리에서 기다리면 오래 기다리게 돼요."
+        },
+        {
+          "ic": "card",
+          "t": "팁은 어디에서도 없습니다",
+          "b": "팁 문화가 없고 단말기에 팁 항목도 없습니다. 가격에 세금과 서비스가 이미 포함돼 있어서, 테이블에 현금을 두고 가면 오히려 직원이 당황해요.",
+          "tip": "작은 동네 가게까지 카드가 거의 다 됩니다. 오래된 곳 중에 현금만 받는 데가 있으니 입구 안내를 확인하세요."
+        },
+        {
+          "ic": "scan",
+          "t": "따로 계산도 그냥 말하면 됩니다",
+          "b": "따로 계산해달라고 하면 카드를 나눠서 그어줍니다. 친구끼리는 한 명이 다 계산하고 나머지가 나중에 송금하는 경우도 많아요."
+        }
+      ],
+      "dos": [
+        "계산대에서 계산하기",
+        "나눠 낼 거면 미리 말하기",
+        "테이블 주문서 챙기기"
+      ],
+      "donts": [
+        "테이블에 팁 두고 가기",
+        "계산서 오기를 기다리기",
+        "현금만 받는 곳에서 카드 내밀기"
+      ],
+      "close": "팁도, 봉사료도, 계산서를 기다리는 시간도 없습니다. 한국에서 식사의 마무리는 <u>생각보다 훨씬 빨라요</u>."
+    },
+    "ja": {
+      "title": "会計と、チップがない理由",
+      "short": "帰り際にレジで",
+      "sub": "伝票はテーブルに来ませんし、サービス料を足す店もありません。母国の習慣を2つだけ入口に置いてきてください。伝票を待つこと、そして端数を上乗せすることです。",
+      "meta": [
+        "3ステップ",
+        "チップ不要",
+        "カード可"
+      ],
+      "steps": [
+        {
+          "ic": "receipt",
+          "t": "テーブルではなくレジで払う",
+          "b": "食べ終わったらテーブルの伝票を持って行くか、手ぶらで行ってテーブル番号を言えば大丈夫。入口のレジで会計します。席で待っていても長く待つだけです。"
+        },
+        {
+          "ic": "card",
+          "t": "チップはどこにもありません",
+          "b": "チップの習慣がなく、端末にもチップ欄がありません。価格に税とサービスが含まれているので、テーブルに現金を残すと店員が本当に困惑します。",
+          "tip": "小さな個人店までカードがほぼ使えます。古い店で現金のみのところもあるので、入口の表示を確認しましょう。"
+        },
+        {
+          "ic": "scan",
+          "t": "別会計も言えば済みます",
+          "b": "別々に払いたいと言えば、当たり前のようにカードを分けて処理してくれます。友人同士では1人がまとめて払い、あとから送金することも多いです。"
+        }
+      ],
+      "dos": [
+        "レジで会計する",
+        "別会計なら先に伝える",
+        "テーブルの伝票を持っていく"
+      ],
+      "donts": [
+        "テーブルにチップを置く",
+        "伝票が来るのを待つ",
+        "現金のみの店でカードを出す"
+      ],
+      "close": "チップもサービス料も、伝票を待つ時間もありません。韓国の食事の終わりは<u>驚くほどあっさりしています</u>。"
+    },
+    "zh": {
+      "title": "结账，以及为什么不用小费",
+      "short": "走的时候在柜台付",
+      "sub": "账单不会送到桌上，也没有餐厅加收服务费。请把两个习惯留在门外：等账单，和凑整给小费。",
+      "meta": [
+        "3个步骤",
+        "无需小费",
+        "可刷卡"
+      ],
+      "steps": [
+        {
+          "ic": "receipt",
+          "t": "在柜台结，不在桌上结",
+          "b": "吃完后拿起桌上的点单条，或者空手过去报桌号，到门口的收银台付款。坐在位子上等，只会等很久。"
+        },
+        {
+          "ic": "card",
+          "t": "任何时候都不用给小费",
+          "b": "这里没有小费文化，刷卡机上也没有小费栏。价格已含税和服务费，把现金留在桌上反而会让店员为难。",
+          "tip": "连街边小店基本都能刷卡。少数老店只收现金，看一眼门口的告示。"
+        },
+        {
+          "ic": "scan",
+          "t": "想分开付，说一声就行",
+          "b": "说要分开结账，店员会很自然地分几张卡刷。朋友之间也常常一个人先付全桌，其他人事后转账。"
+        }
+      ],
+      "dos": [
+        "到收银台结账",
+        "要分开付就先说",
+        "带上桌上的点单条"
+      ],
+      "donts": [
+        "在桌上留小费",
+        "坐等账单送来",
+        "在只收现金的店掏卡"
+      ],
+      "close": "没有小费、没有服务费、也不用等账单。在韩国，一顿饭的收尾<u>比想象中快得多</u>。"
+    },
+    "es": {
+      "title": "Pagar, y por qué no hay propina",
+      "short": "En la caja, al salir",
+      "sub": "La cuenta no llega a la mesa y nadie añade cargo por servicio. Deja dos costumbres en la puerta: esperar la cuenta y redondear al alza.",
+      "meta": [
+        "3 pasos",
+        "Sin propina",
+        "Se acepta tarjeta"
+      ],
+      "steps": [
+        {
+          "ic": "receipt",
+          "t": "Se paga en la caja, no en la mesa",
+          "b": "Al terminar, coge el papel de tu mesa —o ve sin nada y di tu número— y paga en la caja junto a la puerta. Esperar sentado solo alarga la espera."
+        },
+        {
+          "ic": "card",
+          "t": "Nunca se deja propina",
+          "b": "No forma parte de la cultura y el datáfono ni siquiera la contempla. El precio ya incluye impuestos y servicio; dejar dinero en la mesa desconcierta al personal.",
+          "tip": "Se acepta tarjeta casi en todas partes, incluso en locales familiares. Algunos sitios antiguos son solo efectivo: mira el cartel de la entrada."
+        },
+        {
+          "ic": "scan",
+          "t": "Dividir la cuenta es normal",
+          "b": "Pide pagar por separado y pasarán varias tarjetas sin pestañear. Entre amigos, es común que uno pague todo y el resto le transfiera después."
+        }
+      ],
+      "dos": [
+        "Pagar en la caja",
+        "Avisar si vais a dividir",
+        "Llevar el papel de la mesa"
+      ],
+      "donts": [
+        "Dejar propina en la mesa",
+        "Esperar a que traigan la cuenta",
+        "Sacar tarjeta donde solo aceptan efectivo"
+      ],
+      "close": "Sin propina, sin cargo por servicio y sin esperar la cuenta: el final de una comida coreana es <u>sorprendentemente rápido</u>."
+    },
+    "ar": {
+      "title": "الدفع، ولماذا لا توجد إكرامية",
+      "short": "عند الكاشير وأنت خارج",
+      "sub": "الفاتورة لا تُحضر إلى الطاولة، ولا أحد يضيف رسم خدمة. اترك عادتين عند الباب: انتظار الفاتورة، وتقريب المبلغ للأعلى.",
+      "meta": [
+        "٣ خطوات",
+        "بلا إكرامية",
+        "تُقبل البطاقات"
+      ],
+      "steps": [
+        {
+          "ic": "receipt",
+          "t": "ادفع عند الكاشير لا على الطاولة",
+          "b": "عند الانتهاء، خذ ورقة الطلب من طاولتك — أو اذهب دونها وقل رقم الطاولة — وادفع عند الصندوق قرب الباب. الانتظار في مقعدك يعني انتظاراً طويلاً."
+        },
+        {
+          "ic": "card",
+          "t": "لا إكرامية في أي حال",
+          "b": "الإكرامية ليست جزءاً من الثقافة ولا خانة لها على الجهاز. السعر يشمل الضريبة والخدمة، وترك نقود على الطاولة قد يربك الموظفين فعلاً.",
+          "tip": "البطاقات مقبولة في كل مكان تقريباً حتى المحال العائلية. بعض الأماكن القديمة نقدية فقط؛ انظر إلى اللافتة عند الباب."
+        },
+        {
+          "ic": "scan",
+          "t": "تقسيم الحساب معتاد، فقط قُل ذلك",
+          "b": "اطلب الدفع منفصلاً فيمرّرون البطاقات بشكل منفصل دون تردد. وبين الأصدقاء، يدفع أحدهم عن الجميع ويحوّل الباقون لاحقاً."
+        }
+      ],
+      "dos": [
+        "ادفع عند الصندوق",
+        "أخبرهم إن أردت التقسيم",
+        "احتفظ بورقة الطاولة"
+      ],
+      "donts": [
+        "ترك إكرامية على الطاولة",
+        "انتظار وصول الفاتورة",
+        "إخراج بطاقة في مكان نقدي فقط"
+      ],
+      "close": "لا إكرامية ولا رسم خدمة ولا انتظار للفاتورة؛ نهاية الوجبة الكورية <u>أسرع مما تتوقع</u>."
+    }
+  },
+  {
+    "id": "dining-solo",
+    "place": "dining",
+    "cat": "dining-order",
+    "icon": "bowl",
+    "live": false,
+    "en": {
+      "title": "Eating alone",
+      "short": "Which places welcome a table for one"
+    },
+    "ko": {
+      "title": "혼밥하기",
+      "short": "혼자 가도 편한 곳 고르기"
+    },
+    "ja": {
+      "title": "ひとりで食べる",
+      "short": "ひとりでも入りやすい店の選び方"
+    },
+    "zh": {
+      "title": "一个人吃饭",
+      "short": "哪些店适合一人前往"
+    },
+    "es": {
+      "title": "Comer solo",
+      "short": "Qué sitios reciben bien a una persona"
+    },
+    "ar": {
+      "title": "تناول الطعام وحدك",
+      "short": "أي الأماكن ترحّب بطاولة لشخص واحد"
+    }
   }
 ];
 
@@ -2787,10 +5711,44 @@ function pick(obj){ return obj[L()] || obj.en; }
 function catLabel(c){ return c[L()] || c.en; }
 function catSub(c){ return (c.sub && (c.sub[L()] || c.sub.en)) || ''; }
 
+function place(){ return PLACES.find(p=>p.id===PLACE) || PLACES[0]; }
+function placeName(p){ return p.name[L()] || p.name.en; }
+
+function places(){
+  const el = $('#places'); if(!el) return;
+  el.innerHTML = PLACES.map(p=>{
+    const on = p.live && p.id===PLACE;
+    return `<button class="place-btn${p.live?'':' soon'}" role="tab" aria-selected="${on}"
+      ${p.live?`onclick="setPlace('${p.id}')"`:'disabled'}><span class="em">${p.emoji}</span>${placeName(p)}</button>`;
+  }).join('');
+}
+
+function cover(){
+  const el = $('#cover'); if(!el) return;
+  const p = place(), lang = L();
+  el.innerHTML = `<h1>${p.h1[lang]||p.h1.en}</h1>
+    <p>${p.p[lang]||p.p.en}</p>
+    <div class="statrow"><div class="stat"><span>${BRAND[lang]||BRAND.en}</span></div></div>`;
+}
+
+function foot(){
+  const el = $('#foot'); if(!el) return;
+  const p = place();
+  el.innerHTML = `HowToKorea · ${p.emoji} ${placeName(p)}`;
+}
+
+function setPlace(id){
+  const p = PLACES.find(x=>x.id===id);
+  if(!p || !p.live || id===PLACE) return;
+  PLACE = id;
+  places(); cover(); catalog(); starter(); foot();
+  window.scrollTo(0,0);
+}
+
 function catalog(){
   const lang = L();
   const el = $('#catalog'); el.innerHTML='';
-  CATS.forEach(c=>{
+  CATS.filter(c=>c.place===PLACE).forEach(c=>{
     const items = GUIDES.filter(g=>g.cat===c.id);
     const sec = document.createElement('section'); sec.className='cat';
     sec.innerHTML = `<div class="cat-head">
@@ -2816,7 +5774,9 @@ function catalog(){
 
 function openGuide(id){
   const g = GUIDES.find(x=>x.id===id); if(!g) return;
+  if(g.place && g.place!==PLACE){ PLACE = g.place; places(); cover(); catalog(); starter(); foot(); }
   const cat = CATS.find(c=>c.id===g.cat);
+  const pl = PLACES.find(p=>p.id===g.place) || PLACES[0];
   const lang = L();
   const ui = UI[lang] || UI.en;
   const d = pick(g);
@@ -2845,7 +5805,7 @@ function openGuide(id){
   $('#detail').innerHTML = `
     <div class="back" onclick="goIndex()">‹ ${ui.allGuides}</div>
     <nav class="path">
-      <span>🏪 ${ui.convenience}</span>
+      <span>${pl.emoji} ${placeName(pl)}</span>
       <svg viewBox="0 0 24 24"><path class="stroke" d="M9 6l6 6-6 6"/></svg>
       <span>${catLabel(cat)}</span>
       <svg viewBox="0 0 24 24"><path class="stroke" d="M9 6l6 6-6 6"/></svg>
@@ -2909,7 +5869,8 @@ function shareGuide(){
 function starter(){
   const el = document.getElementById('starter'); if(!el) return;
   const ui = UI[L()] || UI.en;
-  const ids = ['ramen','pay','eatin','trash'];
+  const ids = place().starter || [];
+  if(!ids.length){ el.innerHTML=''; return; }
   const chips = ids.map((id,i)=>{
     const g = GUIDES.find(x=>x.id===id);
     if(!g || !g.live) return '';
@@ -2930,13 +5891,19 @@ buttons.forEach(b=>b.addEventListener('click',()=>{
   buttons.forEach(x=>x.setAttribute('aria-pressed', String(x.dataset.lang===lang)));
   document.documentElement.lang = HTML_LANG[lang] || lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  places();
+  cover();
   catalog();
   starter();
+  foot();
   if(document.body.classList.contains('view-detail')) openGuide($('#detail').dataset.current);
 }));
 
+places();
+cover();
 catalog();
 starter();
+foot();
 (function(){
   const id = (location.hash || '').slice(1);
   if(!id) return;
