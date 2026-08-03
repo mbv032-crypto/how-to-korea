@@ -1,0 +1,2948 @@
+<!-- HowToKorea — Convenience Store chapter.
+     Data-driven: add to GUIDES[] to grow. Schema: place > category > guide{ask,steps,tip,dos,donts,close}.
+     ask = point&show phrase ticket {ko,rom,tr{...}} · close = brand closing line (rendered at guide end).
+     Guides are deep-linkable via #guideId (hash routing + Web Share).
+     UI: Kakao-style system (white surfaces, neutral gray ramp, hairline dividers, pill chips).
+     Accent locked to GS25 two-tone only: PANTONE 285 C #0072CE / PANTONE 311 C #05C3DE. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<meta name="description" content="How to use a Korean convenience store — machines, payments, T-money, parcels, etiquette — explained step by step in 6 languages. A HowToKorea guide by GS25.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HowToKorea by GS25">
+<meta property="og:title" content="Korean Convenience Stores, Explained — HowToKorea by GS25">
+<meta property="og:description" content="The machines, the payments, the little rules nobody tells you — in EN·한글·日本語·中文·Español·العربية.">
+<meta name="twitter:card" content="summary">
+<title>Korean Convenience Stores, Explained — HowToKorea</title>
+<style>
+  /* ============================================================
+     HowToKorea — Kakao-style UI system
+     Structure/grayscale: Kakao (flat white surfaces, neutral gray
+     ramp, hairline dividers, pill chips, no gradients/glow).
+     Accent: GS25 two-tone only — PANTONE 285 C / 311 C.
+     ============================================================ */
+  :root{
+    /* GS25 accent (two-tone, point use only) */
+    --gs-blue:#0072CE;      /* PANTONE 285 C */
+    --gs-blue-d:#005CA8;
+    --gs-sky:#05C3DE;       /* PANTONE 311 C */
+    --gs-tint:#EDF5FD;      /* 285 C, light wash */
+    --gs-tint-h:#E3EFFA;
+
+    /* neutral ramp — body stays white */
+    --white:#FFFFFF;
+    --ink:#191919;
+    --ink-2:#4D4D4D;
+    --ink-3:#767676;
+    --ink-4:#A0A0A0;
+    --line:#EFEFEF;
+    --line-2:#E5E5E5;
+    --fill:#F5F6F7;
+    --fill-2:#FAFAFA;
+    --chev:#C4C4C4;
+
+    /* system states (kept semantic, low chroma) */
+    --ok:#16A45F; --ok-bg:#EAF7F0;
+    --warn:#C87A1B; --warn-bg:#FCF3E6;
+    --no:#E15241;
+
+    --r-xs:8px; --r-sm:12px; --r:16px; --r-lg:20px; --r-pill:999px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--white);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    font-size:15px;line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--gs-blue);outline-offset:2px;border-radius:4px}
+
+  /* ---------- HEADER ---------- */
+  header{position:sticky;top:0;z-index:30;background:var(--white);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 0}
+  .logo{display:inline-flex;align-items:center;gap:10px;cursor:pointer;white-space:nowrap;min-width:0}
+  .wordmark{display:inline-flex;align-items:center;gap:.3em;font-weight:700;font-size:16.5px;
+    letter-spacing:-.02em;line-height:1;color:var(--ink);text-transform:uppercase}
+  .wordmark .to{font-size:.74em;letter-spacing:.01em;background:var(--gs-blue);color:#fff;
+    padding:.3em .5em;border-radius:6px;line-height:1}
+  .byline{font-size:12px;font-weight:500;color:var(--ink-4);border-left:1px solid var(--line-2);
+    padding-left:10px;line-height:1;text-transform:none}
+  .byline strong{font-weight:700;color:var(--gs-blue)}
+
+  .lang{margin-left:auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .lang::-webkit-scrollbar{display:none}
+  .lang button{flex:0 0 auto;border:0;background:var(--fill);color:var(--ink-3);font:inherit;
+    font-size:13px;font-weight:600;letter-spacing:-.01em;padding:7px 13px;border-radius:var(--r-pill);
+    cursor:pointer;transition:background .15s,color .15s}
+  .lang button:hover{background:#EBECEE}
+  .lang button[aria-pressed="true"]{background:var(--gs-blue);color:#fff}
+
+  @media(max-width:720px){
+    .bar{flex-wrap:wrap;padding:10px 0 0}
+    .lang{order:3;width:100%;margin:2px -20px 0;padding:0 20px 10px}
+  }
+
+  /* ---------- INDEX ---------- */
+  .cover{padding:34px 0 26px}
+  .place-tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;
+    color:var(--gs-blue);background:var(--gs-tint);padding:6px 12px;border-radius:var(--r-pill)}
+  .cover h1{font-size:clamp(25px,5.2vw,34px);line-height:1.32;letter-spacing:-.03em;
+    margin:16px 0 10px;font-weight:700;word-break:keep-all}
+  .cover p{font-size:15px;color:var(--ink-3);max-width:46ch;margin:0;line-height:1.65;word-break:keep-all}
+  .cover .statrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+  .cover .stat{font-size:12.5px;color:var(--ink-3);font-weight:500;background:var(--fill);
+    padding:7px 12px;border-radius:var(--r-pill);display:inline-flex;gap:4px;align-items:center}
+  .cover .stat b{color:var(--gs-blue);font-weight:700;letter-spacing:-.01em}
+
+  .cat{margin:34px 0 0}
+  .cat-head{display:flex;align-items:baseline;gap:8px;margin:0 0 12px;padding:0 2px}
+  .cat-head h2{font-size:17px;font-weight:700;letter-spacing:-.025em;margin:0;flex:0 0 auto}
+  .cat-head .ko-sub{font-size:12.5px;color:var(--ink-4);font-weight:500;min-width:0;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cat-head .count{margin-left:auto;font-size:13px;font-weight:600;color:var(--gs-blue);flex:0 0 auto}
+  body.ar .cat-head .count{margin-left:0;margin-right:auto}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  .tile{display:flex;align-items:center;gap:12px;background:var(--white);border:1px solid var(--line);
+    border-radius:var(--r);padding:13px 14px;cursor:pointer;transition:background .15s,border-color .15s}
+  .tile:hover{background:var(--fill-2);border-color:var(--line-2)}
+  .tile:active{background:var(--fill)}
+  .tile .ic{flex:0 0 auto;width:44px;height:44px;border-radius:var(--r-sm);background:var(--fill);
+    display:grid;place-items:center}
+  .tile .ic svg{width:27px;height:27px}
+  .tile .t{font-weight:600;font-size:14.5px;letter-spacing:-.02em;line-height:1.35}
+  .tile .d{font-size:12.5px;color:var(--ink-4);margin-top:2px;line-height:1.4}
+  .tile .arw{margin-left:auto;color:var(--chev);font-size:19px;line-height:1;flex:0 0 auto}
+  body.ar .tile .arw{margin-left:0;margin-right:auto}  /* › auto-mirrors under RTL bidi */
+  .tile.soon{opacity:.5;cursor:default}
+  .tile.soon:hover{background:var(--white);border-color:var(--line)}
+  .tile .badge{font-size:11px;font-weight:600;color:var(--ink-4);background:var(--fill);
+    border-radius:var(--r-pill);padding:4px 9px;margin-left:auto;flex:0 0 auto}
+
+  /* pictograms — the two-tone lives here, systematically */
+  .fill{fill:var(--gs-blue)}
+  .fill-d{fill:var(--gs-sky)}
+  .stroke{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- DETAIL ---------- */
+  .detail{display:none}
+  body.view-detail .index{display:none}
+  body.view-detail .detail{display:block}
+
+  .back{display:inline-flex;align-items:center;gap:6px;margin:18px 0 0;font-size:14px;
+    font-weight:600;color:var(--ink-2);cursor:pointer;padding:6px 0;transition:color .15s}
+  .back:hover{color:var(--ink)}
+  .path{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-4);
+    padding:12px 2px 2px;font-weight:500}
+  .path .here{color:var(--ink-2);font-weight:600}
+  .path svg{width:12px;height:12px;color:var(--chev)}
+  body.ar .path svg{transform:scaleX(-1)}
+
+  .hero{padding:6px 0 22px;border-bottom:1px solid var(--line)}
+  .kicker{display:inline-block;background:var(--gs-tint);color:var(--gs-blue);font-weight:600;
+    font-size:12.5px;letter-spacing:-.01em;padding:5px 11px;border-radius:var(--r-pill)}
+  .hero h1{font-size:clamp(23px,4.6vw,30px);line-height:1.34;letter-spacing:-.03em;
+    margin:14px 0 8px;font-weight:700;word-break:keep-all}
+  .hero .sub{font-size:15px;color:var(--ink-3);max-width:46ch;margin:0;line-height:1.65;word-break:keep-all}
+  .meta{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap;align-items:center}
+  .meta span{font-size:12.5px;color:var(--ink-3);font-weight:500;background:var(--fill);
+    padding:6px 11px;border-radius:var(--r-pill)}
+
+  .steps{list-style:none;padding:0;margin:20px 0 0}
+  .step{background:var(--white);border-bottom:1px solid var(--line);padding:18px 2px}
+  .step:last-child{border-bottom:0}
+  .step-head{display:flex;align-items:center;gap:12px}
+  .num{flex:0 0 auto;width:26px;height:26px;border-radius:var(--r-pill);background:var(--gs-blue);
+    color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;line-height:1}
+  .step-title{font-weight:600;font-size:16px;letter-spacing:-.025em;line-height:1.4}
+  .pic{flex:0 0 auto;margin-left:auto;width:54px;height:54px;border-radius:var(--r-sm);
+    background:var(--fill);display:grid;place-items:center}
+  .pic svg{width:34px;height:34px}
+  .step-body{padding:10px 0 0 38px;color:var(--ink-2);font-size:14.5px;line-height:1.7}
+  @media(max-width:560px){.step-body{padding-left:0}}
+  .tip{margin-top:12px;padding:12px 14px;background:var(--fill);border-radius:var(--r-sm);
+    font-size:13.5px;color:var(--ink-2);line-height:1.6}
+  .tip b{color:var(--gs-blue);font-weight:700}
+
+  .rules{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:26px 0 0}
+  @media(max-width:560px){.rules{grid-template-columns:1fr}}
+  .rule{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+  .rule h3{margin:0 0 10px;font-size:13.5px;font-weight:700;letter-spacing:-.02em;
+    display:flex;align-items:center;gap:7px}
+  .rule.do h3{color:var(--gs-blue)} .rule.dont h3{color:var(--no)}
+  .rule .dot{width:20px;height:20px;border-radius:var(--r-pill);display:grid;place-items:center;
+    color:#fff;font-size:11px;font-weight:700;flex:0 0 auto}
+  .rule.do .dot{background:var(--gs-blue)} .rule.dont .dot{background:var(--no)}
+  .rule ul{margin:0;padding:0;list-style:none;font-size:14px;color:var(--ink-2)}
+  .rule li{padding:6px 0 6px 20px;position:relative;line-height:1.6}
+  .rule li::before{position:absolute;left:0;top:6px;font-weight:700;font-size:12px}
+  .rule.do li::before{content:"✓";color:var(--gs-blue)}
+  .rule.dont li::before{content:"✕";color:var(--no)}
+  body.ar .rule li{padding:6px 20px 6px 0}
+  body.ar .rule li::before{left:auto;right:0}
+
+  .closing{margin:36px 0 12px;padding:28px 24px;border-radius:var(--r-lg);
+    background:var(--gs-blue);color:#fff;text-align:center}
+  .closing p{margin:0;font-size:clamp(17px,3.2vw,20px);font-weight:700;letter-spacing:-.03em;
+    line-height:1.55;word-break:keep-all}
+  .closing u{text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);
+    text-decoration-thickness:2px;text-underline-offset:4px}
+  .closing small{display:block;margin-top:10px;color:rgba(255,255,255,.72);font-size:12.5px;
+    font-weight:500;line-height:1.6}
+
+  .locator{display:flex;align-items:center;gap:12px;margin:20px 0 0;padding:13px 14px;
+    background:var(--white);border:1px solid var(--line);border-radius:var(--r);cursor:pointer;
+    transition:background .15s,border-color .15s}
+  .locator:hover{background:var(--fill-2);border-color:var(--line-2)}
+  .locator .loc-ic{flex:0 0 auto;width:44px;height:44px;border-radius:var(--r-sm);
+    background:var(--fill);display:grid;place-items:center}
+  .locator .loc-ic svg{width:26px;height:26px}
+  .locator .loc-txt{display:flex;flex-direction:column;line-height:1.4;min-width:0}
+  .locator .loc-txt b{font-size:14.5px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+  .locator .loc-txt span{font-size:12.5px;color:var(--ink-4)}
+  .locator .loc-arw{margin-left:auto;color:var(--chev);font-size:19px;line-height:1;flex:0 0 auto}
+  body.ar .locator .loc-arw{margin-left:0;margin-right:auto}
+
+  .more{margin:30px 0 56px}
+  .more h2{font-size:14px;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin:0 0 12px;padding:0 2px}
+  .more .grid{grid-template-columns:1fr 1fr}
+  @media(max-width:640px){.more .grid{grid-template-columns:1fr}}
+
+  footer{border-top:1px solid var(--line);margin-top:8px;padding:22px 0 34px;color:var(--ink-4);
+    font-size:12.5px;text-align:center;font-weight:500}
+
+  /* ---- starter course (index) ---- */
+  .starter{display:flex;flex-direction:column;gap:12px;margin:24px 0 0;padding:18px;
+    background:var(--gs-tint);border-radius:var(--r)}
+  .starter-txt{display:flex;flex-direction:column;line-height:1.45}
+  .starter-txt b{font-size:15px;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
+  .starter-txt span{font-size:12.5px;color:var(--ink-3)}
+  .starter-chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{display:inline-flex;align-items:center;gap:7px;border:0;background:var(--white);
+    color:var(--ink);font:inherit;font-size:13px;font-weight:600;letter-spacing:-.02em;
+    padding:8px 14px 8px 8px;border-radius:var(--r-pill);cursor:pointer;transition:background .15s}
+  .chip:hover{background:#F1F7FD}
+  .chip-n{width:19px;height:19px;border-radius:var(--r-pill);background:var(--gs-sky);color:#fff;
+    display:grid;place-items:center;font-size:11px;font-weight:700;flex:0 0 auto;line-height:1}
+  body.ar .starter{direction:rtl;text-align:right}
+  body.ar .chip{padding:8px 8px 8px 14px}
+
+  /* ---- point & show phrase ticket (speech-bubble) ---- */
+  .askcard{margin:26px 0 0;padding:18px;background:var(--fill);border-radius:var(--r-lg)}
+  .ask-head{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+  .ask-hand{font-size:19px;line-height:1}
+  .ask-head b{display:block;font-size:14px;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
+  .ask-head span{display:block;font-size:12px;color:var(--ink-4);margin-top:1px}
+  .ask-ko{position:relative;font-size:clamp(20px,4.6vw,27px);font-weight:700;letter-spacing:-.03em;
+    line-height:1.45;color:#fff;background:var(--gs-blue);border-radius:20px;padding:18px 20px;
+    text-align:center;word-break:keep-all}
+  .ask-ko::after{content:"";position:absolute;left:24px;bottom:-7px;width:14px;height:14px;
+    background:var(--gs-blue);clip-path:polygon(0 0,100% 0,0 100%)}
+  .ask-rom{margin-top:16px;text-align:center;font-size:12.5px;color:var(--ink-4);font-weight:500;letter-spacing:.01em}
+  .ask-tr{margin-top:3px;text-align:center;font-size:14px;font-weight:600;color:var(--ink-2)}
+  body.ar .askcard{direction:rtl}
+  body.ar .ask-ko,body.ar .ask-rom{direction:ltr}
+  body.ar .ask-ko::after{left:auto;right:24px;clip-path:polygon(0 0,100% 0,100% 100%)}
+
+  /* ---- share button (guide hero) ---- */
+  .sharebtn{border:1px solid var(--line-2);background:var(--white);color:var(--ink-2);font:inherit;
+    font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:var(--r-pill);cursor:pointer;
+    display:inline-flex;align-items:center;gap:5px;transition:background .15s,color .15s,border-color .15s}
+  .sharebtn:hover{background:var(--fill)}
+  .sharebtn.done{background:var(--gs-blue);color:#fff;border-color:var(--gs-blue)}
+
+  /* ---- language visibility / RTL ---- */
+  [data-en],[data-ko],[data-ja],[data-zh],[data-es],[data-ar]{display:none}
+  body.en [data-en],body.ko [data-ko],body.ja [data-ja],body.zh [data-zh],body.es [data-es],body.ar [data-ar]{display:inline}
+  body.ar main,body.ar footer{direction:rtl;text-align:right}
+  body.ar .bar,body.ar .logo,body.ar .lang{direction:ltr;text-align:left}
+  body.ar .step-body{padding:10px 38px 0 0}
+  @media(max-width:560px){body.ar .step-body{padding-right:0}}
+  body.ar .pic{margin-left:0;margin-right:auto}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body class="en">
+
+<header>
+  <div class="wrap bar">
+    <div class="logo" onclick="goIndex()" aria-label="How To Korea by GS25">
+      <span class="wordmark">HOW <span class="to">TO</span> KOREA</span>
+      <span class="byline">by <strong>GS25</strong></span>
+    </div>
+    <div class="lang">
+      <button data-lang="en" aria-pressed="true">EN</button>
+      <button data-lang="ko" aria-pressed="false">한글</button>
+      <button data-lang="ja" aria-pressed="false">日本語</button>
+      <button data-lang="zh" aria-pressed="false">中文</button>
+      <button data-lang="es" aria-pressed="false">Español</button>
+      <button data-lang="ar" aria-pressed="false">العربية</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== INDEX ===== -->
+<main class="wrap index">
+  <section class="cover">
+    <span class="place-tag">🏪 <span data-en>Convenience Store</span><span data-ko>편의점</span><span data-ja>コンビニ</span><span data-zh>便利店</span><span data-es>Tienda de conveniencia</span><span data-ar>متجر صغير</span></span>
+    <h1><span data-en>Korean convenience stores, explained.</span><span data-ko>한국 편의점, 완전 정복.</span><span data-ja>韓国のコンビニ、まるわかり。</span><span data-zh>韩国便利店，完整指南。</span><span data-es>Tiendas de conveniencia coreanas, explicadas.</span><span data-ar>المتاجر الصغيرة الكورية، دليل كامل.</span></h1>
+    <p><span data-en>The machines, the payments, the little rules nobody tells you. Everything you'd want to know before you walk in — one guide at a time.</span><span data-ko>기계, 결제, 아무도 안 알려주는 소소한 규칙까지. 편의점에 들어가기 전 알면 좋은 모든 것을 하나씩 정리했어요.</span><span data-ja>機械、支払い、誰も教えてくれない小さなルールまで。コンビニに入る前に知っておきたいことを、ひとつずつまとめました。</span><span data-zh>机器、付款方式，还有没人告诉你的小规则。进入便利店前想知道的事，都按指南整理好了。</span><span data-es>Máquinas, pagos y pequeñas reglas que nadie te explica. Todo lo que conviene saber antes de entrar, guía por guía.</span><span data-ar>الأجهزة، الدفع، والقواعد الصغيرة التي لا يخبرك بها أحد. كل ما تحتاج معرفته قبل الدخول، دليلاً بعد دليل.</span></p>
+    <div class="statrow">
+      <div class="stat"><span data-en>Korea No.1 CVS <b>GS25</b> shows you how</span><span data-ko>대한민국 1등 편의점 <b>GS25</b>가 알려드립니다</span><span data-ja>韓国No.1コンビニ <b>GS25</b>がお教えします</span><span data-zh>韩国第一便利店 <b>GS25</b> 为你解答</span><span data-es>El N.º 1 de Corea, <b>GS25</b>, te lo explica</span><span data-ar><b>GS25</b>، المتجر الأول في كوريا، يشرح لك كل شيء</span></div>
+    </div>
+  </section>
+  <div id="starter"></div>
+  <div id="catalog"></div>
+  <section class="closing">
+    <p><span data-en>GS25 — <u>Korea's everyday life</u>, translated kindly.</span><span data-ko>GS25 — <u>한국의 일상</u>을 가장 쉽고 친절하게 번역해 드릴게요.</span><span data-ja>GS25 — <u>韓国の日常</u>を、いちばんやさしく翻訳します。</span><span data-zh>GS25——为你把<u>韩国的日常</u>翻译得最简单、最贴心。</span><span data-es>GS25 — <u>lo cotidiano de Corea</u>, traducido con amabilidad.</span><span data-ar>GS25 — نترجم لك <u>الحياة اليومية في كوريا</u> بأبسط طريقة وألطفها.</span></p>
+    <small><span data-en>HowToKorea is GS25's guide to everything around the store — more chapters coming.</span><span data-ko>HowToKorea는 GS25가 만드는 한국 생활 가이드 — 다음 챕터가 이어집니다.</span><span data-ja>HowToKoreaはGS25がつくる韓国生活ガイド — 次のチャプターも順次公開。</span><span data-zh>HowToKorea 是 GS25 打造的韩国生活指南——更多章节陆续上线。</span><span data-es>HowToKorea es la guía de GS25 sobre la vida en Corea — más capítulos en camino.</span><span data-ar>‏HowToKorea دليل GS25 للحياة في كوريا — فصول جديدة قريباً.</span></small>
+  </section>
+  <div style="height:50px"></div>
+</main>
+
+<!-- ===== DETAIL ===== -->
+<main class="wrap detail" id="detail"></main>
+
+<footer class="wrap">HowToKorea · <span data-en>Convenience Store chapter</span><span data-ko>편의점 편</span><span data-ja>コンビニ編</span><span data-zh>便利店篇</span><span data-es>Capítulo tiendas de conveniencia</span><span data-ar>فصل المتاجر الصغيرة</span></footer>
+
+<script>
+/* ============ ICONS (inline SVG, reused) ============ */
+// Chubby filled pictograms — plump rounded shapes to match the logo tone.
+const IC = {
+  cup:'<svg viewBox="0 0 48 48"><path class="fill" d="M12 17h24l-2.4 20.5a5 5 0 0 1-5 4.5H19.4a5 5 0 0 1-5-4.5z"/><rect class="fill-d" x="9" y="13" width="30" height="7" rx="3.5"/><path class="fill-d" d="M20 6c-1.4 2.8.8 3.4-.6 6.2 1 .3 1.8.3 2.7 0 1.4-2.8-.8-3.4.6-6.2-1-.3-1.7-.3-2.7 0zm7 0c-1.4 2.8.8 3.4-.6 6.2 1 .3 1.8.3 2.7 0 1.4-2.8-.8-3.4.6-6.2-1-.3-1.7-.3-2.7 0z" opacity=".55"/></svg>',
+  water:'<svg viewBox="0 0 48 48"><path class="fill" d="M13 18h22l-2.3 18.5a5 5 0 0 1-5 4.5H20.3a5 5 0 0 1-5-4.5z"/><rect class="fill-d" x="10" y="14" width="28" height="7" rx="3.5"/><path class="fill-d" d="M24 5c-2 3 2 4 0 7 1 .4 2 .4 3 0 2-3-2-4 0-7-1-.4-2-.4-3 0z"/></svg>',
+  timer:'<svg viewBox="0 0 48 48"><circle class="fill" cx="24" cy="26" r="15"/><rect class="fill-d" x="19" y="6" width="10" height="6" rx="3"/><path class="fill-d" d="M24 26a2.6 2.6 0 0 1-2.6-2.6c0-1 4-8.4 5.6-8 1.6.4 0 9.3-.6 10a2.6 2.6 0 0 1-2.4.6z"/><circle cx="24" cy="26" r="2.6" fill="#fff"/></svg>',
+  eat:'<svg viewBox="0 0 48 48"><rect class="fill-d" x="9" y="9" width="4.5" height="30" rx="2.25"/><path class="fill" d="M34 9c-3 0-5 3-5 8 0 3 1.4 5 3 5.6V39a2.4 2.4 0 0 0 4.8 0V9z"/><path class="fill" d="M18 9v8a4 4 0 0 1-8 0V9" opacity=".5"/></svg>',
+  scan:'<svg viewBox="0 0 48 48"><rect class="fill" x="8" y="13" width="32" height="22" rx="6"/><rect class="fill-d" x="13" y="18" width="2.6" height="12" rx="1.3"/><rect class="fill-d" x="18" y="18" width="2.6" height="12" rx="1.3"/><rect class="fill-d" x="23" y="18" width="4" height="12" rx="2"/><rect class="fill-d" x="30" y="18" width="2.6" height="12" rx="1.3"/><rect class="fill-d" x="35" y="18" width="1" height="0"/></svg>',
+  card:'<svg viewBox="0 0 48 48"><rect class="fill" x="7" y="13" width="34" height="22" rx="6"/><rect class="fill-d" x="7" y="19" width="34" height="5"/><rect class="fill-d" x="12" y="28" width="11" height="3.5" rx="1.75" opacity=".7"/></svg>',
+  tmoney:'<svg viewBox="0 0 48 48"><rect class="fill" x="9" y="11" width="30" height="26" rx="7"/><circle class="fill-d" cx="24" cy="24" r="8"/><path d="M24 20v8M20 24h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+  box:'<svg viewBox="0 0 48 48"><path class="fill" d="M24 6l15 7.5v17L24 38 9 30.5v-17z"/><path class="fill-d" d="M9 13.5L24 21l15-7.5-2.4-1.2L24 18.4 11.4 12.3z"/><rect class="fill-d" x="22" y="20" width="4" height="17" rx="2" opacity=".6"/></svg>',
+  atm:'<svg viewBox="0 0 48 48"><rect class="fill" x="10" y="7" width="28" height="34" rx="7"/><rect class="fill-d" x="16" y="13" width="16" height="10" rx="3"/><rect x="16" y="28" width="16" height="3.4" rx="1.7" fill="#fff" opacity=".8"/><rect x="16" y="33" width="10" height="3.4" rx="1.7" fill="#fff" opacity=".8"/></svg>',
+  pill:'<svg viewBox="0 0 48 48"><rect class="fill" x="7" y="17" width="34" height="14" rx="7" transform="rotate(-30 24 24)"/><path class="fill-d" d="M24 12.7L36.1 33.6a7 7 0 0 1-6 3.4l-6-10.4z"/></svg>',
+  seat:'<svg viewBox="0 0 48 48"><path class="fill" d="M13 12a3 3 0 0 1 6 0v12h10V12a3 3 0 0 1 6 0v16H13z"/><rect class="fill-d" x="10" y="26" width="28" height="7" rx="3.5"/><rect class="fill-d" x="14" y="32" width="4.5" height="8" rx="2.25"/><rect class="fill-d" x="29.5" y="32" width="4.5" height="8" rx="2.25"/></svg>',
+  trash:'<svg viewBox="0 0 48 48"><path class="fill" d="M13 17h22l-1.8 19a5 5 0 0 1-5 4.5H19.8a5 5 0 0 1-5-4.5z"/><rect class="fill-d" x="10" y="13" width="28" height="6" rx="3"/><rect class="fill-d" x="19" y="8" width="10" height="6" rx="3"/><rect x="20" y="23" width="3.2" height="12" rx="1.6" fill="#fff" opacity=".8"/><rect x="25" y="23" width="3.2" height="12" rx="1.6" fill="#fff" opacity=".8"/></svg>',
+  map:'<svg viewBox="0 0 48 48"><path class="fill" d="M24 5c-7 0-12 5-12 12 0 8 12 26 12 26s12-18 12-26c0-7-5-12-12-12z"/><circle cx="24" cy="17" r="5" fill="#fff"/></svg>'
+};
+
+/* ============ CATEGORIES ============ */
+const CATS = [
+  {
+    "id": "machines",
+    "en": "Machines",
+    "ko": "기계 사용법",
+    "ja": "機械の使い方",
+    "zh": "机器使用方法",
+    "sub": {
+      "en": "Hot water machines · self-checkout · devices",
+      "ko": "온수기·계산대·기계류",
+      "ja": "給湯機・セルフレジ・各種機械",
+      "zh": "热水机·自助结账·设备",
+      "es": "Agua caliente · autocobro · máquinas",
+      "ar": "الماء الساخن · الدفع الذاتي · الأجهزة"
+    },
+    "es": "Máquinas",
+    "ar": "الأجهزة"
+  },
+  {
+    "id": "payment",
+    "en": "Payment & Top-ups",
+    "ko": "결제·충전",
+    "ja": "支払い・チャージ",
+    "zh": "支付与充值",
+    "sub": {
+      "en": "Cards · cash · transit cards",
+      "ko": "카드·현금·교통카드",
+      "ja": "カード・現金・交通カード",
+      "zh": "银行卡·现金·交通卡",
+      "es": "Tarjetas · efectivo · tarjetas de transporte",
+      "ar": "البطاقات · النقد · بطاقات النقل"
+    },
+    "es": "Pago y recargas",
+    "ar": "الدفع والشحن"
+  },
+  {
+    "id": "services",
+    "en": "What You Can Do",
+    "ko": "편의점에서 되는 일",
+    "ja": "コンビニでできること",
+    "zh": "便利店可办理事项",
+    "sub": {
+      "en": "Parcel · ATM · basic medicine",
+      "ko": "택배·ATM·상비약",
+      "ja": "宅配・ATM・常備薬",
+      "zh": "快递·ATM·常备药",
+      "es": "Paquetería · ATM · medicamentos básicos",
+      "ar": "الطرود · الصراف الآلي · الأدوية الأساسية"
+    },
+    "es": "Lo que puedes hacer",
+    "ar": "ما يمكنك فعله"
+  },
+  {
+    "id": "etiquette",
+    "en": "Etiquette",
+    "ko": "매너",
+    "ja": "マナー",
+    "zh": "礼仪",
+    "sub": {
+      "en": "Eating · seating · sorting trash",
+      "ko": "취식·좌석·분리수거",
+      "ja": "店内飲食・座席・分別",
+      "zh": "用餐·座位·垃圾分类",
+      "es": "Comer · sentarse · separar basura",
+      "ar": "الأكل · الجلوس · فرز النفايات"
+    },
+    "es": "Etiqueta",
+    "ar": "آداب الاستخدام"
+  }
+];
+
+/* ============ GUIDES (the extensible data) ============ */
+const GUIDES = [
+  {
+    "id": "ramen",
+    "ask": {"ko": "라면 온수기는 어디에 있어요?", "rom": "Ramyeon onsugi-neun eodie isseoyo?", "tr": {"en": "Where is the hot-water machine for ramen?", "ja": "ラーメン用のお湯の機械はどこですか？", "zh": "泡面的热水机在哪里？", "es": "¿Dónde está la máquina de agua caliente para el ramen?", "ar": "أين آلة الماء الساخن للراميون؟"}},
+    "cat": "machines",
+    "icon": "cup",
+    "live": true,
+    "en": {
+      "title": "Cook ramen at the counter",
+      "short": "The hot-water machine, step by step",
+      "sub": "That little machine with the hot-water tap? It cooks your ramen in three minutes flat. Here's the whole thing, step by step.",
+      "meta": [
+        "4 steps",
+        "~3 min",
+        "No app needed"
+      ],
+      "steps": [
+        {
+          "ic": "cup",
+          "t": "Buy the cup ramen first",
+          "b": "Pay at the register before you open anything. Peel the lid back halfway — leave the seasoning packets inside for now."
+        },
+        {
+          "ic": "water",
+          "t": "Fill with hot water to the line",
+          "b": "Press the red tap for hot water, the blue one for cold. Fill to the inside line — not the brim.",
+          "tip": "The line is printed low inside the cup. Overfilling makes watery soup."
+        },
+        {
+          "ic": "timer",
+          "t": "Close the lid, wait 3 minutes",
+          "b": "Snap the lid shut and press it down. Locals rest their chopsticks on top to hold it. Three minutes."
+        },
+        {
+          "ic": "eat",
+          "t": "Eat at the counter, sort the trash",
+          "b": "Use the window counter with stools. When done, separate cup, lid, and leftover soup into the bins."
+        }
+      ],
+      "dos": [
+        "Pay before you cook",
+        "Use the free hot water",
+        "Sort your trash into bins"
+      ],
+      "donts": [
+        "Overfill past the line",
+        "Take food outside unpaid",
+        "Leave the cup on the counter"
+      ],
+      "close": "Once you <u>know the ropes</u>, a Korean convenience store feels like home."
+    },
+    "ko": {
+      "title": "라면 조리대 사용법",
+      "short": "온수기, 순서대로",
+      "sub": "온수기가 달린 그 작은 기계, 3분이면 라면이 완성됩니다. 처음부터 끝까지 순서대로 정리했어요.",
+      "meta": [
+        "4단계",
+        "약 3분",
+        "앱 불필요"
+      ],
+      "steps": [
+        {
+          "ic": "cup",
+          "t": "먼저 컵라면을 계산하세요",
+          "b": "뚜껑을 열기 전에 계산대에서 결제하세요. 뚜껑은 절반만 벗기고, 스프는 아직 안에 그대로 둡니다."
+        },
+        {
+          "ic": "water",
+          "t": "표시선까지 뜨거운 물 붓기",
+          "b": "빨간 버튼은 온수, 파란 버튼은 냉수입니다. 컵 안쪽 표시선까지만 채우세요.",
+          "tip": "표시선은 컵 안쪽 아래에 있어요. 물을 많이 부으면 국물이 싱거워집니다."
+        },
+        {
+          "ic": "timer",
+          "t": "뚜껑 덮고 3분 기다리기",
+          "b": "뚜껑을 닫고 눌러주세요. 젓가락을 위에 올려 눌러두는 게 흔한 방법입니다. 3분만 기다리세요."
+        },
+        {
+          "ic": "eat",
+          "t": "취식대에서 먹고 정리하기",
+          "b": "창가 취식대에서 드시면 됩니다. 다 먹은 후엔 컵·뚜껑·남은 국물을 분리해서 버려주세요."
+        }
+      ],
+      "dos": [
+        "조리 전 먼저 계산",
+        "온수는 무료로 사용",
+        "쓰레기는 분리배출"
+      ],
+      "donts": [
+        "표시선 이상 물 붓기",
+        "미결제 반출",
+        "취식대에 컵 방치"
+      ],
+      "close": "요령만 알면, 한국 편의점이 <u>내 동네</u>처럼 편해집니다."
+    },
+    "ja": {
+      "title": "ラーメン調理台の使い方",
+      "short": "給湯機を順番に",
+      "sub": "給湯口が付いた小さな機械なら、約3分でカップ麺が完成します。最初から最後まで順番に説明します。",
+      "meta": [
+        "4ステップ",
+        "約3分",
+        "アプリ不要"
+      ],
+      "steps": [
+        {
+          "ic": "cup",
+          "t": "まずカップ麺を会計する",
+          "b": "ふたを開ける前にレジで支払います。ふたは半分だけ開け、スープの袋はまだ中に入れたままにします。"
+        },
+        {
+          "ic": "water",
+          "t": "内側の線までお湯を注ぐ",
+          "b": "赤いボタンはお湯、青いボタンは冷水です。カップの内側の線まで入れ、縁いっぱいにはしません。",
+          "tip": "線はカップの内側の低い位置にあります。入れすぎるとスープが薄くなります。"
+        },
+        {
+          "ic": "timer",
+          "t": "ふたを閉じて3分待つ",
+          "b": "ふたを閉じて軽く押さえます。箸を上にのせて押さえるのもよくある方法です。3分待ちましょう。"
+        },
+        {
+          "ic": "eat",
+          "t": "カウンターで食べて片付ける",
+          "b": "窓際のイートインカウンターで食べられます。食べ終わったら、カップ・ふた・残ったスープを分けて捨てます。"
+        }
+      ],
+      "dos": [
+        "調理前に先に支払う",
+        "無料のお湯を使う",
+        "ゴミは分別して捨てる"
+      ],
+      "donts": [
+        "線より上までお湯を入れる",
+        "未会計のまま外へ持ち出す",
+        "カップをカウンターに置きっぱなしにする"
+      ],
+      "close": "コツがわかれば、韓国のコンビニは<u>自分の町</u>のように使えます。"
+    },
+    "zh": {
+      "title": "使用拉面料理台",
+      "short": "热水机使用步骤",
+      "sub": "带热水口的小机器，约3分钟就能泡好杯面。这里按顺序说明从开始到结束的做法。",
+      "meta": [
+        "4步",
+        "约3分钟",
+        "无需App"
+      ],
+      "steps": [
+        {
+          "ic": "cup",
+          "t": "先购买杯面",
+          "b": "打开之前，先在收银台付款。把盖子掀开一半即可，调料包先留在杯中。"
+        },
+        {
+          "ic": "water",
+          "t": "热水加到内侧刻度线",
+          "b": "红色按钮是热水，蓝色按钮是冷水。加到杯内刻度线，不要加到杯口。",
+          "tip": "刻度线印在杯子内侧较低的位置。水加太多，汤会变淡。"
+        },
+        {
+          "ic": "timer",
+          "t": "盖上盖子，等待3分钟",
+          "b": "合上盖子并轻轻压住。当地人常把筷子放在上面压盖。等待3分钟即可。"
+        },
+        {
+          "ic": "eat",
+          "t": "在用餐区吃完并分类丢弃",
+          "b": "可以在靠窗的用餐台就座。吃完后，把杯子、盖子和剩余汤汁分别处理。"
+        }
+      ],
+      "dos": [
+        "烹调前先付款",
+        "免费使用热水",
+        "垃圾分类投放"
+      ],
+      "donts": [
+        "水加过刻度线",
+        "未付款就带出店外",
+        "把杯面留在台面上"
+      ],
+      "close": "掌握诀窍后，韩国便利店就会像<u>自己的街区</u>一样顺手。"
+    },
+    "es": {
+      "title": "Cocina ramen en el mostrador",
+      "short": "La máquina de agua caliente, paso a paso",
+      "sub": "¿Esa pequeña máquina con grifo de agua caliente? Cocina tu ramen en solo tres minutos. Aquí va todo el proceso, paso a paso.",
+      "meta": [
+        "4 pasos",
+        "~3 min",
+        "Sin app"
+      ],
+      "steps": [
+        {
+          "ic": "cup",
+          "t": "Compra primero el ramen en vaso",
+          "b": "Paga en la caja antes de abrir nada. Levanta la tapa solo hasta la mitad y deja los sobres de condimento dentro por ahora."
+        },
+        {
+          "ic": "water",
+          "t": "Llena con agua caliente hasta la línea",
+          "b": "Pulsa el grifo rojo para agua caliente y el azul para agua fría. Llena hasta la línea interior, no hasta el borde.",
+          "tip": "La línea está impresa en la parte baja del interior del vaso. Si te pasas, el caldo queda aguado."
+        },
+        {
+          "ic": "timer",
+          "t": "Cierra la tapa y espera 3 minutos",
+          "b": "Cierra la tapa y presiónala. La gente local suele apoyar los palillos encima para sujetarla. Espera tres minutos."
+        },
+        {
+          "ic": "eat",
+          "t": "Come en el mostrador y separa la basura",
+          "b": "Usa el mostrador junto a la ventana con taburetes. Al terminar, separa vaso, tapa y caldo sobrante en los contenedores."
+        }
+      ],
+      "dos": [
+        "Paga antes de cocinar",
+        "Usa el agua caliente gratis",
+        "Separa la basura en los contenedores"
+      ],
+      "donts": [
+        "Llenar por encima de la línea",
+        "Sacar comida sin pagar",
+        "Dejar el vaso en el mostrador"
+      ],
+      "close": "Cuando <u>entiendes el sistema</u>, una tienda de conveniencia coreana se siente como casa."
+    },
+    "ar": {
+      "title": "تحضير الرامن عند طاولة المتجر",
+      "short": "استخدام جهاز الماء الساخن خطوة بخطوة",
+      "sub": "ذلك الجهاز الصغير المزود بصنبور ماء ساخن؟ يجهّز الرامن خلال ثلاث دقائق فقط. إليك الطريقة كاملة خطوة بخطوة.",
+      "meta": [
+        "4 خطوات",
+        "حوالي 3 دقائق",
+        "لا تحتاج إلى تطبيق"
+      ],
+      "steps": [
+        {
+          "ic": "cup",
+          "t": "اشترِ كوب الرامن أولاً",
+          "b": "ادفع عند صندوق المحاسبة قبل فتح أي شيء. افتح الغطاء حتى المنتصف فقط، واترك أكياس التوابل داخل الكوب حالياً."
+        },
+        {
+          "ic": "water",
+          "t": "املأه بالماء الساخن حتى الخط",
+          "b": "اضغط الصنبور الأحمر للماء الساخن، والأزرق للماء البارد. املأ حتى الخط الداخلي، وليس حتى الحافة.",
+          "tip": "الخط مطبوع داخل الكوب في مستوى منخفض. زيادة الماء تجعل المرق خفيفاً."
+        },
+        {
+          "ic": "timer",
+          "t": "أغلق الغطاء وانتظر 3 دقائق",
+          "b": "أغلق الغطاء واضغطه للأسفل. غالباً يضع السكان المحليون عيدان الطعام فوقه لتثبيته. انتظر ثلاث دقائق."
+        },
+        {
+          "ic": "eat",
+          "t": "كُل عند الطاولة ثم فرز النفايات",
+          "b": "استخدم الطاولة الجانبية عند النافذة مع المقاعد. بعد الانتهاء، افصل الكوب والغطاء وبقايا المرق في الحاويات المناسبة."
+        }
+      ],
+      "dos": [
+        "ادفع قبل التحضير",
+        "استخدم الماء الساخن المجاني",
+        "افرز النفايات في الحاويات"
+      ],
+      "donts": [
+        "تعبئة الماء فوق الخط",
+        "إخراج الطعام من دون دفع",
+        "ترك الكوب على الطاولة"
+      ],
+      "close": "عندما <u>تعرف الطريقة</u>، سيبدو المتجر الكوري الصغير كأنه مكان مألوف."
+    }
+  },
+  {
+    "id": "selfcheckout",
+    "ask": {"ko": "셀프 계산대 사용을 도와주시겠어요?", "rom": "Selpeu gyesandae sayong-eul dowajusigesseoyo?", "tr": {"en": "Could you help me use the self-checkout?", "ja": "セルフレジの使い方を手伝ってもらえますか？", "zh": "可以帮我用一下自助收银机吗？", "es": "¿Me ayuda a usar la caja de autoservicio?", "ar": "هل يمكنك مساعدتي في استخدام آلة الدفع الذاتي؟"}},
+    "cat": "machines",
+    "icon": "scan",
+    "live": true,
+    "en": {
+      "title": "Use the self-checkout",
+      "short": "Scan, pay, done — no staff needed",
+      "sub": "Many stores now have a self-checkout kiosk. The screen switches to English, and it takes card, phone, or cash.",
+      "meta": [
+        "4 steps",
+        "~1 min",
+        "English available"
+      ],
+      "steps": [
+        {
+          "ic": "scan",
+          "t": "Tap the screen to start",
+          "b": "Look for the standalone kiosk near the counter. Tap to wake it, then pick English if the language menu appears."
+        },
+        {
+          "ic": "card",
+          "t": "Scan each item",
+          "b": "Hold the barcode under the scanner until it beeps. Place scanned items on the other side.",
+          "tip": "Age-restricted items like alcohol or cigarettes will pause the machine — a staff member checks your ID."
+        },
+        {
+          "ic": "tmoney",
+          "t": "Choose how to pay",
+          "b": "Tap card, mobile pay, or cash. Card and phone are fastest — just tap and wait for approval."
+        },
+        {
+          "ic": "box",
+          "t": "Take your receipt and bag",
+          "b": "Bags may cost a little extra and are chosen on-screen. Grab your receipt if you want it."
+        }
+      ],
+      "dos": [
+        "Switch to English first",
+        "Scan one item at a time",
+        "Keep your card ready"
+      ],
+      "donts": [
+        "Rush past the ID check",
+        "Forget your card in the reader",
+        "Skip bagging area sensors"
+      ],
+      "close": "A self-checkout you can read is a small thing — but it makes a country feel <u>open to you</u>."
+    },
+    "ko": {
+      "title": "셀프 계산대 사용법",
+      "short": "스캔하고 결제하면 끝",
+      "sub": "요즘은 셀프 계산대가 있는 매장이 많아요. 화면은 영어로 바뀌고, 카드·휴대폰·현금 모두 됩니다.",
+      "meta": [
+        "4단계",
+        "약 1분",
+        "영어 지원"
+      ],
+      "steps": [
+        {
+          "ic": "scan",
+          "t": "화면을 눌러 시작",
+          "b": "계산대 옆 독립형 키오스크를 찾으세요. 화면을 눌러 켜고, 언어 메뉴가 뜨면 원하는 언어를 고릅니다."
+        },
+        {
+          "ic": "card",
+          "t": "상품을 하나씩 스캔",
+          "b": "바코드를 스캐너 아래에 대고 \"삑\" 소리를 확인하세요. 스캔한 상품은 반대편에 놓습니다.",
+          "tip": "주류·담배 같은 성인 상품은 기계가 멈추고 직원이 신분증을 확인합니다."
+        },
+        {
+          "ic": "tmoney",
+          "t": "결제 수단 선택",
+          "b": "카드·간편결제·현금 중 선택하세요. 카드와 휴대폰이 가장 빠릅니다. 대고 승인만 기다리면 돼요."
+        },
+        {
+          "ic": "box",
+          "t": "영수증과 봉투 챙기기",
+          "b": "봉투는 화면에서 선택하며 유료일 수 있어요. 영수증이 필요하면 챙기세요."
+        }
+      ],
+      "dos": [
+        "먼저 언어를 한국어/영어로 설정",
+        "상품은 하나씩 스캔",
+        "카드는 미리 준비"
+      ],
+      "donts": [
+        "성인 인증 무시하고 진행",
+        "리더기에 카드 두고 가기",
+        "봉투 구역 센서 무시"
+      ],
+      "close": "읽을 수 있는 계산대는 작은 것 같지만, 그 나라가 <u>내게 열려 있다</u>는 느낌을 줍니다."
+    },
+    "ja": {
+      "title": "セルフレジの使い方",
+      "short": "スキャンして支払えば完了",
+      "sub": "最近はセルフレジのある店舗が増えています。画面は英語に切り替えられ、カード・スマホ決済・現金に対応しています。",
+      "meta": [
+        "4ステップ",
+        "約1分",
+        "英語対応"
+      ],
+      "steps": [
+        {
+          "ic": "scan",
+          "t": "画面をタップして開始",
+          "b": "レジの近くにある独立型の端末を探します。画面をタップして起動し、言語メニューが出たら英語を選びます。"
+        },
+        {
+          "ic": "card",
+          "t": "商品を1つずつスキャン",
+          "b": "バーコードをスキャナーにかざし、「ピッ」という音を確認します。スキャン済みの商品は反対側に置きます。",
+          "tip": "お酒やたばこなど年齢確認が必要な商品では機械が一時停止し、スタッフが身分証を確認します。"
+        },
+        {
+          "ic": "tmoney",
+          "t": "支払い方法を選ぶ",
+          "b": "カード、モバイル決済、現金から選びます。カードやスマホ決済が一番早く、かざして承認を待つだけです。"
+        },
+        {
+          "ic": "box",
+          "t": "レシートと袋を取る",
+          "b": "袋は画面で選ぶ形式で、有料の場合があります。必要ならレシートも受け取ります。"
+        }
+      ],
+      "dos": [
+        "先に言語を切り替える",
+        "商品は1つずつスキャンする",
+        "カードを手元に用意する"
+      ],
+      "donts": [
+        "年齢確認を無視して進める",
+        "カードをリーダーに置き忘れる",
+        "袋詰めエリアのセンサーを無視する"
+      ],
+      "close": "読めるセルフレジは小さなことですが、その国が<u>自分にも開かれている</u>と感じさせてくれます。"
+    },
+    "zh": {
+      "title": "使用自助结账机",
+      "short": "扫码、付款，即可完成",
+      "sub": "现在很多门店都有自助结账机。屏幕可切换英文，支持银行卡、手机支付或现金。",
+      "meta": [
+        "4步",
+        "约1分钟",
+        "支持英文"
+      ],
+      "steps": [
+        {
+          "ic": "scan",
+          "t": "点击屏幕开始",
+          "b": "在收银台附近寻找独立式自助机。点击唤醒屏幕，如果出现语言菜单，先选择英文。"
+        },
+        {
+          "ic": "card",
+          "t": "逐件扫描商品",
+          "b": "把条形码对准扫描器，听到“哔”声即可。扫描后的商品放到另一侧。",
+          "tip": "酒类、香烟等需年龄确认的商品会让机器暂停，店员会检查身份证件。"
+        },
+        {
+          "ic": "tmoney",
+          "t": "选择支付方式",
+          "b": "选择银行卡、手机支付或现金。银行卡和手机最快，只需靠近读卡器并等待确认。"
+        },
+        {
+          "ic": "box",
+          "t": "拿好小票和袋子",
+          "b": "购物袋可能需要额外付费，通常在屏幕上选择。需要小票的话记得取走。"
+        }
+      ],
+      "dos": [
+        "先切换语言",
+        "一次扫描一件商品",
+        "提前准备好卡片"
+      ],
+      "donts": [
+        "跳过年龄确认",
+        "把卡忘在读卡器里",
+        "忽略装袋区传感器"
+      ],
+      "close": "能看懂的自助结账机看似很小，却会让人觉得这个国家<u>对自己是开放的</u>。"
+    },
+    "es": {
+      "title": "Usa la caja de autocobro",
+      "short": "Escanea, paga y listo, sin personal",
+      "sub": "Muchas tiendas ya tienen una caja de autocobro. La pantalla puede cambiar a inglés y acepta tarjeta, móvil o efectivo.",
+      "meta": [
+        "4 pasos",
+        "~1 min",
+        "Inglés disponible"
+      ],
+      "steps": [
+        {
+          "ic": "scan",
+          "t": "Toca la pantalla para empezar",
+          "b": "Busca el quiosco independiente cerca de la caja. Toca la pantalla para activarlo y elige inglés si aparece el menú de idioma."
+        },
+        {
+          "ic": "card",
+          "t": "Escanea cada producto",
+          "b": "Coloca el código de barras bajo el lector hasta que suene el pitido. Deja los productos escaneados al otro lado.",
+          "tip": "Los productos con restricción de edad, como alcohol o cigarrillos, pausarán la máquina; el personal comprobará tu identificación."
+        },
+        {
+          "ic": "tmoney",
+          "t": "Elige cómo pagar",
+          "b": "Toca tarjeta, pago móvil o efectivo. Tarjeta y móvil suelen ser lo más rápido: acerca el medio de pago y espera la aprobación."
+        },
+        {
+          "ic": "box",
+          "t": "Toma el recibo y la bolsa",
+          "b": "Las bolsas pueden tener un pequeño costo extra y se seleccionan en pantalla. Toma el recibo si lo necesitas."
+        }
+      ],
+      "dos": [
+        "Cambia primero a inglés",
+        "Escanea un producto a la vez",
+        "Ten la tarjeta preparada"
+      ],
+      "donts": [
+        "Saltar la verificación de edad",
+        "Olvidar la tarjeta en el lector",
+        "Ignorar la zona de embolsado"
+      ],
+      "close": "Una caja de autocobro que puedes leer parece poca cosa, pero hace que un país se sienta <u>abierto para ti</u>."
+    },
+    "ar": {
+      "title": "استخدام صندوق الدفع الذاتي",
+      "short": "امسح، ادفع، وانتهِ — من دون موظف",
+      "sub": "أصبحت كثير من المتاجر تضم جهاز دفع ذاتي. يمكن تحويل الشاشة إلى الإنجليزية، ويقبل البطاقة أو الهاتف أو النقد.",
+      "meta": [
+        "4 خطوات",
+        "حوالي دقيقة",
+        "الإنجليزية متاحة"
+      ],
+      "steps": [
+        {
+          "ic": "scan",
+          "t": "المس الشاشة للبدء",
+          "b": "ابحث عن جهاز مستقل قريب من الكاونتر. المس الشاشة لتشغيله، ثم اختر الإنجليزية إذا ظهر خيار اللغة."
+        },
+        {
+          "ic": "card",
+          "t": "امسح كل منتج",
+          "b": "ضع الباركود تحت الماسح حتى تسمع صوت التنبيه. ضع المنتجات الممسوحة في الجهة الأخرى.",
+          "tip": "المنتجات المحددة بعمر، مثل الكحول أو السجائر، توقف الجهاز مؤقتاً ليقوم الموظف بفحص الهوية."
+        },
+        {
+          "ic": "tmoney",
+          "t": "اختر طريقة الدفع",
+          "b": "اختر البطاقة أو الدفع بالهاتف أو النقد. البطاقة والهاتف أسرع عادةً؛ قرّبهما من القارئ وانتظر الموافقة."
+        },
+        {
+          "ic": "box",
+          "t": "خذ الإيصال والكيس",
+          "b": "قد تكون الأكياس برسوم بسيطة ويتم اختيارها من الشاشة. خذ الإيصال إذا كنت تحتاجه."
+        }
+      ],
+      "dos": [
+        "حوّل اللغة إلى الإنجليزية أولاً",
+        "امسح منتجاً واحداً كل مرة",
+        "جهّز بطاقتك مسبقاً"
+      ],
+      "donts": [
+        "تجاوز فحص الهوية",
+        "نسيان البطاقة في القارئ",
+        "تجاهل منطقة الأكياس"
+      ],
+      "close": "جهاز دفع ذاتي يمكنك قراءته تفصيل صغير، لكنه يجعل البلد يبدو <u>أكثر ترحيباً بك</u>."
+    }
+  },
+  {
+    "id": "pay",
+    "ask": {"ko": "해외 카드로 결제 되나요?", "rom": "Haeoe kadeu-ro gyeolje doenayo?", "tr": {"en": "Can I pay with a foreign card?", "ja": "海外のカードで支払えますか？", "zh": "可以用境外银行卡付款吗？", "es": "¿Puedo pagar con una tarjeta extranjera?", "ar": "هل يمكنني الدفع ببطاقة أجنبية؟"}},
+    "cat": "payment",
+    "icon": "card",
+    "live": true,
+    "en": {
+      "title": "How to pay",
+      "short": "Card, phone, or cash — what works",
+      "sub": "Nearly everything works: foreign cards, contactless, mobile wallets, and cash. Here is what to expect at the register.",
+      "meta": [
+        "3 steps",
+        "Cards OK",
+        "Contactless OK"
+      ],
+      "steps": [
+        {
+          "ic": "card",
+          "t": "Tap or insert your card",
+          "b": "Most foreign credit cards work. Tap for contactless, or insert and wait. No signature needed for small amounts.",
+          "tip": "If a card is declined, it is often the network — try tapping instead of inserting, or use cash."
+        },
+        {
+          "ic": "tmoney",
+          "t": "Or use mobile pay",
+          "b": "Apple Pay and Samsung Pay are widely accepted. Hold your phone near the reader until it confirms."
+        },
+        {
+          "ic": "atm",
+          "t": "Cash always works",
+          "b": "Hand over notes; change comes back in coins. Round coins are handy for the next hot-water ramen run."
+        }
+      ],
+      "dos": [
+        "Try contactless first",
+        "Keep small cash as backup",
+        "Check the amount on screen"
+      ],
+      "donts": [
+        "Assume tipping is expected",
+        "Wait for a signature prompt",
+        "Worry about a minimum spend"
+      ],
+      "close": "Paying without a second thought is when a place stops feeling <u>foreign</u>."
+    },
+    "ko": {
+      "title": "결제 방법",
+      "short": "카드·휴대폰·현금 무엇이든",
+      "sub": "해외 카드, 비접촉, 모바일 결제, 현금 거의 다 됩니다. 계산대에서 어떻게 되는지 정리했어요.",
+      "meta": [
+        "3단계",
+        "카드 가능",
+        "비접촉 가능"
+      ],
+      "steps": [
+        {
+          "ic": "card",
+          "t": "카드를 대거나 꽂기",
+          "b": "대부분의 해외 신용카드가 됩니다. 비접촉은 갖다 대고, 아니면 꽂고 기다리세요. 소액은 서명이 필요 없어요.",
+          "tip": "카드가 안 되면 대개 망 문제예요. 꽂는 대신 대보거나, 현금을 쓰세요."
+        },
+        {
+          "ic": "tmoney",
+          "t": "모바일 결제도 가능",
+          "b": "애플페이·삼성페이가 널리 됩니다. 휴대폰을 리더기에 대고 확인될 때까지 기다리세요."
+        },
+        {
+          "ic": "atm",
+          "t": "현금은 언제나 가능",
+          "b": "지폐를 내면 잔돈은 동전으로 돌아옵니다. 동전은 다음 라면 온수기 값으로 쓰기 좋아요."
+        }
+      ],
+      "dos": [
+        "먼저 비접촉 시도",
+        "소액 현금 예비로",
+        "화면 금액 확인"
+      ],
+      "donts": [
+        "팁을 줘야 한다고 오해",
+        "서명을 기다리기",
+        "최소 결제액 걱정"
+      ],
+      "close": "아무 생각 없이 결제하게 될 때, 그곳은 더 이상 <u>낯선 곳</u>이 아닙니다."
+    },
+    "ja": {
+      "title": "支払い方法",
+      "short": "カード・スマホ・現金が使えます",
+      "sub": "海外カード、タッチ決済、モバイルウォレット、現金など、ほとんどの支払い方法が使えます。レジでの流れをまとめました。",
+      "meta": [
+        "3ステップ",
+        "カード可",
+        "タッチ決済可"
+      ],
+      "steps": [
+        {
+          "ic": "card",
+          "t": "カードをかざす、または差し込む",
+          "b": "多くの海外クレジットカードが使えます。タッチ決済ならかざし、そうでなければ差し込んで待ちます。少額ならサイン不要です。",
+          "tip": "カードが通らない場合は通信ネットワークの問題もあります。差し込みではなくタッチを試すか、現金を使いましょう。"
+        },
+        {
+          "ic": "tmoney",
+          "t": "モバイル決済も使える",
+          "b": "Apple PayやSamsung Payは広く使えます。スマホをリーダーに近づけ、承認されるまで待ちます。"
+        },
+        {
+          "ic": "atm",
+          "t": "現金も使える",
+          "b": "紙幣を渡すと、おつりは硬貨で返ってきます。小銭は次の買い物にも便利です。"
+        }
+      ],
+      "dos": [
+        "まずタッチ決済を試す",
+        "予備の少額現金を持つ",
+        "画面の金額を確認する"
+      ],
+      "donts": [
+        "チップが必要だと思い込む",
+        "サイン表示を待ち続ける",
+        "最低利用額を心配しすぎる"
+      ],
+      "close": "何も考えずに支払えるようになると、その場所はもう<u>外国</u>ではなくなります。"
+    },
+    "zh": {
+      "title": "如何付款",
+      "short": "银行卡、手机或现金都可以",
+      "sub": "海外银行卡、非接触支付、手机钱包和现金基本都能使用。这里说明收银台付款时会遇到的情况。",
+      "meta": [
+        "3步",
+        "可刷卡",
+        "支持非接触"
+      ],
+      "steps": [
+        {
+          "ic": "card",
+          "t": "轻触或插入银行卡",
+          "b": "大多数海外信用卡可以使用。非接触支付可直接轻触，否则插卡并等待。小额通常无需签名。",
+          "tip": "如果银行卡被拒，有时是网络问题。可以试试轻触而不是插卡，或改用现金。"
+        },
+        {
+          "ic": "tmoney",
+          "t": "也可使用手机支付",
+          "b": "Apple Pay 和 Samsung Pay 较常见。把手机靠近读卡器，等待确认即可。"
+        },
+        {
+          "ic": "atm",
+          "t": "现金始终可用",
+          "b": "递上纸币后，找零通常会以硬币返回。硬币在下次买东西时也很方便。"
+        }
+      ],
+      "dos": [
+        "先试非接触支付",
+        "备一点小额现金",
+        "确认屏幕金额"
+      ],
+      "donts": [
+        "以为需要给小费",
+        "一直等待签名提示",
+        "担心最低消费金额"
+      ],
+      "close": "当你能毫不犹豫地付款时，一个地方就不再显得<u>陌生</u>。"
+    },
+    "es": {
+      "title": "Cómo pagar",
+      "short": "Tarjeta, móvil o efectivo: qué funciona",
+      "sub": "Funciona casi todo: tarjetas extranjeras, contactless, billeteras móviles y efectivo. Esto es lo que puedes esperar en la caja.",
+      "meta": [
+        "3 pasos",
+        "Tarjetas OK",
+        "Contactless OK"
+      ],
+      "steps": [
+        {
+          "ic": "card",
+          "t": "Acerca o inserta tu tarjeta",
+          "b": "La mayoría de tarjetas de crédito extranjeras funcionan. Acércala para contactless o insértala y espera. Para montos pequeños no suele hacer falta firma.",
+          "tip": "Si rechaza la tarjeta, a menudo es por la red. Prueba acercarla en vez de insertarla, o usa efectivo."
+        },
+        {
+          "ic": "tmoney",
+          "t": "O usa pago móvil",
+          "b": "Apple Pay y Samsung Pay están ampliamente aceptados. Acerca el teléfono al lector hasta que confirme."
+        },
+        {
+          "ic": "atm",
+          "t": "El efectivo siempre funciona",
+          "b": "Entrega los billetes; el cambio vuelve en monedas. Las monedas sirven para la próxima comida rápida con ramen y agua caliente."
+        }
+      ],
+      "dos": [
+        "Prueba primero contactless",
+        "Lleva algo de efectivo como respaldo",
+        "Revisa el importe en pantalla"
+      ],
+      "donts": [
+        "Pensar que se espera propina",
+        "Esperar una firma",
+        "Preocuparte por un gasto mínimo"
+      ],
+      "close": "Cuando pagas sin pensarlo dos veces, un lugar deja de sentirse <u>extranjero</u>."
+    },
+    "ar": {
+      "title": "طريقة الدفع",
+      "short": "بطاقة أو هاتف أو نقد — ما الذي يعمل؟",
+      "sub": "تقريباً كل شيء يعمل: البطاقات الأجنبية، الدفع اللاتلامسي، محافظ الهاتف، والنقد. هذا ما ستراه عند صندوق المحاسبة.",
+      "meta": [
+        "3 خطوات",
+        "البطاقات مقبولة",
+        "الدفع اللاتلامسي مقبول"
+      ],
+      "steps": [
+        {
+          "ic": "card",
+          "t": "قرّب البطاقة أو أدخلها",
+          "b": "تعمل معظم بطاقات الائتمان الأجنبية. قرّبها للدفع اللاتلامسي أو أدخلها وانتظر. غالباً لا تحتاج إلى توقيع للمبالغ الصغيرة.",
+          "tip": "إذا رُفضت البطاقة، فقد يكون السبب شبكة الدفع. جرّب التقريب بدلاً من الإدخال، أو استخدم النقد."
+        },
+        {
+          "ic": "tmoney",
+          "t": "أو استخدم الدفع بالهاتف",
+          "b": "Apple Pay وSamsung Pay مقبولان على نطاق واسع. قرّب الهاتف من القارئ حتى تظهر الموافقة."
+        },
+        {
+          "ic": "atm",
+          "t": "النقد يعمل دائماً",
+          "b": "سلّم الأوراق النقدية وستحصل على الباقي عملات معدنية. العملات مفيدة لرحلة رامن لاحقة."
+        }
+      ],
+      "dos": [
+        "جرّب الدفع اللاتلامسي أولاً",
+        "احتفظ بنقد صغير كخطة بديلة",
+        "تحقق من المبلغ على الشاشة"
+      ],
+      "donts": [
+        "افتراض أن البقشيش مطلوب",
+        "انتظار طلب التوقيع",
+        "القلق من حد أدنى للشراء"
+      ],
+      "close": "عندما تدفع من دون تفكير زائد، يتوقف المكان عن الشعور بأنه <u>غريب</u>."
+    }
+  },
+  {
+    "id": "tmoney",
+    "ask": {"ko": "티머니 카드 하나 주세요. 충전도 부탁해요.", "rom": "Timeoni kadeu hana juseyo. Chungjeon-do butakaeyo.", "tr": {"en": "One T-money card, please — and a top-up.", "ja": "T-moneyカードを1枚ください。チャージもお願いします。", "zh": "请给我一张T-money卡，顺便帮我充值。", "es": "Una tarjeta T-money, por favor — y una recarga.", "ar": "بطاقة T-money واحدة من فضلك — مع شحن رصيد."}},
+    "cat": "payment",
+    "icon": "tmoney",
+    "live": true,
+    "en": {
+      "title": "Top up a T-money card",
+      "short": "Buy and charge your transit card",
+      "sub": "The T-money card rides every subway and bus in Korea — and you buy and refill it right at the convenience store.",
+      "meta": [
+        "3 steps",
+        "Cash to charge",
+        "Sold in-store"
+      ],
+      "steps": [
+        {
+          "ic": "card",
+          "t": "Buy the card at the counter",
+          "b": "Ask for a T-money card — around a few thousand won for the card itself. Pick any design on the rack."
+        },
+        {
+          "ic": "atm",
+          "t": "Tell the clerk how much to add",
+          "b": "Say the amount you want to load. Charging is cash-only at the counter, so have notes ready.",
+          "tip": "10,000 won is a good start — that is several subway rides across the city."
+        },
+        {
+          "ic": "tmoney",
+          "t": "Tap and go",
+          "b": "Tap the card on subway gates and bus readers. Balance shows on the screen each time you tap."
+        }
+      ],
+      "dos": [
+        "Load with cash",
+        "Start with 10,000 won",
+        "Keep the card for next trip"
+      ],
+      "donts": [
+        "Expect card top-ups at the counter",
+        "Toss it — it does not expire",
+        "Forget to tap out on some buses"
+      ],
+      "close": "One little card, and the whole city opens up. That is what <u>knowing the ropes</u> feels like."
+    },
+    "ko": {
+      "title": "교통카드(T-money) 충전",
+      "short": "교통카드 구매와 충전",
+      "sub": "T-money 카드 한 장이면 전국 지하철·버스를 다 탑니다. 편의점에서 바로 사고 충전할 수 있어요.",
+      "meta": [
+        "3단계",
+        "충전은 현금",
+        "매장 판매"
+      ],
+      "steps": [
+        {
+          "ic": "card",
+          "t": "계산대에서 카드 구매",
+          "b": "T-money 카드를 달라고 하세요. 카드값은 몇천 원 정도. 진열대에서 원하는 디자인을 고르면 됩니다."
+        },
+        {
+          "ic": "atm",
+          "t": "충전 금액 말하기",
+          "b": "충전할 금액을 말하세요. 계산대 충전은 현금만 되니 지폐를 준비하세요.",
+          "tip": "1만 원부터 시작하면 좋아요. 시내 지하철 여러 번 탈 수 있는 금액입니다."
+        },
+        {
+          "ic": "tmoney",
+          "t": "대고 타기",
+          "b": "지하철 개찰구와 버스 단말기에 대세요. 댈 때마다 화면에 잔액이 표시됩니다."
+        }
+      ],
+      "dos": [
+        "현금으로 충전",
+        "1만 원부터 시작",
+        "다음 여행 위해 보관"
+      ],
+      "donts": [
+        "계산대 카드 충전 기대",
+        "버리기(유효기간 없음)",
+        "일부 버스 하차 태그 잊기"
+      ],
+      "close": "작은 카드 한 장에 도시 전체가 열립니다. <u>요령을 안다</u>는 건 이런 거예요."
+    },
+    "ja": {
+      "title": "T-moneyカードのチャージ",
+      "short": "交通カードの購入とチャージ",
+      "sub": "T-moneyカードがあれば、韓国の地下鉄やバスに乗れます。コンビニで購入もチャージもできます。",
+      "meta": [
+        "3ステップ",
+        "チャージは現金",
+        "店内販売"
+      ],
+      "steps": [
+        {
+          "ic": "card",
+          "t": "レジでカードを買う",
+          "b": "「T-money card」と伝えます。カード代は数千ウォンほど。ラックにある好きなデザインを選べます。"
+        },
+        {
+          "ic": "atm",
+          "t": "チャージ金額を伝える",
+          "b": "入れたい金額を店員に伝えます。レジでのチャージは現金のみなので、紙幣を用意しておきます。",
+          "tip": "まずは10,000ウォンがおすすめです。市内の地下鉄に何度か乗れる金額です。"
+        },
+        {
+          "ic": "tmoney",
+          "t": "タッチして乗る",
+          "b": "地下鉄の改札やバスの読み取り機にカードをタッチします。タッチするたびに残高が表示されます。"
+        }
+      ],
+      "dos": [
+        "現金でチャージする",
+        "まずは10,000ウォンから",
+        "次の旅行のために保管する"
+      ],
+      "donts": [
+        "レジでカード決済チャージできると思い込む",
+        "捨てる（有効期限は基本ありません）",
+        "一部バスでの降車タッチを忘れる"
+      ],
+      "close": "小さなカード1枚で、街全体が開きます。<u>使い方を知る</u>とは、こういうことです。"
+    },
+    "zh": {
+      "title": "充值T-money交通卡",
+      "short": "购买并充值交通卡",
+      "sub": "一张T-money卡就能乘坐韩国地铁和公交，也可以在便利店购买和充值。",
+      "meta": [
+        "3步",
+        "充值用现金",
+        "店内有售"
+      ],
+      "steps": [
+        {
+          "ic": "card",
+          "t": "在收银台购买卡片",
+          "b": "向店员说要T-money卡。卡本身通常几千韩元左右，可从货架上选择喜欢的设计。"
+        },
+        {
+          "ic": "atm",
+          "t": "告诉店员充值金额",
+          "b": "告诉店员要充值多少。收银台充值通常只收现金，请提前准备纸币。",
+          "tip": "建议先充值10,000韩元，足够在市内坐几次地铁。"
+        },
+        {
+          "ic": "tmoney",
+          "t": "刷卡进出",
+          "b": "在地铁闸机和公交读卡器上轻触卡片。每次刷卡时，屏幕会显示余额。"
+        }
+      ],
+      "dos": [
+        "用现金充值",
+        "先从10,000韩元开始",
+        "留着下次旅行再用"
+      ],
+      "donts": [
+        "以为柜台可刷卡充值",
+        "随手丢掉（通常不会过期）",
+        "部分公交下车忘记刷卡"
+      ],
+      "close": "一张小卡片，就能打开整座城市。这就是<u>掌握门道</u>的感觉。"
+    },
+    "es": {
+      "title": "Recarga una tarjeta T-money",
+      "short": "Compra y carga tu tarjeta de transporte",
+      "sub": "La tarjeta T-money sirve para el metro y los buses en Corea, y puedes comprarla y recargarla en la tienda de conveniencia.",
+      "meta": [
+        "3 pasos",
+        "Recarga en efectivo",
+        "Se vende en tienda"
+      ],
+      "steps": [
+        {
+          "ic": "card",
+          "t": "Compra la tarjeta en la caja",
+          "b": "Pide una tarjeta T-money. La tarjeta cuesta unos miles de wones. Elige cualquier diseño del expositor."
+        },
+        {
+          "ic": "atm",
+          "t": "Dile al empleado cuánto quieres cargar",
+          "b": "Di la cantidad que quieres añadir. La recarga en caja es solo en efectivo, así que ten billetes listos.",
+          "tip": "10.000 wones es un buen comienzo: alcanza para varios viajes en metro por la ciudad."
+        },
+        {
+          "ic": "tmoney",
+          "t": "Toca y sigue",
+          "b": "Acerca la tarjeta a las puertas del metro y a los lectores del bus. El saldo aparece en pantalla cada vez que la usas."
+        }
+      ],
+      "dos": [
+        "Recarga con efectivo",
+        "Empieza con 10.000 wones",
+        "Guarda la tarjeta para el próximo viaje"
+      ],
+      "donts": [
+        "Esperar recargar con tarjeta en caja",
+        "Tirarla: no caduca fácilmente",
+        "Olvidar tocar al bajar en algunos buses"
+      ],
+      "close": "Una pequeña tarjeta y toda la ciudad se abre. Así se siente <u>entender el sistema</u>."
+    },
+    "ar": {
+      "title": "شحن بطاقة T-money",
+      "short": "شراء وشحن بطاقة النقل",
+      "sub": "تعمل بطاقة T-money في كل مترو وحافلة في كوريا، ويمكنك شراءها وشحنها مباشرة من المتجر الصغير.",
+      "meta": [
+        "3 خطوات",
+        "الشحن نقداً",
+        "تباع في المتجر"
+      ],
+      "steps": [
+        {
+          "ic": "card",
+          "t": "اشترِ البطاقة عند الكاونتر",
+          "b": "اطلب بطاقة T-money. سعر البطاقة نفسها بضعة آلاف وون تقريباً. اختر أي تصميم من الرف."
+        },
+        {
+          "ic": "atm",
+          "t": "أخبر الموظف بالمبلغ الذي تريد شحنه",
+          "b": "قل المبلغ الذي تريد إضافته. الشحن عند الكاونتر يكون نقداً فقط، لذا جهّز الأوراق النقدية.",
+          "tip": "10,000 وون بداية جيدة؛ تكفي لعدة رحلات مترو داخل المدينة."
+        },
+        {
+          "ic": "tmoney",
+          "t": "المس البطاقة وانطلق",
+          "b": "المس البطاقة عند بوابات المترو وأجهزة الحافلات. يظهر الرصيد على الشاشة كل مرة تستخدمها."
+        }
+      ],
+      "dos": [
+        "اشحنها نقداً",
+        "ابدأ بـ 10,000 وون",
+        "احتفظ بالبطاقة للرحلة القادمة"
+      ],
+      "donts": [
+        "توقع الشحن بالبطاقة عند الكاونتر",
+        "رميها؛ فهي لا تنتهي بسهولة",
+        "نسيان تمريرها عند النزول في بعض الحافلات"
+      ],
+      "close": "بطاقة صغيرة واحدة، والمدينة كلها تصبح متاحة. هذا هو معنى <u>معرفة الطريقة</u>."
+    }
+  },
+  {
+    "id": "parcel",
+    "ask": {"ko": "택배를 보내고 싶어요.", "rom": "Taekbae-reul bonaego sipeoyo.", "tr": {"en": "I'd like to send a parcel.", "ja": "宅配便を送りたいです。", "zh": "我想寄个快递。", "es": "Quisiera enviar un paquete.", "ar": "أود إرسال طرد."}},
+    "cat": "services",
+    "icon": "box",
+    "live": true,
+    "en": {
+      "title": "Send a parcel",
+      "short": "Cheap shipping from the counter",
+      "sub": "Convenience stores double as shipping points. You can send a box across Korea for a small fee — boxes sold on-site.",
+      "meta": [
+        "4 steps",
+        "Domestic",
+        "Boxes on-site"
+      ],
+      "steps": [
+        {
+          "ic": "box",
+          "t": "Buy or bring a box",
+          "b": "Empty boxes and tape are sold near the counter. Pack your item and seal it up."
+        },
+        {
+          "ic": "scan",
+          "t": "Use the shipping kiosk",
+          "b": "Many stores have a delivery kiosk. Enter the recipient address, or ask the clerk to help.",
+          "tip": "\"Half-price delivery\" (반값택배) is store-to-store pickup — cheapest, but the recipient collects it."
+        },
+        {
+          "ic": "card",
+          "t": "Pay the fee",
+          "b": "Cost depends on box size, not weight. Pay at the counter by card or cash."
+        },
+        {
+          "ic": "atm",
+          "t": "Keep the tracking slip",
+          "b": "You get a receipt with a tracking number. Hold onto it until it is delivered."
+        }
+      ],
+      "dos": [
+        "Match box to item size",
+        "Ask staff if unsure",
+        "Save the tracking number"
+      ],
+      "donts": [
+        "Send perishables",
+        "Assume same-day delivery",
+        "Lose the receipt"
+      ],
+      "close": "The corner store mails your package too. Slowly you realize — it <u>quietly holds up the whole day</u>."
+    },
+    "ko": {
+      "title": "택배 부치기",
+      "short": "계산대에서 저렴하게 발송",
+      "sub": "편의점은 택배 접수처이기도 해요. 적은 요금으로 전국에 상자를 보낼 수 있고, 박스도 현장에서 팝니다.",
+      "meta": [
+        "4단계",
+        "국내",
+        "박스 현장 구매"
+      ],
+      "steps": [
+        {
+          "ic": "box",
+          "t": "박스 사거나 가져오기",
+          "b": "빈 박스와 테이프를 계산대 근처에서 팝니다. 물건을 넣고 밀봉하세요."
+        },
+        {
+          "ic": "scan",
+          "t": "택배 키오스크 이용",
+          "b": "택배 키오스크가 있는 매장이 많아요. 받는 주소를 입력하거나 직원에게 도움을 요청하세요.",
+          "tip": "반값택배는 점포 간 픽업 방식이라 가장 저렴하지만, 받는 사람이 직접 찾아가야 해요."
+        },
+        {
+          "ic": "card",
+          "t": "요금 결제",
+          "b": "요금은 무게가 아니라 박스 크기로 정해집니다. 계산대에서 카드나 현금으로 결제하세요."
+        },
+        {
+          "ic": "atm",
+          "t": "운송장 보관",
+          "b": "송장 번호가 적힌 영수증을 받습니다. 배송 완료까지 보관하세요."
+        }
+      ],
+      "dos": [
+        "물건에 맞는 박스 선택",
+        "모르면 직원에게 문의",
+        "송장 번호 저장"
+      ],
+      "donts": [
+        "상하는 물건 발송",
+        "당일 배송 기대",
+        "영수증 분실"
+      ],
+      "close": "동네 편의점이 택배까지 부쳐줍니다. 문득 깨닫죠 — 편의점이 <u>하루를 조용히 떠받치고</u> 있었다는 걸."
+    },
+    "ja": {
+      "title": "宅配便を送る",
+      "short": "レジから手軽に発送",
+      "sub": "韓国のコンビニは宅配受付場所でもあります。箱を全国へ小さな料金で送れ、箱も店内で買えます。",
+      "meta": [
+        "4ステップ",
+        "国内配送",
+        "箱は店内購入可"
+      ],
+      "steps": [
+        {
+          "ic": "box",
+          "t": "箱を買う、または持参する",
+          "b": "空き箱やテープはレジ近くで販売されています。荷物を入れてしっかり封をします。"
+        },
+        {
+          "ic": "scan",
+          "t": "宅配キオスクを使う",
+          "b": "多くの店舗には配送用キオスクがあります。受取人の住所を入力するか、店員に手伝ってもらいましょう。",
+          "tip": "「半額宅配（반값택배）」は店舗間受け取り方式です。最も安いですが、受取人が店舗に取りに行く必要があります。"
+        },
+        {
+          "ic": "card",
+          "t": "料金を支払う",
+          "b": "料金は主に箱のサイズで決まります。レジでカードまたは現金で支払います。"
+        },
+        {
+          "ic": "atm",
+          "t": "追跡番号の控えを保管",
+          "b": "追跡番号が書かれたレシートを受け取ります。配達完了まで保管しておきましょう。"
+        }
+      ],
+      "dos": [
+        "荷物に合う箱を選ぶ",
+        "迷ったら店員に聞く",
+        "追跡番号を保存する"
+      ],
+      "donts": [
+        "傷みやすい物を送る",
+        "当日配送だと思い込む",
+        "レシートをなくす"
+      ],
+      "close": "角のコンビニから荷物まで送れる。少しずつ、この場所が<u>一日を静かに支えている</u>ことに気づきます。"
+    },
+    "zh": {
+      "title": "寄送包裹",
+      "short": "在收银台低价寄件",
+      "sub": "便利店也能办理快递。可以用较低费用把箱子寄往韩国各地，店内也有纸箱出售。",
+      "meta": [
+        "4步",
+        "韩国国内",
+        "店内有纸箱"
+      ],
+      "steps": [
+        {
+          "ic": "box",
+          "t": "购买或自带纸箱",
+          "b": "空纸箱和胶带通常在收银台附近出售。把物品装好并封箱。"
+        },
+        {
+          "ic": "scan",
+          "t": "使用快递自助机",
+          "b": "很多门店有快递自助机。输入收件地址，或请店员协助。",
+          "tip": "“半价快递”（반값택배）是门店到门店取件，价格最低，但收件人需要到门店领取。"
+        },
+        {
+          "ic": "card",
+          "t": "支付费用",
+          "b": "费用主要取决于箱子尺寸。到收银台用银行卡或现金付款。"
+        },
+        {
+          "ic": "atm",
+          "t": "保留运单小票",
+          "b": "你会拿到带有追踪号码的小票。包裹送达前请保留。"
+        }
+      ],
+      "dos": [
+        "选择合适尺寸的箱子",
+        "不确定就问店员",
+        "保存追踪号码"
+      ],
+      "donts": [
+        "寄易腐物品",
+        "以为一定当天送达",
+        "弄丢小票"
+      ],
+      "close": "街角便利店也能寄包裹。慢慢你会发现，它其实在<u>安静地支撑着一整天</u>。"
+    },
+    "es": {
+      "title": "Envía un paquete",
+      "short": "Envíos económicos desde la caja",
+      "sub": "Las tiendas de conveniencia también funcionan como puntos de envío. Puedes mandar una caja dentro de Corea por una pequeña tarifa; también venden cajas en el lugar.",
+      "meta": [
+        "4 pasos",
+        "Nacional",
+        "Cajas en tienda"
+      ],
+      "steps": [
+        {
+          "ic": "box",
+          "t": "Compra o trae una caja",
+          "b": "Cerca de la caja venden cajas vacías y cinta. Empaca tu artículo y ciérralo bien."
+        },
+        {
+          "ic": "scan",
+          "t": "Usa el quiosco de envíos",
+          "b": "Muchas tiendas tienen un quiosco de paquetería. Introduce la dirección del destinatario o pide ayuda al personal.",
+          "tip": "El “envío a mitad de precio” (반값택배) es recogida de tienda a tienda: es más barato, pero el destinatario debe retirarlo."
+        },
+        {
+          "ic": "card",
+          "t": "Paga la tarifa",
+          "b": "El costo depende del tamaño de la caja, no del peso. Paga en caja con tarjeta o efectivo."
+        },
+        {
+          "ic": "atm",
+          "t": "Guarda el comprobante de seguimiento",
+          "b": "Recibirás un recibo con número de rastreo. Consérvalo hasta que se entregue."
+        }
+      ],
+      "dos": [
+        "Elige una caja del tamaño adecuado",
+        "Pregunta al personal si tienes dudas",
+        "Guarda el número de rastreo"
+      ],
+      "donts": [
+        "Enviar productos perecederos",
+        "Esperar entrega el mismo día",
+        "Perder el recibo"
+      ],
+      "close": "La tienda de la esquina también envía tu paquete. Poco a poco entiendes que <u>sostiene el día en silencio</u>."
+    },
+    "ar": {
+      "title": "إرسال طرد",
+      "short": "شحن اقتصادي من الكاونتر",
+      "sub": "تعمل المتاجر الصغيرة أيضاً كنقاط شحن. يمكنك إرسال صندوق داخل كوريا مقابل رسوم بسيطة، وتُباع الصناديق في المكان.",
+      "meta": [
+        "4 خطوات",
+        "داخل كوريا",
+        "الصناديق متوفرة"
+      ],
+      "steps": [
+        {
+          "ic": "box",
+          "t": "اشترِ صندوقاً أو أحضر واحداً",
+          "b": "تُباع الصناديق الفارغة والشريط اللاصق قرب الكاونتر. ضع الغرض داخل الصندوق وأغلقه جيداً."
+        },
+        {
+          "ic": "scan",
+          "t": "استخدم جهاز الشحن",
+          "b": "توجد في كثير من المتاجر أجهزة مخصصة للشحن. أدخل عنوان المستلم، أو اطلب مساعدة الموظف.",
+          "tip": "“الشحن بنصف السعر” (반값택배) يعني الاستلام من متجر إلى متجر. هو الأرخص، لكن على المستلم أن يذهب لاستلامه."
+        },
+        {
+          "ic": "card",
+          "t": "ادفع الرسوم",
+          "b": "تعتمد التكلفة على حجم الصندوق، لا على الوزن. ادفع عند الكاونتر بالبطاقة أو النقد."
+        },
+        {
+          "ic": "atm",
+          "t": "احتفظ بإيصال التتبع",
+          "b": "ستحصل على إيصال فيه رقم تتبع. احتفظ به حتى يتم التسليم."
+        }
+      ],
+      "dos": [
+        "اختر صندوقاً يناسب حجم الغرض",
+        "اسأل الموظف إذا لم تكن متأكداً",
+        "احتفظ برقم التتبع"
+      ],
+      "donts": [
+        "إرسال مواد قابلة للتلف",
+        "توقع التسليم في اليوم نفسه",
+        "فقدان الإيصال"
+      ],
+      "close": "المتجر القريب يرسل طردك أيضاً. عندها تدرك أنه <u>يسند يومك بهدوء</u>."
+    }
+  },
+  {
+    "id": "atm",
+    "ask": {"ko": "이 ATM에서 해외 카드로 출금 되나요?", "rom": "I ATM-eseo haeoe kadeu-ro chulgeum doenayo?", "tr": {"en": "Can I withdraw cash here with a foreign card?", "ja": "このATMで海外のカードで出金できますか？", "zh": "这台ATM可以用境外卡取现吗？", "es": "¿Puedo sacar efectivo aquí con una tarjeta extranjera?", "ar": "هل يمكنني سحب نقود هنا ببطاقة أجنبية؟"}},
+    "cat": "services",
+    "icon": "atm",
+    "live": true,
+    "en": {
+      "title": "Get cash from the ATM",
+      "short": "Withdraw with a foreign card",
+      "sub": "Most convenience stores have an ATM, and many take foreign cards. Look for a \"Global\" or card-network logo.",
+      "meta": [
+        "3 steps",
+        "English menu",
+        "24 hours"
+      ],
+      "steps": [
+        {
+          "ic": "atm",
+          "t": "Find a Global ATM",
+          "b": "Check for Visa, Mastercard, or \"Global\" logos on the machine. Those accept foreign cards."
+        },
+        {
+          "ic": "card",
+          "t": "Switch to English, insert card",
+          "b": "Tap the English option, insert your card, and enter your PIN.",
+          "tip": "There is a small withdrawal fee, and your bank may add one too. Take out a larger amount to save on fees."
+        },
+        {
+          "ic": "atm",
+          "t": "Take card, cash, receipt",
+          "b": "The machine usually returns your card before the cash. Do not walk away without it."
+        }
+      ],
+      "dos": [
+        "Look for the Global logo",
+        "Choose English first",
+        "Take the card back"
+      ],
+      "donts": [
+        "Use a machine with no card logos",
+        "Ignore the fee notice",
+        "Leave your receipt behind"
+      ],
+      "close": "Cash in hand, any hour of the night. The store is the <u>one light still on</u> in the neighborhood."
+    },
+    "ko": {
+      "title": "ATM에서 현금 뽑기",
+      "short": "해외 카드로 출금",
+      "sub": "대부분의 편의점에 ATM이 있고, 상당수가 해외 카드를 받습니다. \"Global\" 또는 카드사 로고를 찾으세요.",
+      "meta": [
+        "3단계",
+        "영어 메뉴",
+        "24시간"
+      ],
+      "steps": [
+        {
+          "ic": "atm",
+          "t": "Global ATM 찾기",
+          "b": "기계에 Visa·Mastercard·\"Global\" 로고가 있는지 확인하세요. 그런 기계가 해외 카드를 받습니다."
+        },
+        {
+          "ic": "card",
+          "t": "영어 선택 후 카드 삽입",
+          "b": "영어를 누르고 카드를 넣은 뒤 PIN을 입력하세요.",
+          "tip": "소액 출금 수수료가 있고, 은행에서 추가로 붙을 수 있어요. 한 번에 많이 뽑으면 수수료가 절약됩니다."
+        },
+        {
+          "ic": "atm",
+          "t": "카드·현금·영수증 챙기기",
+          "b": "보통 현금보다 카드가 먼저 나옵니다. 카드 두고 가지 마세요."
+        }
+      ],
+      "dos": [
+        "Global 로고 확인",
+        "먼저 영어 선택",
+        "카드 회수"
+      ],
+      "donts": [
+        "카드 로고 없는 기계 사용",
+        "수수료 안내 무시",
+        "영수증 방치"
+      ],
+      "close": "밤 몇 시든 손에 쥐는 현금. 편의점은 동네에서 <u>아직 켜져 있는 하나의 불빛</u>입니다."
+    },
+    "ja": {
+      "title": "ATMで現金を引き出す",
+      "short": "海外カードで出金",
+      "sub": "多くのコンビニにはATMがあり、海外カードに対応している機械も多いです。「Global」やカードネットワークのロゴを探しましょう。",
+      "meta": [
+        "3ステップ",
+        "英語メニュー",
+        "24時間"
+      ],
+      "steps": [
+        {
+          "ic": "atm",
+          "t": "Global ATMを探す",
+          "b": "機械にVisa、Mastercard、または「Global」のロゴがあるか確認します。それらは海外カードに対応しています。"
+        },
+        {
+          "ic": "card",
+          "t": "英語を選んでカードを入れる",
+          "b": "Englishを選び、カードを挿入してPINを入力します。",
+          "tip": "引き出し手数料がかかり、利用銀行側でも追加手数料がかかる場合があります。手数料を抑えるには少し多めに引き出すのも一案です。"
+        },
+        {
+          "ic": "atm",
+          "t": "カード・現金・レシートを受け取る",
+          "b": "多くの場合、現金より先にカードが戻ります。カードを忘れずに持って出ましょう。"
+        }
+      ],
+      "dos": [
+        "Globalロゴを確認する",
+        "先に英語を選ぶ",
+        "カードを必ず回収する"
+      ],
+      "donts": [
+        "カードロゴのない機械を使う",
+        "手数料表示を無視する",
+        "レシートを置きっぱなしにする"
+      ],
+      "close": "夜中でも手元に現金がある。コンビニは街で<u>まだ灯っている明かり</u>です。"
+    },
+    "zh": {
+      "title": "在ATM取现金",
+      "short": "使用海外银行卡取款",
+      "sub": "大多数便利店都有ATM，很多也支持海外银行卡。请寻找“Global”或银行卡网络标志。",
+      "meta": [
+        "3步",
+        "英文菜单",
+        "24小时"
+      ],
+      "steps": [
+        {
+          "ic": "atm",
+          "t": "寻找Global ATM",
+          "b": "确认机器上是否有Visa、Mastercard或“Global”标志。有这些标志的机器通常支持海外银行卡。"
+        },
+        {
+          "ic": "card",
+          "t": "切换英文并插入银行卡",
+          "b": "点击英文选项，插入银行卡，然后输入PIN码。",
+          "tip": "取款会产生手续费，你的发卡银行也可能另收费用。一次取稍多一点可减少手续费次数。"
+        },
+        {
+          "ic": "atm",
+          "t": "取走卡、现金和小票",
+          "b": "机器通常先退卡再出现金。离开前务必确认已取回银行卡。"
+        }
+      ],
+      "dos": [
+        "寻找Global标志",
+        "先选择英文",
+        "拿回银行卡"
+      ],
+      "donts": [
+        "使用没有卡组织标志的机器",
+        "忽略手续费提示",
+        "把小票留在机器旁"
+      ],
+      "close": "深夜也能取到现金。便利店是街区里<u>仍然亮着的一盏灯</u>。"
+    },
+    "es": {
+      "title": "Saca efectivo del ATM",
+      "short": "Retira dinero con una tarjeta extranjera",
+      "sub": "La mayoría de las tiendas tienen un ATM, y muchos aceptan tarjetas extranjeras. Busca el logo “Global” o el de tu red de tarjeta.",
+      "meta": [
+        "3 pasos",
+        "Menú en inglés",
+        "24 horas"
+      ],
+      "steps": [
+        {
+          "ic": "atm",
+          "t": "Busca un ATM Global",
+          "b": "Comprueba si la máquina tiene logos de Visa, Mastercard o “Global”. Esas aceptan tarjetas extranjeras."
+        },
+        {
+          "ic": "card",
+          "t": "Cambia a inglés e inserta la tarjeta",
+          "b": "Toca la opción de inglés, inserta tu tarjeta e introduce el PIN.",
+          "tip": "Hay una pequeña comisión por retirada y tu banco puede añadir otra. Retirar un importe mayor puede ahorrar comisiones."
+        },
+        {
+          "ic": "atm",
+          "t": "Toma tarjeta, efectivo y recibo",
+          "b": "La máquina suele devolver la tarjeta antes del efectivo. No te vayas sin ella."
+        }
+      ],
+      "dos": [
+        "Busca el logo Global",
+        "Elige inglés primero",
+        "Recupera la tarjeta"
+      ],
+      "donts": [
+        "Usar una máquina sin logos de tarjeta",
+        "Ignorar el aviso de comisión",
+        "Dejar el recibo atrás"
+      ],
+      "close": "Efectivo en mano a cualquier hora de la noche. La tienda es <u>la luz que sigue encendida</u> en el barrio."
+    },
+    "ar": {
+      "title": "سحب النقد من الصراف الآلي",
+      "short": "اسحب ببطاقة أجنبية",
+      "sub": "تضم معظم المتاجر الصغيرة جهاز صراف آلي، وكثير منها يقبل البطاقات الأجنبية. ابحث عن شعار “Global” أو شعار شبكة البطاقة.",
+      "meta": [
+        "3 خطوات",
+        "قائمة إنجليزية",
+        "24 ساعة"
+      ],
+      "steps": [
+        {
+          "ic": "atm",
+          "t": "ابحث عن جهاز Global ATM",
+          "b": "تحقق من وجود شعارات Visa أو Mastercard أو “Global” على الجهاز. هذه الأجهزة تقبل البطاقات الأجنبية."
+        },
+        {
+          "ic": "card",
+          "t": "اختر الإنجليزية وأدخل البطاقة",
+          "b": "اضغط خيار الإنجليزية، أدخل بطاقتك، ثم أدخل الرقم السري.",
+          "tip": "توجد رسوم سحب بسيطة، وقد يضيف بنكك رسوماً أخرى. سحب مبلغ أكبر مرة واحدة قد يقلل الرسوم."
+        },
+        {
+          "ic": "atm",
+          "t": "خذ البطاقة والنقد والإيصال",
+          "b": "غالباً يعيد الجهاز البطاقة قبل النقد. لا تغادر من دونها."
+        }
+      ],
+      "dos": [
+        "ابحث عن شعار Global",
+        "اختر الإنجليزية أولاً",
+        "استعد بطاقتك"
+      ],
+      "donts": [
+        "استخدام جهاز بلا شعارات بطاقات",
+        "تجاهل إشعار الرسوم",
+        "ترك الإيصال خلفك"
+      ],
+      "close": "نقد في يدك في أي ساعة من الليل. المتجر هو <u>الضوء الذي لا يزال مضاءً</u> في الحي."
+    }
+  },
+  {
+    "id": "medicine",
+    "ask": {"ko": "진통제 있어요?", "rom": "Jintongje isseoyo?", "tr": {"en": "Do you have painkillers?", "ja": "痛み止めはありますか？", "zh": "有止痛药吗？", "es": "¿Tienen analgésicos?", "ar": "هل لديكم مسكّن للألم؟"}},
+    "cat": "services",
+    "icon": "pill",
+    "live": true,
+    "en": {
+      "title": "Buy basic medicine",
+      "short": "Painkillers and remedies, no pharmacy",
+      "sub": "When pharmacies are closed, convenience stores sell a fixed set of safe over-the-counter medicines — the same list nationwide.",
+      "meta": [
+        "3 steps",
+        "13 items",
+        "After hours"
+      ],
+      "steps": [
+        {
+          "ic": "pill",
+          "t": "Look for the medicine shelf",
+          "b": "A small labeled section holds items like painkillers, fever reducers, cold remedies, and digestive aids."
+        },
+        {
+          "ic": "card",
+          "t": "Pick what you need",
+          "b": "Only a set list of safe medicines is sold here. For anything stronger, you will need a pharmacy.",
+          "tip": "This safe-medicine list is fixed by law, so any store carries the same basics day or night."
+        },
+        {
+          "ic": "atm",
+          "t": "Pay and read the label",
+          "b": "Pay at the counter. Check the dosage on the box — translation apps help with the Korean text."
+        }
+      ],
+      "dos": [
+        "Use it for minor symptoms",
+        "Check the dosage",
+        "Go to a pharmacy if unsure"
+      ],
+      "donts": [
+        "Expect prescription drugs",
+        "Exceed the stated dose",
+        "Rely on it for serious illness"
+      ],
+      "close": "A fever at 3am, and help is a block away. The store is the neighborhood’s <u>quiet first aid</u>."
+    },
+    "ko": {
+      "title": "상비약 사기",
+      "short": "약국 없이 진통제·상비약",
+      "sub": "약국이 문을 닫았을 때, 편의점은 정해진 안전상비약을 팝니다. 전국 어디나 같은 목록이에요.",
+      "meta": [
+        "3단계",
+        "13개 품목",
+        "심야 가능"
+      ],
+      "steps": [
+        {
+          "ic": "pill",
+          "t": "상비약 코너 찾기",
+          "b": "진통제·해열제·감기약·소화제 같은 품목이 있는 작은 표시 코너가 있어요."
+        },
+        {
+          "ic": "card",
+          "t": "필요한 것 고르기",
+          "b": "정해진 안전상비약만 팝니다. 더 센 약이 필요하면 약국에 가야 해요.",
+          "tip": "이 안전상비약 목록은 법으로 정해져 있어, 어느 매장이든 밤낮 상관없이 같은 품목을 갖춥니다."
+        },
+        {
+          "ic": "atm",
+          "t": "결제하고 라벨 확인",
+          "b": "계산대에서 결제하세요. 상자의 용량을 확인하고, 번역 앱을 쓰면 한글 설명을 읽기 편해요."
+        }
+      ],
+      "dos": [
+        "가벼운 증상에 사용",
+        "용량 확인",
+        "불확실하면 약국행"
+      ],
+      "donts": [
+        "처방약 기대",
+        "정량 초과 복용",
+        "중병에 의존"
+      ],
+      "close": "새벽 3시의 열, 도움이 한 블록 거리에 있습니다. 편의점은 동네의 <u>조용한 응급함</u>입니다."
+    },
+    "ja": {
+      "title": "基本的な薬を買う",
+      "short": "薬局なしで買える痛み止め・常備薬",
+      "sub": "薬局が閉まっている時間でも、コンビニでは法律で定められた安全な市販薬を販売しています。品目は全国で共通です。",
+      "meta": [
+        "3ステップ",
+        "13品目",
+        "営業時間外に便利"
+      ],
+      "steps": [
+        {
+          "ic": "pill",
+          "t": "常備薬コーナーを探す",
+          "b": "痛み止め、解熱剤、風邪薬、胃腸薬などが置かれた小さな表示コーナーがあります。"
+        },
+        {
+          "ic": "card",
+          "t": "必要な薬を選ぶ",
+          "b": "ここで買えるのは決められた安全常備薬のみです。より強い薬が必要な場合は薬局に行きましょう。",
+          "tip": "この安全常備薬のリストは法律で決められているため、どの店舗でも基本品目は同じです。"
+        },
+        {
+          "ic": "atm",
+          "t": "支払い、ラベルを確認",
+          "b": "レジで支払います。箱の用法・用量を確認し、韓国語は翻訳アプリを使うと読みやすくなります。"
+        }
+      ],
+      "dos": [
+        "軽い症状に使う",
+        "用量を確認する",
+        "迷ったら薬局へ行く"
+      ],
+      "donts": [
+        "処方薬を期待する",
+        "記載量を超えて飲む",
+        "重い症状に頼る"
+      ],
+      "close": "深夜3時の発熱にも、助けは一ブロック先にあります。コンビニは街の<u>静かな応急箱</u>です。"
+    },
+    "zh": {
+      "title": "购买基础药品",
+      "short": "无需药店也能买到止痛药和常备药",
+      "sub": "药店关门时，便利店会销售一组固定的安全非处方药，韩国全国品类相同。",
+      "meta": [
+        "3步",
+        "13种品类",
+        "适合夜间"
+      ],
+      "steps": [
+        {
+          "ic": "pill",
+          "t": "寻找常备药货架",
+          "b": "通常有一个小区域，摆放止痛药、退烧药、感冒药和消化药等。"
+        },
+        {
+          "ic": "card",
+          "t": "选择需要的药品",
+          "b": "这里只销售规定清单内的安全常备药。若需要更强效药品，请前往药店。",
+          "tip": "安全常备药清单由法律规定，所以任何门店白天或夜间售卖的基础品类都相同。"
+        },
+        {
+          "ic": "atm",
+          "t": "付款并阅读标签",
+          "b": "在收银台付款。请确认盒上的剂量说明；使用翻译App可以帮助阅读韩文。"
+        }
+      ],
+      "dos": [
+        "用于轻微症状",
+        "确认剂量",
+        "不确定就去药店"
+      ],
+      "donts": [
+        "期待买到处方药",
+        "超过标示剂量服用",
+        "把它当作重病治疗方式"
+      ],
+      "close": "凌晨3点发烧，帮助可能就在一个街区外。便利店是街区的<u>安静急救箱</u>。"
+    },
+    "es": {
+      "title": "Compra medicamentos básicos",
+      "short": "Analgésicos y remedios sin farmacia",
+      "sub": "Cuando las farmacias están cerradas, las tiendas de conveniencia venden una lista fija de medicamentos seguros de venta libre, igual en todo el país.",
+      "meta": [
+        "3 pasos",
+        "13 productos",
+        "Fuera de horario"
+      ],
+      "steps": [
+        {
+          "ic": "pill",
+          "t": "Busca el estante de medicamentos",
+          "b": "Una pequeña sección señalizada tiene productos como analgésicos, antitérmicos, remedios para el resfriado y digestivos."
+        },
+        {
+          "ic": "card",
+          "t": "Elige lo que necesitas",
+          "b": "Aquí solo se vende una lista definida de medicamentos seguros. Para algo más fuerte, necesitas una farmacia.",
+          "tip": "La lista de medicamentos seguros está fijada por ley, así que cualquier tienda lleva los mismos básicos de día o de noche."
+        },
+        {
+          "ic": "atm",
+          "t": "Paga y lee la etiqueta",
+          "b": "Paga en caja. Revisa la dosis en la caja; una app de traducción ayuda con el texto coreano."
+        }
+      ],
+      "dos": [
+        "Úsalo para síntomas leves",
+        "Revisa la dosis",
+        "Ve a una farmacia si tienes dudas"
+      ],
+      "donts": [
+        "Esperar medicamentos con receta",
+        "Superar la dosis indicada",
+        "Depender de esto para una enfermedad seria"
+      ],
+      "close": "Fiebre a las 3 a. m. y ayuda a una cuadra. La tienda es el <u>primer auxilio silencioso</u> del barrio."
+    },
+    "ar": {
+      "title": "شراء أدوية أساسية",
+      "short": "مسكنات وعلاجات بسيطة من دون صيدلية",
+      "sub": "عندما تكون الصيدليات مغلقة، تبيع المتاجر الصغيرة قائمة ثابتة من الأدوية الآمنة التي لا تحتاج إلى وصفة، والقائمة نفسها في جميع أنحاء كوريا.",
+      "meta": [
+        "3 خطوات",
+        "13 صنفاً",
+        "بعد ساعات العمل"
+      ],
+      "steps": [
+        {
+          "ic": "pill",
+          "t": "ابحث عن رف الأدوية",
+          "b": "يوجد قسم صغير بعلامة واضحة يضم أشياء مثل المسكنات وخافضات الحرارة وأدوية الزكام ومساعدات الهضم."
+        },
+        {
+          "ic": "card",
+          "t": "اختر ما تحتاجه",
+          "b": "لا تُباع هنا إلا قائمة محددة من الأدوية الآمنة. إذا احتجت شيئاً أقوى، فعليك الذهاب إلى صيدلية.",
+          "tip": "قائمة الأدوية الآمنة محددة بالقانون، لذلك تحمل المتاجر الأساسيات نفسها ليلاً ونهاراً."
+        },
+        {
+          "ic": "atm",
+          "t": "ادفع واقرأ الملصق",
+          "b": "ادفع عند الكاونتر. تحقق من الجرعة على العلبة؛ تساعد تطبيقات الترجمة في قراءة النص الكوري."
+        }
+      ],
+      "dos": [
+        "استخدمها للأعراض الخفيفة",
+        "تحقق من الجرعة",
+        "اذهب إلى الصيدلية إذا لم تكن متأكداً"
+      ],
+      "donts": [
+        "توقع أدوية بوصفة طبية",
+        "تجاوز الجرعة المكتوبة",
+        "الاعتماد عليها في حالة مرض خطير"
+      ],
+      "close": "حمّى في الثالثة فجراً، والمساعدة على بُعد مبنى واحد. المتجر هو <u>الإسعاف الهادئ</u> للحي."
+    }
+  },
+  {
+    "id": "eatin",
+    "ask": {"ko": "여기서 먹어도 되나요?", "rom": "Yeogiseo meogeodo doenayo?", "tr": {"en": "Is it okay to eat here?", "ja": "ここで食べてもいいですか？", "zh": "可以在这里吃吗？", "es": "¿Puedo comer aquí?", "ar": "هل يمكنني الأكل هنا؟"}},
+    "cat": "etiquette",
+    "icon": "seat",
+    "live": true,
+    "en": {
+      "title": "Eating inside the store",
+      "short": "Where and how to sit and eat",
+      "sub": "Yes, you can eat what you just bought right there. Most stores have a counter or table — here is how it works.",
+      "meta": [
+        "3 steps",
+        "Seating varies",
+        "Free to sit"
+      ],
+      "steps": [
+        {
+          "ic": "seat",
+          "t": "Find the eating counter",
+          "b": "Look for stools by the window or a table area, often near the hot-water machine. Sitting there is free."
+        },
+        {
+          "ic": "cup",
+          "t": "Pay first, then eat",
+          "b": "Always pay before you open or heat anything. Then enjoy it at the counter — no rush.",
+          "tip": "Microwaves, hot water, and sometimes utensils are provided free for food bought in-store."
+        },
+        {
+          "ic": "trash",
+          "t": "Clean up when you leave",
+          "b": "Wipe your spot if needed and sort your trash. Leaving it tidy is simply expected."
+        }
+      ],
+      "dos": [
+        "Pay before eating",
+        "Use the provided seating",
+        "Clear your own table"
+      ],
+      "donts": [
+        "Open items before paying",
+        "Take up seats for hours",
+        "Leave trash behind"
+      ],
+      "close": "A place to sit, no purchase pressure — the store is the neighborhood’s <u>shared living room</u>."
+    },
+    "ko": {
+      "title": "매장 안에서 먹기",
+      "short": "어디서 어떻게 앉아 먹나",
+      "sub": "네, 방금 산 걸 그 자리에서 먹어도 됩니다. 대부분 취식대나 테이블이 있어요. 방법을 정리했어요.",
+      "meta": [
+        "3단계",
+        "좌석 상이",
+        "착석 무료"
+      ],
+      "steps": [
+        {
+          "ic": "seat",
+          "t": "취식대 찾기",
+          "b": "창가 의자나 테이블 공간을 찾으세요. 보통 온수기 근처에 있어요. 앉는 건 무료입니다."
+        },
+        {
+          "ic": "cup",
+          "t": "먼저 계산, 그다음 취식",
+          "b": "열거나 데우기 전에 항상 먼저 계산하세요. 그다음 취식대에서 편하게 드시면 됩니다.",
+          "tip": "매장에서 산 음식엔 전자레인지·온수·때로 수저가 무료로 제공됩니다."
+        },
+        {
+          "ic": "trash",
+          "t": "나갈 때 정리하기",
+          "b": "필요하면 자리를 닦고 쓰레기를 분리하세요. 깔끔히 두고 가는 게 자연스러운 매너예요."
+        }
+      ],
+      "dos": [
+        "취식 전 계산",
+        "제공된 좌석 이용",
+        "자리 정리"
+      ],
+      "donts": [
+        "계산 전 개봉",
+        "장시간 자리 점유",
+        "쓰레기 방치"
+      ],
+      "close": "앉을 자리가 있고, 사야 한다는 부담도 없는 곳. 편의점은 동네의 <u>공용 거실</u>입니다."
+    },
+    "ja": {
+      "title": "店内で食べる",
+      "short": "どこに座ってどう食べるか",
+      "sub": "はい、買ったものをその場で食べられます。多くの店舗にはカウンターやテーブルがあります。使い方を説明します。",
+      "meta": [
+        "3ステップ",
+        "座席は店舗による",
+        "利用無料"
+      ],
+      "steps": [
+        {
+          "ic": "seat",
+          "t": "イートインカウンターを探す",
+          "b": "窓際のスツールやテーブル席を探します。給湯機の近くにあることが多く、座るのは無料です。"
+        },
+        {
+          "ic": "cup",
+          "t": "先に支払い、その後食べる",
+          "b": "開けたり温めたりする前に必ず支払います。その後、カウンターでゆっくり食べられます。",
+          "tip": "店内で買った食品には、電子レンジ、お湯、場合によっては箸やスプーンが無料で用意されています。"
+        },
+        {
+          "ic": "trash",
+          "t": "出る前に片付ける",
+          "b": "必要なら席を拭き、ゴミを分別します。きれいにして出るのが自然なマナーです。"
+        }
+      ],
+      "dos": [
+        "食べる前に支払う",
+        "用意された席を使う",
+        "自分の席を片付ける"
+      ],
+      "donts": [
+        "支払い前に開封する",
+        "長時間席を占有する",
+        "ゴミを残す"
+      ],
+      "close": "座る場所があり、強い購入圧もない。コンビニは街の<u>共有リビング</u>です。"
+    },
+    "zh": {
+      "title": "在店内用餐",
+      "short": "在哪里坐、怎么吃",
+      "sub": "可以，刚买的东西可以直接在店内吃。多数门店有用餐台或桌位，以下是使用方式。",
+      "meta": [
+        "3步",
+        "座位因门店而异",
+        "免费就座"
+      ],
+      "steps": [
+        {
+          "ic": "seat",
+          "t": "寻找用餐区",
+          "b": "寻找靠窗的高脚凳或桌位，通常在热水机附近。坐在那里不额外收费。"
+        },
+        {
+          "ic": "cup",
+          "t": "先付款，再用餐",
+          "b": "打开或加热任何商品前，一定先付款。之后可在用餐台慢慢享用。",
+          "tip": "店内购买的食品通常可免费使用微波炉、热水，有时也提供餐具。"
+        },
+        {
+          "ic": "trash",
+          "t": "离开前清理",
+          "b": "需要时擦拭座位，并把垃圾分类投放。保持整洁是默认礼貌。"
+        }
+      ],
+      "dos": [
+        "用餐前先付款",
+        "使用指定座位",
+        "自己清理桌面"
+      ],
+      "donts": [
+        "付款前打开商品",
+        "长时间占座",
+        "把垃圾留在座位上"
+      ],
+      "close": "有地方坐，也没有强烈消费压力。便利店是街区的<u>共享客厅</u>。"
+    },
+    "es": {
+      "title": "Comer dentro de la tienda",
+      "short": "Dónde y cómo sentarte a comer",
+      "sub": "Sí, puedes comer allí mismo lo que acabas de comprar. Muchas tiendas tienen mostrador o mesas; así funciona.",
+      "meta": [
+        "3 pasos",
+        "Los asientos varían",
+        "Sentarse es gratis"
+      ],
+      "steps": [
+        {
+          "ic": "seat",
+          "t": "Busca la zona para comer",
+          "b": "Busca taburetes junto a la ventana o una zona con mesas, a menudo cerca de la máquina de agua caliente. Sentarse allí es gratis."
+        },
+        {
+          "ic": "cup",
+          "t": "Paga primero y luego come",
+          "b": "Paga siempre antes de abrir o calentar algo. Luego disfrútalo en el mostrador, sin prisa.",
+          "tip": "Microondas, agua caliente y a veces cubiertos están disponibles gratis para comida comprada en la tienda."
+        },
+        {
+          "ic": "trash",
+          "t": "Limpia al irte",
+          "b": "Limpia tu lugar si hace falta y separa la basura. Dejarlo ordenado es lo esperado."
+        }
+      ],
+      "dos": [
+        "Paga antes de comer",
+        "Usa los asientos disponibles",
+        "Recoge tu propia mesa"
+      ],
+      "donts": [
+        "Abrir productos antes de pagar",
+        "Ocupar asientos durante horas",
+        "Dejar basura atrás"
+      ],
+      "close": "Un lugar para sentarse, sin presión por quedarse comprando. La tienda es la <u>sala común</u> del barrio."
+    },
+    "ar": {
+      "title": "الأكل داخل المتجر",
+      "short": "أين وكيف تجلس لتأكل",
+      "sub": "نعم، يمكنك أكل ما اشتريته للتو داخل المتجر. توجد في معظم المتاجر طاولة أو منطقة جلوس؛ هكذا تسير الأمور.",
+      "meta": [
+        "3 خطوات",
+        "تختلف المقاعد",
+        "الجلوس مجاني"
+      ],
+      "steps": [
+        {
+          "ic": "seat",
+          "t": "ابحث عن منطقة الأكل",
+          "b": "ابحث عن مقاعد بجانب النافذة أو منطقة طاولات، غالباً قرب جهاز الماء الساخن. الجلوس هناك مجاني."
+        },
+        {
+          "ic": "cup",
+          "t": "ادفع أولاً، ثم كُل",
+          "b": "ادفع دائماً قبل فتح أي شيء أو تسخينه. بعد ذلك استمتع بطعامك عند الطاولة من دون استعجال.",
+          "tip": "الميكروويف والماء الساخن وأحياناً أدوات الطعام متاحة مجاناً للطعام المشترى من المتجر."
+        },
+        {
+          "ic": "trash",
+          "t": "نظّف مكانك عند المغادرة",
+          "b": "امسح مكانك إذا لزم الأمر وافصل النفايات. ترك المكان مرتباً هو المتوقع."
+        }
+      ],
+      "dos": [
+        "ادفع قبل الأكل",
+        "استخدم المقاعد المخصصة",
+        "نظّف طاولتك بنفسك"
+      ],
+      "donts": [
+        "فتح المنتجات قبل الدفع",
+        "شغل المقاعد لساعات طويلة",
+        "ترك النفايات خلفك"
+      ],
+      "close": "مكان للجلوس من دون ضغط. المتجر هو <u>غرفة المعيشة المشتركة</u> في الحي."
+    }
+  },
+  {
+    "id": "trash",
+    "ask": {"ko": "이건 어디에 버려요?", "rom": "Igeon eodie beoryeoyo?", "tr": {"en": "Where should I throw this away?", "ja": "これはどこに捨てればいいですか？", "zh": "这个应该扔在哪里？", "es": "¿Dónde tiro esto?", "ar": "أين أرمي هذا؟"}},
+    "cat": "etiquette",
+    "icon": "trash",
+    "live": true,
+    "en": {
+      "title": "Sorting your trash",
+      "short": "Which bin is which",
+      "sub": "Korea separates recycling carefully. After eating in-store, a few labeled bins wait by the counter — here is the quick logic.",
+      "meta": [
+        "3 steps",
+        "3–4 bins",
+        "Quick"
+      ],
+      "steps": [
+        {
+          "ic": "trash",
+          "t": "Pour out liquids first",
+          "b": "Empty leftover soup or drink into the drain bin or sink. Liquids never go in with solids.",
+          "tip": "A ramen cup becomes three things: soup (drain), paper cup (paper), and plastic lid (plastic)."
+        },
+        {
+          "ic": "cup",
+          "t": "Separate paper and plastic",
+          "b": "Paper cups, plastic lids, cans, and bottles each have their own bin. Labels usually show pictures."
+        },
+        {
+          "ic": "seat",
+          "t": "General waste for the rest",
+          "b": "Wrappers, tissues, and mixed bits go in the general-waste bin. When unsure, that is the safe choice."
+        }
+      ],
+      "dos": [
+        "Empty liquids first",
+        "Match items to bin labels",
+        "Ask staff if unsure"
+      ],
+      "donts": [
+        "Dump everything in one bin",
+        "Leave a full tray behind",
+        "Pour soup into paper bin"
+      ],
+      "close": "Sorting a cup the local way is small — but it is how you stop being a guest and start <u>belonging</u>."
+    },
+    "ko": {
+      "title": "쓰레기 분리배출",
+      "short": "어느 통에 뭘 버리나",
+      "sub": "한국은 재활용을 꼼꼼히 분리합니다. 매장 취식 후 계산대 옆에 표시된 통이 몇 개 있어요. 간단한 원리를 정리했어요.",
+      "meta": [
+        "3단계",
+        "3~4개 통",
+        "간단"
+      ],
+      "steps": [
+        {
+          "ic": "trash",
+          "t": "액체부터 버리기",
+          "b": "남은 국물이나 음료는 배수통이나 싱크대에 먼저 버리세요. 액체는 절대 고형물과 함께 넣지 않아요.",
+          "tip": "라면 컵 하나가 세 가지가 됩니다: 국물(배수), 종이컵(종이), 플라스틱 뚜껑(플라스틱)."
+        },
+        {
+          "ic": "cup",
+          "t": "종이와 플라스틱 분리",
+          "b": "종이컵·플라스틱 뚜껑·캔·병은 각각 통이 있어요. 보통 그림으로 표시돼 있습니다."
+        },
+        {
+          "ic": "seat",
+          "t": "나머지는 일반쓰레기",
+          "b": "포장지·휴지·섞인 것들은 일반쓰레기통에 넣으세요. 헷갈리면 여기가 안전한 선택입니다."
+        }
+      ],
+      "dos": [
+        "액체 먼저 비우기",
+        "표시에 맞춰 분리",
+        "모르면 직원에게 문의"
+      ],
+      "donts": [
+        "한 통에 다 넣기",
+        "다 먹은 자리 방치",
+        "종이통에 국물 붓기"
+      ],
+      "close": "컵 하나를 현지 방식대로 분리하는 작은 일. 그게 손님이 아니라 <u>이 동네 사람</u>이 되는 방법입니다."
+    },
+    "ja": {
+      "title": "ゴミの分別",
+      "short": "どのゴミ箱に入れるか",
+      "sub": "韓国ではリサイクルを細かく分けます。店内で食べた後は、カウンター近くの表示付きゴミ箱に分別します。簡単な考え方をまとめました。",
+      "meta": [
+        "3ステップ",
+        "3〜4種類の箱",
+        "すぐできる"
+      ],
+      "steps": [
+        {
+          "ic": "trash",
+          "t": "まず液体を捨てる",
+          "b": "残ったスープや飲み物は、排水用の容器やシンクに先に捨てます。液体は固形ゴミと一緒にしません。",
+          "tip": "ラーメンのカップは3つに分かれます。スープは排水、紙カップは紙、プラスチックふたはプラスチックです。"
+        },
+        {
+          "ic": "cup",
+          "t": "紙とプラスチックを分ける",
+          "b": "紙カップ、プラスチックふた、缶、ペットボトルはそれぞれ別の箱があります。多くの場合、絵で表示されています。"
+        },
+        {
+          "ic": "seat",
+          "t": "残りは一般ゴミへ",
+          "b": "包装紙、ティッシュ、混ざったものは一般ゴミ箱へ。迷ったときは一般ゴミが無難です。"
+        }
+      ],
+      "dos": [
+        "先に液体を空にする",
+        "表示に合わせて分ける",
+        "迷ったら店員に聞く"
+      ],
+      "donts": [
+        "全部を1つの箱に入れる",
+        "トレーをそのまま置く",
+        "紙ゴミ箱にスープを入れる"
+      ],
+      "close": "カップ1つを現地のやり方で分ける小さな行動。それが、旅行者から<u>この街の一員</u>に近づく方法です。"
+    },
+    "zh": {
+      "title": "垃圾分类",
+      "short": "哪个垃圾桶放什么",
+      "sub": "韩国对回收分类比较细。店内用餐后，收银台旁通常有几个带标识的垃圾桶。这里说明快速判断逻辑。",
+      "meta": [
+        "3步",
+        "3–4个桶",
+        "很快完成"
+      ],
+      "steps": [
+        {
+          "ic": "trash",
+          "t": "先倒掉液体",
+          "b": "剩余汤汁或饮料先倒入排水桶或水槽。液体不要和固体垃圾混在一起。",
+          "tip": "一杯拉面会分成三类：汤汁（排水）、纸杯（纸类）、塑料盖（塑料）。"
+        },
+        {
+          "ic": "cup",
+          "t": "分开纸类和塑料",
+          "b": "纸杯、塑料盖、易拉罐和瓶子各有对应垃圾桶。标签通常会用图示说明。"
+        },
+        {
+          "ic": "seat",
+          "t": "其余放一般垃圾",
+          "b": "包装纸、纸巾和混合材质放一般垃圾桶。不确定时，一般垃圾是相对安全的选择。"
+        }
+      ],
+      "dos": [
+        "先倒空液体",
+        "按桶上标签分类",
+        "不确定就问店员"
+      ],
+      "donts": [
+        "全部倒进一个桶",
+        "把满托盘留在桌上",
+        "把汤倒进纸类垃圾桶"
+      ],
+      "close": "用当地方式分类一个杯子，是很小的事；但这正是从客人变成<u>属于这里的人</u>的方式。"
+    },
+    "es": {
+      "title": "Separar la basura",
+      "short": "Qué contenedor es cuál",
+      "sub": "Corea separa el reciclaje con cuidado. Después de comer en tienda, verás varios contenedores señalizados junto al mostrador. Esta es la lógica rápida.",
+      "meta": [
+        "3 pasos",
+        "3–4 contenedores",
+        "Rápido"
+      ],
+      "steps": [
+        {
+          "ic": "trash",
+          "t": "Vierte primero los líquidos",
+          "b": "Vacía la sopa o bebida sobrante en el desagüe o fregadero indicado. Los líquidos nunca van con los sólidos.",
+          "tip": "Un vaso de ramen se convierte en tres cosas: sopa al desagüe, vaso de papel al papel y tapa de plástico al plástico."
+        },
+        {
+          "ic": "cup",
+          "t": "Separa papel y plástico",
+          "b": "Vasos de papel, tapas de plástico, latas y botellas tienen su propio contenedor. Las etiquetas suelen tener dibujos."
+        },
+        {
+          "ic": "seat",
+          "t": "El resto va a basura general",
+          "b": "Envoltorios, pañuelos y partes mezcladas van al contenedor de basura general. Si dudas, suele ser la opción segura."
+        }
+      ],
+      "dos": [
+        "Vacía primero los líquidos",
+        "Haz coincidir cada cosa con la etiqueta",
+        "Pregunta al personal si tienes dudas"
+      ],
+      "donts": [
+        "Tirar todo en un solo contenedor",
+        "Dejar una bandeja llena",
+        "Verter sopa en el contenedor de papel"
+      ],
+      "close": "Separar un vaso como lo hacen los locales es pequeño, pero es la forma de dejar de ser visita y empezar a <u>pertenecer</u>."
+    },
+    "ar": {
+      "title": "فرز النفايات",
+      "short": "أي حاوية لأي شيء؟",
+      "sub": "تفصل كوريا إعادة التدوير بعناية. بعد الأكل داخل المتجر، ستجد عدة حاويات بعلامات قرب الكاونتر. إليك المنطق السريع.",
+      "meta": [
+        "3 خطوات",
+        "3–4 حاويات",
+        "سريع"
+      ],
+      "steps": [
+        {
+          "ic": "trash",
+          "t": "افرغ السوائل أولاً",
+          "b": "اسكب بقايا الحساء أو المشروب في حاوية التصريف أو الحوض. لا توضع السوائل أبداً مع المواد الصلبة.",
+          "tip": "كوب الرامن يصبح ثلاثة أشياء: الحساء للتصريف، الكوب الورقي للورق، والغطاء البلاستيكي للبلاستيك."
+        },
+        {
+          "ic": "cup",
+          "t": "افصل الورق عن البلاستيك",
+          "b": "الأكواب الورقية والأغطية البلاستيكية والعلب والزجاجات لكل منها حاوية خاصة. غالباً توضّح الملصقات ذلك بالصور."
+        },
+        {
+          "ic": "seat",
+          "t": "الباقي في النفايات العامة",
+          "b": "الأغلفة والمناديل والقطع المختلطة توضع في حاوية النفايات العامة. إذا لم تكن متأكداً، فهذا هو الخيار الآمن عادةً."
+        }
+      ],
+      "dos": [
+        "افرغ السوائل أولاً",
+        "طابق الغرض مع ملصق الحاوية",
+        "اسأل الموظف إذا لم تكن متأكداً"
+      ],
+      "donts": [
+        "رمي كل شيء في حاوية واحدة",
+        "ترك صينية ممتلئة خلفك",
+        "سكب الحساء في حاوية الورق"
+      ],
+      "close": "فرز كوب بالطريقة المحلية أمر صغير، لكنه طريقة للتوقف عن كونك زائراً والبدء في <u>الشعور بالانتماء</u>."
+    }
+  }
+];
+
+/* ============ RENDER ============ */
+const $ = s => document.querySelector(s);
+const LANGS = ['en','ko','ja','zh','es','ar'];
+const HTML_LANG = {en:'en', ko:'ko', ja:'ja', zh:'zh-CN', es:'es', ar:'ar'};
+const UI = {
+  "en": {
+    "allGuides": "All guides",
+    "convenience": "Convenience Store",
+    "localTip": "Local tip:",
+    "do": "Do",
+    "dont": "Don't",
+    "everyday": "the everyday, explained.",
+    "more": "More in this category",
+    "coming": "Coming soon",
+    "findStore": "Find your nearest GS25",
+    "findStoreSub": "Guides are handy — the real thing is around the corner.",
+    "share": "Share this guide",
+    "copied": "Link copied!",
+    "showTitle": "Just show this to the staff",
+    "showSub": "No Korean needed — point at the screen.",
+    "starterTitle": "First time in Korea?",
+    "starterSub": "The 15-minute starter course — four guides, in order."
+  },
+  "ko": {
+    "allGuides": "전체 가이드",
+    "convenience": "편의점",
+    "localTip": "현지 팁:",
+    "do": "이렇게 하세요",
+    "dont": "이건 피하세요",
+    "everyday": "한국의 하루, 설명서.",
+    "more": "같은 카테고리",
+    "coming": "곧 추가됩니다",
+    "findStore": "가까운 GS25 찾기",
+    "findStoreSub": "가이드도 좋지만, 진짜는 코앞에 있어요.",
+    "share": "이 가이드 공유하기",
+    "copied": "링크가 복사됐어요!",
+    "showTitle": "직원에게 이 화면을 보여주세요",
+    "showSub": "한국어를 몰라도 괜찮아요 — 화면을 가리키면 돼요.",
+    "starterTitle": "한국이 처음이신가요?",
+    "starterSub": "15분 스타터 코스 — 가이드 4개를 순서대로."
+  },
+  "ja": {
+    "allGuides": "すべてのガイド",
+    "convenience": "コンビニ",
+    "localTip": "現地のコツ:",
+    "do": "こうしましょう",
+    "dont": "これは避けましょう",
+    "everyday": "韓国の日常、説明書。",
+    "more": "同じカテゴリー",
+    "coming": "近日追加予定",
+    "findStore": "近くのGS25を探す",
+    "findStoreSub": "ガイドも便利。でも本物はすぐそこに。",
+    "share": "このガイドを共有",
+    "copied": "リンクをコピーしました！",
+    "showTitle": "スタッフにこの画面を見せてください",
+    "showSub": "韓国語は不要 — 画面を指させばOK。",
+    "starterTitle": "韓国は初めてですか？",
+    "starterSub": "15分スターターコース — 4つのガイドを順番に。"
+  },
+  "zh": {
+    "allGuides": "全部指南",
+    "convenience": "便利店",
+    "localTip": "当地提示:",
+    "do": "建议这样做",
+    "dont": "避免这样做",
+    "everyday": "韩国日常使用说明。",
+    "more": "同一类别更多内容",
+    "coming": "即将上线",
+    "findStore": "查找最近的 GS25",
+    "findStoreSub": "指南很实用——真正的店就在转角。",
+    "share": "分享本指南",
+    "copied": "链接已复制！",
+    "showTitle": "把这个画面出示给店员",
+    "showSub": "不会韩语也没关系——指一指画面就行。",
+    "starterTitle": "第一次来韩国？",
+    "starterSub": "15分钟入门课——按顺序看这四篇指南。"
+  },
+  "es": {
+    "allGuides": "Todas las guías",
+    "convenience": "Tienda de conveniencia",
+    "localTip": "Consejo local:",
+    "do": "Haz esto",
+    "dont": "Evita esto",
+    "everyday": "lo cotidiano, explicado.",
+    "more": "Más en esta categoría",
+    "coming": "Próximamente",
+    "findStore": "Encuentra tu GS25 más cercano",
+    "findStoreSub": "Las guías ayudan; lo real está a la vuelta.",
+    "share": "Compartir esta guía",
+    "copied": "¡Enlace copiado!",
+    "showTitle": "Muestra esta pantalla al personal",
+    "showSub": "No necesitas coreano: señala la pantalla.",
+    "starterTitle": "¿Primera vez en Corea?",
+    "starterSub": "Curso exprés de 15 minutos: cuatro guías, en orden."
+  },
+  "ar": {
+    "allGuides": "كل الأدلة",
+    "convenience": "متجر صغير",
+    "localTip": "نصيحة محلية:",
+    "do": "افعل هذا",
+    "dont": "تجنّب هذا",
+    "everyday": "شرح للحياة اليومية.",
+    "more": "المزيد في هذه الفئة",
+    "coming": "قريباً",
+    "findStore": "اعثر على أقرب GS25",
+    "findStoreSub": "الأدلة مفيدة — والمتجر الحقيقي عند الزاوية.",
+    "share": "شارك هذا الدليل",
+    "copied": "تم نسخ الرابط!",
+    "showTitle": "أظهر هذه الشاشة للموظف",
+    "showSub": "لا حاجة للكورية — أشر إلى الشاشة فقط.",
+    "starterTitle": "أول مرة في كوريا؟",
+    "starterSub": "دورة تمهيدية في ١٥ دقيقة — أربعة أدلة بالترتيب."
+  }
+};
+
+function L(){ return LANGS.find(lang => document.body.classList.contains(lang)) || 'en'; }
+function pick(obj){ return obj[L()] || obj.en; }
+function catLabel(c){ return c[L()] || c.en; }
+function catSub(c){ return (c.sub && (c.sub[L()] || c.sub.en)) || ''; }
+
+function catalog(){
+  const lang = L();
+  const el = $('#catalog'); el.innerHTML='';
+  CATS.forEach(c=>{
+    const items = GUIDES.filter(g=>g.cat===c.id);
+    const sec = document.createElement('section'); sec.className='cat';
+    sec.innerHTML = `<div class="cat-head">
+        <h2>${catLabel(c)}</h2>
+        <span class="ko-sub">${catSub(c)}</span>
+        <span class="count">${items.filter(i=>i.live).length}</span>
+      </div><div class="grid"></div>`;
+    const grid = sec.querySelector('.grid');
+    items.forEach(g=>{
+      const data = pick(g);
+      const t = document.createElement('div');
+      t.className = 'tile'+(g.live?'':' soon');
+      t.innerHTML = `<div class="ic">${IC[g.icon]}</div>
+        <div><div class="t">${data.title}</div>
+          <div class="d">${data.short}</div></div>
+        ${g.live?'<div class="arw">›</div>':'<div class="badge">soon</div>'}`;
+      if(g.live) t.onclick = ()=>openGuide(g.id);
+      grid.appendChild(t);
+    });
+    el.appendChild(sec);
+  });
+}
+
+function openGuide(id){
+  const g = GUIDES.find(x=>x.id===id); if(!g) return;
+  const cat = CATS.find(c=>c.id===g.cat);
+  const lang = L();
+  const ui = UI[lang] || UI.en;
+  const d = pick(g);
+  const stepsHTML = (arr)=> arr.map((s,i)=>`
+    <li class="step"><div class="step-head">
+      <div class="num">${i+1}</div>
+      <div class="step-title">${s.t}</div>
+      <div class="pic" aria-hidden="true">${IC[s.ic]}</div>
+    </div><div class="step-body">${s.b}${s.tip?`<div class="tip"><b>${ui.localTip}</b> ${s.tip}</div>`:''}</div></li>`).join('');
+  const rules = (d)=>`
+    <div class="rules">
+      <div class="rule do"><h3><span class="dot">✓</span>${ui.do}</h3>
+        <ul>${d.dos.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      <div class="rule dont"><h3><span class="dot">✕</span>${ui.dont}</h3>
+        <ul>${d.donts.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    </div>`;
+  const relatedHTML = GUIDES.filter(x=>x.cat===g.cat && x.id!==g.id && x.live).slice(0,4).map(x=>{
+    const data = pick(x);
+    return `<div class="tile" onclick="openGuide('${x.id}')">
+      <div class="ic">${IC[x.icon]}</div>
+      <div><div class="t">${data.title}</div>
+        <div class="d">${data.short}</div></div>
+      <div class="arw">›</div></div>`;
+  }).join('');
+
+  $('#detail').innerHTML = `
+    <div class="back" onclick="goIndex()">‹ ${ui.allGuides}</div>
+    <nav class="path">
+      <span>🏪 ${ui.convenience}</span>
+      <svg viewBox="0 0 24 24"><path class="stroke" d="M9 6l6 6-6 6"/></svg>
+      <span>${catLabel(cat)}</span>
+      <svg viewBox="0 0 24 24"><path class="stroke" d="M9 6l6 6-6 6"/></svg>
+      <span class="here">${d.title}</span>
+    </nav>
+    <section class="hero">
+      <span class="kicker">${catLabel(cat)}</span>
+      <h1>${d.title}</h1>
+      <p class="sub">${d.sub}</p>
+      <div class="meta">${d.meta.map((m)=>`<span>${m}</span>`).join('')}<button class="sharebtn" onclick="shareGuide()" aria-label="${ui.share}">⤴ ${ui.share}</button></div>
+    </section>
+    <ol class="steps">${stepsHTML(d.steps)}</ol>
+    ${rules(d)}
+    ${g.ask && lang!=='ko' ? `
+    <section class="askcard">
+      <div class="ask-head"><span class="ask-hand" aria-hidden="true">👉</span>
+        <div><b>${ui.showTitle}</b><span>${ui.showSub}</span></div></div>
+      <div class="ask-ko" lang="ko">${g.ask.ko}</div>
+      <div class="ask-rom">${g.ask.rom}</div>
+      <div class="ask-tr">“${g.ask.tr[lang] || g.ask.tr.en}”</div>
+    </section>` : ''}
+    <a class="locator" href="https://map.naver.com/p/search/GS25" target="_blank" rel="noopener">
+      <span class="loc-ic">${IC.map}</span>
+      <span class="loc-txt"><b>${ui.findStore}</b><span>${ui.findStoreSub}</span></span>
+      <span class="loc-arw">›</span>
+    </a>
+    ${relatedHTML ? `<section class="more"><h2>${ui.more}</h2>
+      <div class="grid">${relatedHTML}</div></section>` : ''}
+    ${d.close ? `<section class="closing"><p>${d.close}</p></section>` : ''}
+    <div style="height:40px"></div>`;
+  document.body.classList.add('view-detail');
+  window.scrollTo(0,0);
+  $('#detail').dataset.current = id;
+  if(location.hash !== '#'+id) history.replaceState(null,'','#'+id);
+}
+
+function goIndex(){
+  document.body.classList.remove('view-detail');
+  history.replaceState(null,'',location.pathname + location.search);
+  window.scrollTo(0,0);
+}
+
+function shareGuide(){
+  const id = $('#detail').dataset.current;
+  const g = GUIDES.find(x=>x.id===id); if(!g) return;
+  const ui = UI[L()] || UI.en;
+  const url = location.origin + location.pathname + '#' + id;
+  const payload = { title: pick(g).title + ' — HowToKorea by GS25', url };
+  if(navigator.share){
+    navigator.share(payload).catch(()=>{});
+  } else if(navigator.clipboard){
+    navigator.clipboard.writeText(url).then(()=>{
+      const b = document.querySelector('.sharebtn'); if(!b) return;
+      const old = b.innerHTML;
+      b.innerHTML = '✓ ' + ui.copied; b.classList.add('done');
+      setTimeout(()=>{ b.innerHTML = old; b.classList.remove('done'); }, 1600);
+    });
+  }
+}
+
+function starter(){
+  const el = document.getElementById('starter'); if(!el) return;
+  const ui = UI[L()] || UI.en;
+  const ids = ['ramen','pay','eatin','trash'];
+  const chips = ids.map((id,i)=>{
+    const g = GUIDES.find(x=>x.id===id);
+    if(!g || !g.live) return '';
+    return `<button class="chip" onclick="openGuide('${id}')"><span class="chip-n">${i+1}</span>${pick(g).title}</button>`;
+  }).join('');
+  el.innerHTML = `<section class="starter">
+    <div class="starter-txt"><b>${ui.starterTitle}</b><span>${ui.starterSub}</span></div>
+    <div class="starter-chips">${chips}</div>
+  </section>`;
+}
+
+// language toggle — re-render current view so injected HTML follows language
+const buttons = document.querySelectorAll('.lang button');
+buttons.forEach(b=>b.addEventListener('click',()=>{
+  const lang = b.dataset.lang;
+  LANGS.forEach(x => document.body.classList.remove(x));
+  document.body.classList.add(lang);
+  buttons.forEach(x=>x.setAttribute('aria-pressed', String(x.dataset.lang===lang)));
+  document.documentElement.lang = HTML_LANG[lang] || lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  catalog();
+  starter();
+  if(document.body.classList.contains('view-detail')) openGuide($('#detail').dataset.current);
+}));
+
+catalog();
+starter();
+(function(){
+  const id = (location.hash || '').slice(1);
+  if(!id) return;
+  const g = GUIDES.find(x=>x.id===id);
+  if(g && g.live) openGuide(id);
+})();
+</script>
+</body>
+</html>
